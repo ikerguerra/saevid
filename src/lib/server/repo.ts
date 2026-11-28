@@ -180,7 +180,7 @@ async function unlocked_createCustomRequest(
   state.emailOutbox.unshift({
     id: randomUUID(),
     to: record.customerEmail,
-    subject: `Saevid Custom Studio â€” Solicitud recibida (${record.trackingCode})`,
+    subject: `Saevid Custom Studio — Solicitud recibida (${record.trackingCode})`,
     bodyText: `Hemos recibido tu solicitud para ${record.modelSlug} (${record.finish}). Referencia: ${record.trackingCode}.`,
     createdAt: record.createdAt,
   });
@@ -227,7 +227,7 @@ async function unlocked_confirmOrderPaymentIdempotent(
   state.emailOutbox.unshift({
     id: randomUUID(),
     to: order.customerEmail,
-    subject: `Saevid â€” Pedido confirmado (${order.reference})`,
+    subject: `Saevid — Pedido confirmado (${order.reference})`,
     bodyText: `Gracias ${order.customerName}. Hemos recibido el pago de tu pedido ${order.reference} por ${(order.totalCents / 100).toFixed(2)} EUR.`,
     createdAt: order.paidAt,
   });

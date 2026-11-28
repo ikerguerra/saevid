@@ -69,7 +69,11 @@ const t = UI_COPY[locale];
 
     // Reserva espacio bajo el contenido mientras el banner está visible (evita tapar botones).
     const syncPadding = () => {
-      document.body.style.paddingBottom = banner.hidden ? "" : `px`;
+      if (banner.hidden) {
+        document.body.style.paddingBottom = "";
+        return;
+      }
+      document.body.style.paddingBottom = `${banner.offsetHeight + 24}px`;
     };
     new MutationObserver(syncPadding).observe(banner, { attributes: true, attributeFilter: ["hidden"] });
     window.addEventListener("resize", syncPadding);

@@ -119,6 +119,7 @@ h4 {
   input:not([type="checkbox"]):not([type="radio"]),
   select,
   button,
+  summary,
   footer a,
   nav[aria-label] a {
     min-height: 44px;

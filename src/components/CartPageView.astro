@@ -286,8 +286,13 @@ const catalogHref = getCatalogBasePath(locale);
       }
     }
     window.addEventListener("saevid:cart-updated", renderCartPage);
-    document.addEventListener("DOMContentLoaded", renderCartPage);
-    renderCartPage();
-    restoreCoupon();
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCartPage();
+      restoreCoupon();
+    });
+    if (document.readyState !== "loading") {
+      renderCartPage();
+      restoreCoupon();
+    }
   })();
 </script>
