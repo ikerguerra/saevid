@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const siteUrl = Astro.site ? Astro.site.origin : "https://example.com";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Saevid",
+    url: siteUrl,
+    description: "E-commerce oficial de Saevid",
+    inLanguage: "es-ES",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Saevid",
+    url: siteUrl,
+    description: "E-commerce oficial de Saevid",
+  },
+];
+---
+
+<BaseLayout
+  title="Saevid — Inicio"
+  description="E-commerce oficial de Saevid"
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <section class="py-8">
+    <h1 class="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
+      Saevid
+    </h1>
+    <p class="mb-8 max-w-2xl text-lg" style="color: var(--text-secondary);">
+      E-commerce oficial de Saevid
+    </p>
+
+    <div
+      class="rounded-lg border p-6"
+      style="background-color: var(--surface-secondary); border-color: var(--border-subtle);"
+    >
+      <h2 class="mb-2 text-xl font-semibold">Propuesta de valor y servicios</h2>
+      <p class="m-0 text-base" style="color: var(--text-secondary);">
+        Esta página base de Saevid cumple de serie con los estándares de accesibilidad WCAG 2.1 AA, SEO técnico, datos estructurados AEO y descubrimiento GEO.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

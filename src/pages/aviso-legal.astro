@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Aviso Legal — Saevid"
+  description="Información legal y condiciones generales de uso de Saevid conforme a la LSSI-CE."
+  canonicalPath="/aviso-legal"
+  noindex={true}
+>
+  <article class="prose max-w-3xl space-y-6">
+    <h1 class="text-3xl font-bold">Aviso Legal</h1>
+    <p style="color: var(--text-secondary);">
+      En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se exponen los datos identificativos del titular del sitio web.
+    </p>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-semibold">1. Datos del titular</h2>
+      <ul class="list-disc space-y-1 pl-6" style="color: var(--text-secondary);">
+        <li><strong>Denominación o razón social:</strong> [RAZON_SOCIAL]</li>
+        <li><strong>NIF / CIF:</strong> [NIF_CIF]</li>
+        <li><strong>Domicilio fiscal:</strong> [DOMICILIO_FISCAL]</li>
+        <li><strong>Correo electrónico de contacto:</strong> [EMAIL_PRIVACIDAD]</li>
+        <li><strong>Datos registrales:</strong> [DATOS_REGISTRO]</li>
+      </ul>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-semibold">2. Condiciones de uso</h2>
+      <p style="color: var(--text-secondary);">
+        El acceso y utilización de este sitio web atribuye la condición de usuario e implica la aceptación de las presentes condiciones generales de uso. El usuario se compromete a hacer un uso lícito y adecuado de los contenidos y servicios ofrecidos.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-semibold">3. Propiedad intelectual e industrial</h2>
+      <p style="color: var(--text-secondary);">
+        Todos los contenidos del sitio web (textos, imágenes, diseño gráfico, código fuente y logotipos) son titularidad de [RAZON_SOCIAL] o de terceros que han autorizado su uso, quedando prohibida su reproducción o distribución sin autorización expresa.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

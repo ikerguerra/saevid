@@ -1,0 +1,14 @@
+# Saevid
+
+> E-commerce oficial de Saevid
+
+## Información general
+- Sitio web: https://example.com
+- Idioma principal: Español (es-ES)
+- Última actualización: 2026-11-28
+
+## Páginas principales
+- [Inicio](/): Presentación y propósito de Saevid.
+- [Aviso legal](/aviso-legal): Información titular y condiciones de uso.
+- [Política de privacidad](/politica-de-privacidad): Tratamiento de datos personales (RGPD).
+- [Política de cookies](/politica-de-cookies): Inventario y gestión de cookies.

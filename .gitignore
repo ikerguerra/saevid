@@ -1,0 +1,28 @@
+# Skills enlazadas desde web-factory (junctions/symlinks locales)
+.claude/skills/
+.agents/skills/
+.agent/skills/
+
+# Custom agents enlazados desde web-factory
+.agents/agents/
+.claude/agents/
+
+# Artefactos generados del SRS
+docs/90-anexos/generados/
+
+# Quality Gates (Playwright & Lighthouse)
+playwright-report/
+test-results/
+.lighthouseci/
+
+# Desarrollo y entorno
+node_modules/
+dist/
+.astro/
+.next/
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.pyc

@@ -1,0 +1,37 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  class="mt-auto w-full border-t"
+  style="background-color: var(--surface-secondary); border-color: var(--border-subtle);"
+>
+  <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center">
+    <p class="m-0 text-sm" style="color: var(--text-secondary);">
+      &copy; {currentYear} Saevid. Todos los derechos reservados.
+    </p>
+    <nav aria-label="Información legal" class="flex flex-wrap items-center gap-4">
+      <a
+        href="/aviso-legal"
+        class="inline-flex min-h-[44px] items-center text-sm underline"
+        style="color: var(--text-secondary);"
+      >
+        Aviso legal
+      </a>
+      <a
+        href="/politica-de-privacidad"
+        class="inline-flex min-h-[44px] items-center text-sm underline"
+        style="color: var(--text-secondary);"
+      >
+        Política de privacidad
+      </a>
+      <a
+        href="/politica-de-cookies"
+        class="inline-flex min-h-[44px] items-center text-sm underline"
+        style="color: var(--text-secondary);"
+      >
+        Política de cookies
+      </a>
+    </nav>
+  </div>
+</footer>

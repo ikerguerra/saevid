@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Política de Privacidad — Saevid"
+  description="Información sobre el tratamiento de datos personales según el RGPD y la LOPDGDD en Saevid."
+  canonicalPath="/politica-de-privacidad"
+  noindex={true}
+>
+  <article class="prose max-w-3xl space-y-6">
+    <h1 class="text-3xl font-bold">Política de Privacidad</h1>
+    <p style="color: var(--text-secondary);">
+      De conformidad con el Reglamento (UE) 2016/679 General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), se informa a los usuarios sobre el tratamiento de sus datos personales.
+    </p>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-semibold">1. Responsable del tratamiento</h2>
+      <ul class="list-disc space-y-1 pl-6" style="color: var(--text-secondary);">
+        <li><strong>Responsable:</strong> [RAZON_SOCIAL]</li>
+        <li><strong>NIF / CIF:</strong> [NIF_CIF]</li>
+        <li><strong>Dirección postal:</strong> [DOMICILIO_FISCAL]</li>
+        <li><strong>Correo electrónico de privacidad:</strong> [EMAIL_PRIVACIDAD]</li>
+      </ul>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-semibold">2. Finalidad y legitimación</h2>
+      <p style="color: var(--text-secondary);">
+        Los datos personales recabados a través de los canales de contacto del sitio web se tratarán únicamente para atender las consultas o solicitudes remitidas por el usuario, siendo la base jurídica el consentimiento expreso del interesado o la aplicación de medidas precontractuales.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-semibold">3. Conservación y destinatarios</h2>
+      <p style="color: var(--text-secondary);">
+        Los datos se conservarán durante el tiempo estrictamente necesario para cumplir con la finalidad para la que fueron recabados y para determinar las posibles responsabilidades legales. No se cederán datos a terceros salvo obligación legal.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-semibold">4. Derechos de las personas interesadas</h2>
+      <p style="color: var(--text-secondary);">
+        El usuario puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad enviando una comunicación a [EMAIL_PRIVACIDAD]. Asimismo, tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD).
+      </p>
+    </section>
+  </article>
+</BaseLayout>
