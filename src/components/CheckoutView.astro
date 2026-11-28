@@ -71,7 +71,7 @@ const catalogHref = isEs ? "/es/sillines" : "/en/saddles";
 </div>
 
 <script is:inline define:vars={{ isEs }}>
-  (() => {
+  document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("chk-form");
     const err = document.getElementById("chk-error");
     const eur = (c) => (c / 100).toFixed(2).replace(".", ",") + " €";
@@ -153,5 +153,5 @@ const catalogHref = isEs ? "/es/sillines" : "/en/saddles";
         : (isEs ? "No se pudo completar el pedido. Revisa los datos." : "Could not complete the order. Check your details.");
       err.hidden = false;
     });
-  })();
+  });
 </script>
