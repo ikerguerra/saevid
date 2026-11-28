@@ -67,6 +67,14 @@ const t = UI_COPY[locale];
       banner.hidden = false;
     }
 
+    // Reserva espacio bajo el contenido mientras el banner está visible (evita tapar botones).
+    const syncPadding = () => {
+      document.body.style.paddingBottom = banner.hidden ? "" : `px`;
+    };
+    new MutationObserver(syncPadding).observe(banner, { attributes: true, attributeFilter: ["hidden"] });
+    window.addEventListener("resize", syncPadding);
+    syncPadding();
+
     function saveChoice(analyticsAllowed) {
       try {
         localStorage.setItem(

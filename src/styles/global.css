@@ -113,3 +113,19 @@ h4 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Objetivos táctiles >= 44px (WCAG 2.5.8 / guía móvil) */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  button,
+  footer a,
+  nav[aria-label] a {
+    min-height: 44px;
+  }
+  footer a,
+  nav[aria-label] a {
+    display: inline-flex;
+    align-items: center;
+  }
+}

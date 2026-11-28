@@ -252,8 +252,42 @@ const catalogHref = getCatalogBasePath(locale);
       }
     });
 
+    async function restoreCoupon() {
+      const api = getCartApi();
+      if (!api) return;
+      let stored = null;
+      try {
+        stored = JSON.parse(localStorage.getItem(api.COUPON_KEY) || "null");
+      } catch {
+        stored = null;
+      }
+      const items = api.getItems();
+      if (!stored || !stored.code || items.length === 0) return;
+      couponInput.value = stored.code;
+      try {
+        const res = await fetch("/api/cupones/validar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: stored.code, items, locale }),
+        });
+        const data = await res.json();
+        if (res.ok && data.valid) {
+          activeCoupon = { code: data.code, discountCents: data.discountCents };
+          couponFeedback.style.color = "var(--status-success)";
+          couponFeedback.textContent = isEs
+            ? `Cupón ${data.code} aplicado (-${api.formatEur(data.discountCents)}).`
+            : `Code ${data.code} applied (-${api.formatEur(data.discountCents)}).`;
+        } else {
+          localStorage.removeItem(api.COUPON_KEY);
+        }
+        renderCartPage();
+      } catch {
+        // sin red: se mantiene el estado sin cupón
+      }
+    }
     window.addEventListener("saevid:cart-updated", renderCartPage);
     document.addEventListener("DOMContentLoaded", renderCartPage);
     renderCartPage();
+    restoreCoupon();
   })();
 </script>

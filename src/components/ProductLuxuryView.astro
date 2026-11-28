@@ -245,8 +245,8 @@ const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "ma
           class="mb-3 text-4xl font-bold leading-none sm:text-5xl"
           style="font-family: var(--font-display);"
         >
-          Ultralight
-          <span class="block" style="color: var(--text-secondary);">beyond extreme</span>
+          {isEs ? "Ultraligero" : "Ultralight"}
+          <span class="block" style="color: var(--text-secondary);">{isEs ? "más allá del límite" : "beyond extreme"}</span>
         </h2>
         <p class="text-xs uppercase tracking-[0.12em]" style="color: var(--text-muted);">
           {isEs ? "HECHO A MANO EN AUTOCLAVE EN GIJÓN · PRUÉBALO 20 DÍAS" : "HANDCRAFTED IN AUTOCLAVE IN GIJÓN · 20-DAY TRIAL"}
@@ -255,7 +255,7 @@ const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "ma
       <div>
         <img
           src="/images/saddle-alien-cutout.png"
-          alt={`${saddle.name} carbon profile`}
+          alt={isEs ? `Perfil de carbono del ${saddle.name}` : `${saddle.name} carbon profile`}
           width="520"
           height="278"
           class="mx-auto max-h-[280px] w-auto object-contain"

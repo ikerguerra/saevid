@@ -86,7 +86,7 @@ export const UI_COPY: Record<
         terms: "Condiciones de Venta",
         warranty: "Prueba de 20 Días y Garantía",
         custom: "Saevid Custom Studio",
-        comparator: "Comparador & Saddle Finder",
+        comparator: "Comparador y buscador de sillín",
         compatibility: "Compatibilidad Raíles 7×8,5 mm",
       },
       rights: "Todos los derechos reservados.",
