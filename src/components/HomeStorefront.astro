@@ -3,14 +3,15 @@
 // @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-002.md
 // @spec docs/15-guia-de-estilos/Estilo Componentes.md
 import { formatEuro, type Locale, SADDLE_CATALOG } from "../data/catalog";
-import { getRoutePrefix } from "../i18n/ui";
+import { getCatalogBasePath, getSaddleUrl } from "../i18n/ui";
 
 export interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const prefix = getRoutePrefix(locale);
+const catalogPath = getCatalogBasePath(locale);
+const alienUrl = getSaddleUrl("alien", locale);
 const isEs = locale === "es";
 
 const allRoundModels = SADDLE_CATALOG.filter((s) =>
@@ -34,7 +35,7 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
 
     <div class="relative z-[2] mx-auto -mt-3 max-w-[740px] sm:-mt-8">
       <a
-        href="#comparativa"
+        href={alienUrl}
         class="block no-underline"
         aria-label={
           isEs
@@ -71,10 +72,10 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
     </p>
 
     <div class="mt-5 flex flex-wrap justify-center gap-3">
-      <a href="#comparativa" class="saevid-btn saevid-btn-primary">
+      <a href={alienUrl} class="saevid-btn saevid-btn-primary">
         {isEs ? "Ver Alien — 189,00 €" : "Explore Alien — €189.00"}
       </a>
-      <a href="#asesoramiento" class="saevid-btn saevid-btn-outline">
+      <a href={`${catalogPath}#saddle-finder`} class="saevid-btn saevid-btn-outline">
         {isEs ? "Encontrar mi sillín" : "Find my saddle"}
       </a>
     </div>
@@ -268,12 +269,12 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
               {formatEuro(saddle.priceCents, locale)}
             </p>
             <div class="mt-auto flex w-full gap-2">
-              <a href="#comparativa" class="saevid-btn saevid-btn-outline flex-1">
+              <a href={getSaddleUrl(saddle.slug, locale)} class="saevid-btn saevid-btn-outline flex-1">
                 {isEs ? "Ver sillín" : "View saddle"}
               </a>
               <a
-                href={`${prefix}#comparativa`}
-                aria-label={isEs ? `Comparar ${saddle.name}` : `Compare ${saddle.name}`}
+                href={getSaddleUrl(saddle.slug, locale)}
+                aria-label={isEs ? `Configurar y comprar ${saddle.name}` : `Configure and buy ${saddle.name}`}
                 class="saevid-btn saevid-btn-primary w-[44px] px-0"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -336,12 +337,12 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
               {formatEuro(saddle.priceCents, locale)}
             </p>
             <div class="mt-auto flex w-full gap-2">
-              <a href="#comparativa" class="saevid-btn saevid-btn-outline flex-1">
+              <a href={getSaddleUrl(saddle.slug, locale)} class="saevid-btn saevid-btn-outline flex-1">
                 {isEs ? "Ver sillín" : "View saddle"}
               </a>
               <a
-                href={`${prefix}#comparativa`}
-                aria-label={isEs ? `Comparar ${saddle.name}` : `Compare ${saddle.name}`}
+                href={getSaddleUrl(saddle.slug, locale)}
+                aria-label={isEs ? `Configurar y comprar ${saddle.name}` : `Configure and buy ${saddle.name}`}
                 class="saevid-btn saevid-btn-primary w-[44px] px-0"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -414,7 +415,9 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
             SADDLE_CATALOG.map((item) => (
               <tr class="border-b" style="border-color: var(--border-subtle); color: var(--text-secondary);">
                 <td class="px-4 py-3.5 font-semibold" style="color: var(--text-primary);">
-                  {item.name}
+                  <a href={getSaddleUrl(item.slug, locale)} class="underline" style="color: var(--text-primary);">
+                    {item.name}
+                  </a>
                 </td>
                 <td class="px-4 py-3.5">{item.weightDisplay}</td>
                 <td class="px-4 py-3.5">

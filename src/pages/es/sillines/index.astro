@@ -1,0 +1,29 @@
+---
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-002.md
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-003.md
+import CatalogExplorer from "../../../components/CatalogExplorer.astro";
+import { SAEVID_CONTACT } from "../../../i18n/ui";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const siteUrl = Astro.site ? Astro.site.origin : SAEVID_CONTACT.demoSiteUrl;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Sillines de Carbono Ultraligeros — Saevid",
+  url: `${siteUrl}/es/sillines`,
+  inLanguage: "es-ES",
+};
+---
+
+<BaseLayout
+  locale="es"
+  title="Sillines de Carbono Ciclismo: Comparativa y Precios | Saevid"
+  description="Compara los 7 sillines de carbono Saevid (Alien, S1.2, S2, Delta y SCR). Filtra por ancho (127-143 mm), peso (60-80 g), canal prostático y disciplina."
+  canonicalPath="/es/sillines"
+  alternateEsPath="/es/sillines"
+  alternateEnPath="/en/saddles"
+  jsonLd={jsonLd}
+>
+  <CatalogExplorer locale="es" />
+</BaseLayout>

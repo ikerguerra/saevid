@@ -1,0 +1,79 @@
+---
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-004.md
+// @spec docs/07-requisitos-no-funcionales/SEO/RNF-SEO-003.md
+import ProductLuxuryView from "../../../components/ProductLuxuryView.astro";
+import { COMMON_SADDLE_FAQS, SADDLE_CATALOG, type SaddleModel } from "../../../data/catalog";
+import { SAEVID_CONTACT } from "../../../i18n/ui";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return SADDLE_CATALOG.map((saddle) => ({
+    params: { slug: saddle.slug },
+    props: { saddle },
+  }));
+}
+
+interface Props {
+  saddle: SaddleModel;
+}
+
+const { saddle } = Astro.props;
+const siteUrl = Astro.site ? Astro.site.origin : SAEVID_CONTACT.demoSiteUrl;
+const canonicalPath = `/es/sillines/${saddle.slug}`;
+const productUrl = new URL(canonicalPath, siteUrl).toString();
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: saddle.name,
+    description: saddle.descriptionEs,
+    image: new URL(saddle.image, siteUrl).toString(),
+    brand: { "@type": "Brand", name: "Saevid" },
+    material: "Carbon Fiber",
+    countryOfOrigin: "ES",
+    weight: {
+      "@type": "QuantitativeValue",
+      value: saddle.weightGrams,
+      unitCode: "GRM",
+    },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "EUR",
+      price: (saddle.priceCents / 100).toFixed(2),
+      availability: "https://schema.org/InStock",
+      url: productUrl,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${siteUrl}/es` },
+      { "@type": "ListItem", position: 2, name: "Sillines", item: `${siteUrl}/es/sillines` },
+      { "@type": "ListItem", position: 3, name: saddle.name, item: productUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: COMMON_SADDLE_FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.questionEs,
+      acceptedAnswer: { "@type": "Answer", text: f.answerEs },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  locale="es"
+  title={`${saddle.name} Carbono (${saddle.weightDisplay} · ${saddle.widthMm}mm) | Saevid`}
+  description={`${saddle.subtitleEs}. Fabricado a mano en autoclave en Gijón. Raíles ${saddle.railsMm} y 20 días de prueba.`}
+  canonicalPath={canonicalPath}
+  alternateEsPath={`/es/sillines/${saddle.slug}`}
+  alternateEnPath={`/en/saddles/${saddle.slug}`}
+  jsonLd={jsonLd}
+>
+  <ProductLuxuryView saddle={saddle} locale="es" />
+</BaseLayout>

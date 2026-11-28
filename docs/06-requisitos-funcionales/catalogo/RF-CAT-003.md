@@ -26,4 +26,5 @@ El sistema debe proporcionar un asistente interactivo de 3 pasos (modalidad cicl
 - **Entidades:** [[Producto]]
 - **Criterios de aceptación (CA):** [[CA-CAT-002]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-003]]
+- **Implementación y tests (`@spec`):** `src/components/CatalogExplorer.astro`, `src/pages/en/saddles/index.astro`, `src/pages/es/sillines/index.astro`
 <!-- /AUTO:TRAZABILIDAD -->

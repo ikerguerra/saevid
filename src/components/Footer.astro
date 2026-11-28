@@ -2,7 +2,7 @@
 // @spec docs/06-requisitos-funcionales/legal/RF-LEG-001.md
 // @spec docs/15-guia-de-estilos/Estilo Componentes.md
 import type { Locale } from "../data/catalog";
-import { getRoutePrefix, SAEVID_CONTACT, UI_COPY } from "../i18n/ui";
+import { getCatalogBasePath, getRoutePrefix, getSaddleUrl, SAEVID_CONTACT, UI_COPY } from "../i18n/ui";
 
 export interface Props {
   locale?: Locale;
@@ -11,6 +11,7 @@ export interface Props {
 const { locale = "es" } = Astro.props;
 const t = UI_COPY[locale];
 const prefix = getRoutePrefix(locale);
+const catalogPath = getCatalogBasePath(locale);
 const currentYear = new Date().getFullYear();
 ---
 
@@ -54,7 +55,7 @@ const currentYear = new Date().getFullYear();
         <ul class="space-y-1 text-xs">
           <li>
             <a
-              href={`${prefix}#polivalentes`}
+              href={getSaddleUrl("alien", locale)}
               class="inline-flex min-h-[44px] items-center no-underline hover:underline"
               style="color: var(--text-secondary);"
             >
@@ -63,7 +64,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
-              href={`${prefix}#polivalentes`}
+              href={getSaddleUrl("s1-2", locale)}
               class="inline-flex min-h-[44px] items-center no-underline hover:underline"
               style="color: var(--text-secondary);"
             >
@@ -72,7 +73,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
-              href={`${prefix}#polivalentes`}
+              href={getSaddleUrl("s2", locale)}
               class="inline-flex min-h-[44px] items-center no-underline hover:underline"
               style="color: var(--text-secondary);"
             >
@@ -81,7 +82,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
-              href={`${prefix}#ultraligeros`}
+              href={getSaddleUrl("delta", locale)}
               class="inline-flex min-h-[44px] items-center no-underline hover:underline"
               style="color: var(--text-secondary);"
             >
@@ -110,7 +111,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
-              href={`${prefix}#comparativa`}
+              href={`${catalogPath}#saddle-finder`}
               class="inline-flex min-h-[44px] items-center no-underline hover:underline"
               style="color: var(--text-secondary);"
             >
@@ -119,7 +120,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
-              href={`${prefix}#comparativa`}
+              href={`${getSaddleUrl("alien", locale)}#faq`}
               class="inline-flex min-h-[44px] items-center no-underline hover:underline"
               style="color: var(--text-secondary);"
             >

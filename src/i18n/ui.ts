@@ -149,6 +149,26 @@ export const UI_COPY: Record<
   },
 };
 
+export function getCatalogBasePath(locale: Locale): string {
+  return locale === "es" ? "/es/sillines" : "/en/saddles";
+}
+
+export function getSaddleUrl(slug: string, locale: Locale): string {
+  return `${getCatalogBasePath(locale)}/${slug}`;
+}
+
+export function getCustomStudioUrl(
+  locale: Locale,
+  params?: { modelo?: string; acabado?: string },
+): string {
+  const base = locale === "es" ? "/es/personalizacion" : "/en/custom-studio";
+  if (!params?.modelo && !params?.acabado) return base;
+  const search = new URLSearchParams();
+  if (params.modelo) search.set("modelo", params.modelo);
+  if (params.acabado) search.set("acabado", params.acabado);
+  return `${base}?${search.toString()}`;
+}
+
 export function getRoutePrefix(locale: Locale): string {
   return locale === "es" ? "/es" : "/en";
 }
@@ -159,7 +179,6 @@ export function translatePath(
 ): string {
   const clean = currentPath.replace(/\/+$/, "") || "/";
   const pairs: Array<[string, string]> = [
-    ["/es", "/en"],
     ["/es/sillines", "/en/saddles"],
     ["/es/personalizacion", "/en/custom-studio"],
     ["/es/guia-compatibilidad", "/en/compatibility-guide"],
@@ -167,6 +186,7 @@ export function translatePath(
     ["/es/fabricacion-asturias", "/en/handcrafted-spain"],
     ["/es/carrito", "/en/cart"],
     ["/es/checkout", "/en/checkout"],
+    ["/es", "/en"],
   ];
 
   for (const [esPath, enPath] of pairs) {

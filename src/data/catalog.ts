@@ -311,6 +311,44 @@ export const SADDLE_CATALOG: SaddleModel[] = [
   },
 ];
 
+export interface SaddleFaq {
+  questionEs: string;
+  answerEs: string;
+  questionEn: string;
+  answerEn: string;
+}
+
+export const COMMON_SADDLE_FAQS: SaddleFaq[] = [
+  {
+    questionEs:
+      "¿Es cómodo un sillín 100 % fibra de carbono sin acolchado de espuma?",
+    answerEs:
+      "Sí. La carcasa laminada a mano en autoclave está diseñada con espesores variables para ofrecer una flexión controlada bajo los isquiones que absorbe vibraciones del asfalto o sendero sin compresión de espuma blanda. Además dispones de 20 días de prueba real en tu bicicleta con reembolso.",
+    questionEn: "Is a 100% carbon saddle comfortable without foam padding?",
+    answerEn:
+      "Yes. Our hand-laid autoclave carbon shell uses calibrated laminate thickness to flex under your sit bones, absorbing road and trail chatter without soft foam collapse. Every standard saddle is also backed by our 20-day real-ride trial.",
+  },
+  {
+    questionEs:
+      "¿Son compatibles los raíles de 7 × 8,5 mm con cualquier tija de sillín?",
+    answerEs:
+      "Son directamente compatibles con la gran mayoría de tijas de apriete vertical (cuna superior e inferior). En tijas de apriete lateral basta con instalar las cunas adaptadoras para raíles ovalados de carbono (7×9 mm) y respetar el par máximo recomendado con llave dinamométrica.",
+    questionEn: "Are 7 × 8.5 mm carbon rails compatible with my seatpost?",
+    answerEn:
+      "They fit virtually all vertical-clamp (top/bottom cradle) seatposts out of the box. For side-clamp seatposts, simply use standard 7×9 mm oval carbon rail adapters and tighten with a calibrated torque wrench.",
+  },
+  {
+    questionEs:
+      "¿Qué diferencia hay entre la gama polivalente (Alien, S1.2, S2) y la de 60 g (Delta, SCR)?",
+    answerEs:
+      "Alien, Alien Corto, S1.2, S1.2 Ancho y S2 están reforzados para uso en carretera, MTB XC y gravel (76–82 g). Delta (140 mm) y SCR (127 mm) miden 240 mm de longitud UCI y pesan solo 60 g, por lo que son exclusivos para carretera, crono y triatlón.",
+    questionEn:
+      "What is the difference between the all-round models and the 60 g Delta / SCR?",
+    answerEn:
+      "Alien, Alien Corto, S1.2, S1.2 Ancho and S2 are structurally reinforced for road, MTB XC and gravel (76–82 g). Delta (140 mm) and SCR (127 mm) feature a 240 mm UCI-legal length at just 60 g for road, TT and triathlon only.",
+  },
+];
+
 export function formatEuro(cents: number, locale: Locale = "es"): string {
   const value = (cents / 100).toFixed(2);
   return locale === "es" ? `${value.replace(".", ",")} €` : `€${value}`;

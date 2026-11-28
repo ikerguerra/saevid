@@ -28,4 +28,5 @@ Feature: Configuración de ficha de sillín y verificación técnica de compatib
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos:** [[RF-CAT-004]]
+- **Implementación y tests (`@spec`):** `tests/catalogo-finder.spec.ts`
 <!-- /AUTO:TRAZABILIDAD -->

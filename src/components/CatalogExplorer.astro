@@ -1,0 +1,633 @@
+---
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-002.md
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-003.md
+// @spec docs/15-guia-de-estilos/Estilo Componentes.md
+import {
+  formatEuro,
+  type Locale,
+  SADDLE_CATALOG,
+} from "../data/catalog";
+import { getSaddleUrl } from "../i18n/ui";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEs = locale === "es";
+
+const catalogPayload = SADDLE_CATALOG.map((s) => ({
+  slug: s.slug,
+  name: s.name,
+  weightGrams: s.weightGrams,
+  weightDisplay: s.weightDisplay,
+  widthMm: s.widthMm,
+  lengthMm: s.lengthMm ?? 267,
+  lengthDisplay: isEs ? s.lengthDisplayEs : s.lengthDisplayEn,
+  prostaticCutout: s.prostaticCutout,
+  prostaticLabel: isEs ? s.prostaticLabelEs : s.prostaticLabelEn,
+  disciplines: s.disciplines,
+  disciplinesLabel: isEs ? s.disciplinesLabelEs : s.disciplinesLabelEn,
+  priceFormatted: formatEuro(s.priceCents, locale),
+  url: getSaddleUrl(s.slug, locale),
+  subtitle: isEs ? s.subtitleEs : s.subtitleEn,
+}));
+---
+
+<!-- 1. FILTROS INSTANTÁNEOS + GRID DEL CATÁLOGO (RF-CAT-002) -->
+<section class="py-10" aria-labelledby="catalog-title">
+  <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
+    <div class="mb-8 space-y-2">
+      <h1
+        id="catalog-title"
+        class="text-3xl font-bold sm:text-4xl"
+        style="font-family: var(--font-display);"
+      >
+        {isEs ? "Catálogo y Comparador de Sillines Saevid" : "Saevid Carbon Saddles Catalog & Comparator"}
+      </h1>
+      <p class="max-w-2xl text-sm" style="color: var(--text-secondary);">
+        {
+          isEs
+            ? "Filtra los 7 modelos hechos a mano en Gijón por disciplina, apertura antiprostática o anchura de apoyo (127, 140 y 143 mm)."
+            : "Filter all 7 handmade models from Gijón by riding discipline, central relief cutout or sit-bone support width (127, 140 and 143 mm)."
+        }
+      </p>
+    </div>
+
+    <!-- Barra de filtros accesibles -->
+    <div
+      class="mb-8 grid gap-4 rounded-[var(--radius-sm)] border p-4 sm:grid-cols-3"
+      style="background-color: var(--surface-elevated); border-color: var(--border-default);"
+      role="region"
+      aria-label={isEs ? "Filtros de catálogo" : "Catalog filters"}
+    >
+      <div>
+        <label
+          for="filter-discipline"
+          class="mb-1.5 block text-[11px] font-medium uppercase tracking-wider"
+          style="font-family: var(--font-mono); color: var(--text-secondary);"
+        >
+          {isEs ? "Disciplina" : "Discipline"}
+        </label>
+        <select
+          id="filter-discipline"
+          class="min-h-[44px] w-full rounded-[var(--radius-sm)] border px-3 text-xs"
+          style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+        >
+          <option value="all">{isEs ? "Todas las disciplinas" : "All disciplines"}</option>
+          <option value="road">{isEs ? "Carretera" : "Road"}</option>
+          <option value="mtb">{isEs ? "MTB XC / Gravel" : "MTB XC / Gravel"}</option>
+          <option value="triathlon">{isEs ? "Triatlón / Contrarreloj" : "Triathlon / TT"}</option>
+        </select>
+      </div>
+
+      <div>
+        <label
+          for="filter-cutout"
+          class="mb-1.5 block text-[11px] font-medium uppercase tracking-wider"
+          style="font-family: var(--font-mono); color: var(--text-secondary);"
+        >
+          {isEs ? "Canal antiprostático" : "Relief Cutout"}
+        </label>
+        <select
+          id="filter-cutout"
+          class="min-h-[44px] w-full rounded-[var(--radius-sm)] border px-3 text-xs"
+          style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+        >
+          <option value="all">{isEs ? "Todos" : "All"}</option>
+          <option value="yes">{isEs ? "Con apertura antiprostática" : "With central cutout"}</option>
+          <option value="no">{isEs ? "Carcasa continua / rebajada" : "Closed / recessed shell"}</option>
+        </select>
+      </div>
+
+      <div>
+        <label
+          for="filter-width"
+          class="mb-1.5 block text-[11px] font-medium uppercase tracking-wider"
+          style="font-family: var(--font-mono); color: var(--text-secondary);"
+        >
+          {isEs ? "Anchura de apoyo" : "Saddle Width"}
+        </label>
+        <select
+          id="filter-width"
+          class="min-h-[44px] w-full rounded-[var(--radius-sm)] border px-3 text-xs"
+          style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+        >
+          <option value="all">{isEs ? "Todos los anchos" : "All widths"}</option>
+          <option value="127">127 mm ({isEs ? "Estrecho" : "Narrow"})</option>
+          <option value="140">140 mm (UCI Aero)</option>
+          <option value="143">143 mm ({isEs ? "Ancho" : "Wide"})</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-4 flex items-center justify-between text-xs" style="color: var(--text-secondary);">
+      <span id="catalog-count" role="status" aria-live="polite">
+        {isEs ? `Mostrando ${SADDLE_CATALOG.length} de ${SADDLE_CATALOG.length} modelos` : `Showing ${SADDLE_CATALOG.length} of ${SADDLE_CATALOG.length} models`}
+      </span>
+      <button
+        type="button"
+        id="filter-reset-top"
+        class="min-h-[44px] px-2 text-xs underline"
+        style="color: var(--text-secondary);"
+      >
+        {isEs ? "Restablecer filtros" : "Reset filters"}
+      </button>
+    </div>
+
+    <!-- Grid de productos filtrable -->
+    <div id="catalog-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        SADDLE_CATALOG.map((saddle) => (
+          <article
+            class="catalog-card flex flex-col items-center rounded-[var(--radius-sm)] border p-5 text-center transition-colors hover:bg-[#121212]"
+            style="background-color: #0d0d0d; border-color: var(--border-subtle);"
+            data-slug={saddle.slug}
+            data-disciplines={saddle.disciplines.join(",")}
+            data-cutout={saddle.prostaticCutout ? "yes" : "no"}
+            data-width={String(saddle.widthMm)}
+          >
+            <div class="mb-3 flex h-[130px] w-full items-center justify-center">
+              <img
+                src={saddle.image}
+                alt={saddle.name}
+                width="220"
+                height="118"
+                class="max-h-[118px] w-auto object-contain"
+              />
+            </div>
+            <div class="mb-3 flex gap-1.5" aria-hidden="true">
+              <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent-primary);" />
+              <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--text-primary);" />
+              <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--text-primary);" />
+            </div>
+            <h2 class="mb-1 text-xs font-bold uppercase tracking-wide" style="color: var(--text-primary);">
+              {saddle.name} ({saddle.weightDisplay})
+            </h2>
+            <p class="mb-2 text-xs" style="color: var(--text-secondary);">
+              {saddle.widthMm} × {isEs ? saddle.lengthDisplayEs : saddle.lengthDisplayEn}
+            </p>
+            <p class="mb-4 text-base font-bold" style="color: var(--text-primary);">
+              {saddle.originalPriceCents && (
+                <del class="mr-1.5 text-xs font-normal" style="color: var(--text-muted);">
+                  {formatEuro(saddle.originalPriceCents, locale)}
+                </del>
+              )}
+              {saddle.isFromPrice ? (isEs ? "Desde " : "From ") : ""}
+              {formatEuro(saddle.priceCents, locale)}
+            </p>
+            <div class="mt-auto flex w-full gap-2">
+              <a
+                href={getSaddleUrl(saddle.slug, locale)}
+                class="saevid-btn saevid-btn-outline flex-1"
+              >
+                {isEs ? "Ver sillín" : "View saddle"}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Estado vacío guiado (RNF-UX-003) -->
+    <div
+      id="catalog-empty"
+      hidden
+      class="mt-6 rounded-[var(--radius-sm)] border p-8 text-center"
+      style="background-color: var(--surface-elevated); border-color: var(--border-default);"
+    >
+      <p class="mb-4 text-sm" style="color: var(--text-secondary);">
+        {
+          isEs
+            ? "Ningún modelo coincide con esa combinación exacta de filtros (por ejemplo, nuestros modelos de 60 g son exclusivos de carretera y sin apertura)."
+            : "No model matches that exact combination of filters (for example, our 60 g models are road-only without a cutout)."
+        }
+      </p>
+      <button type="button" id="filter-reset-empty" class="saevid-btn saevid-btn-primary">
+        {isEs ? "Mostrar los 7 modelos" : "Show all 7 models"}
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ASISTENTE SAEVID SADDLE FINDER EN 3 PASOS (RF-CAT-003) -->
+<section
+  id="saddle-finder"
+  class="border-t py-12"
+  style="border-color: var(--border-subtle);"
+  aria-labelledby="finder-h2"
+>
+  <div class="mx-auto max-w-[920px] px-4 sm:px-6">
+    <div
+      class="rounded-[var(--radius-md)] border p-6 sm:p-8"
+      style="background-color: var(--surface-elevated); border-color: var(--border-default);"
+    >
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="finder-h2" class="text-2xl font-bold" style="font-family: var(--font-display);">
+            {isEs ? "Saevid Saddle Finder (3 pasos)" : "Saevid Saddle Finder (3 steps)"}
+          </h2>
+          <p class="text-xs" style="color: var(--text-secondary);">
+            {
+              isEs
+                ? "Te recomendamos el sillín ideal según tu disciplina, preferencia perineal y anchura."
+                : "Get a tailored saddle recommendation based on discipline, cutout preference and width."
+            }
+          </p>
+        </div>
+        <span
+          id="finder-progress"
+          class="text-xs font-semibold"
+          style="font-family: var(--font-mono); color: var(--accent-primary);"
+          role="status"
+          aria-live="polite"
+        >
+          {isEs ? "Paso 1 de 3" : "Step 1 of 3"}
+        </span>
+      </div>
+
+      <!-- Paso 1 -->
+      <div id="finder-step-1" class="space-y-4">
+        <p class="text-sm font-semibold" style="color: var(--text-primary);">
+          {isEs ? "1. ¿Qué disciplina principal practicas?" : "1. What is your primary discipline?"}
+        </p>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <button type="button" class="finder-opt saevid-btn saevid-btn-outline" data-step="1" data-value="road">
+            {isEs ? "Carretera / Gran Fondo" : "Road / Endurance"}
+          </button>
+          <button type="button" class="finder-opt saevid-btn saevid-btn-outline" data-step="1" data-value="mtb">
+            {isEs ? "MTB XC / Maratón / Gravel" : "MTB XC / Marathon / Gravel"}
+          </button>
+          <button type="button" class="finder-opt saevid-btn saevid-btn-outline" data-step="1" data-value="triathlon">
+            {isEs ? "Triatlón / Contrarreloj" : "Triathlon / Time Trial"}
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 2 -->
+      <div id="finder-step-2" hidden class="space-y-4">
+        <p class="text-sm font-semibold" style="color: var(--text-primary);">
+          {isEs ? "2. ¿Prefieres apertura antiprostática central?" : "2. Do you prefer a central relief cutout?"}
+        </p>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <button type="button" class="finder-opt saevid-btn saevid-btn-outline" data-step="2" data-value="yes">
+            {isEs ? "Sí, alivio perineal abierto" : "Yes, open central cutout"}
+          </button>
+          <button type="button" class="finder-opt saevid-btn saevid-btn-outline" data-step="2" data-value="no">
+            {isEs ? "No / Prefiero carcasa continua" : "No / Closed or contoured shell"}
+          </button>
+        </div>
+        <button type="button" id="finder-back-2" class="min-h-[44px] text-xs underline" style="color: var(--text-secondary);">
+          ← {isEs ? "Volver al paso 1" : "Back to step 1"}
+        </button>
+      </div>
+
+      <!-- Paso 3 -->
+      <div id="finder-step-3" hidden class="space-y-4">
+        <p class="text-sm font-semibold" style="color: var(--text-primary);">
+          {isEs ? "3. ¿Qué anchura de apoyo o longitud prefieres?" : "3. Which support width or length do you prefer?"}
+        </p>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <button type="button" class="finder-opt saevid-btn saevid-btn-outline" data-step="3" data-value="narrow">
+            {isEs ? "Estrecho (127 mm)" : "Narrow (127 mm)"}
+          </button>
+          <button type="button" class="finder-opt saevid-btn saevid-btn-outline" data-step="3" data-value="wide">
+            {isEs ? "Estándar / Ancho (140–143 mm)" : "Standard / Wide (140–143 mm)"}
+          </button>
+          <button type="button" class="finder-opt saevid-btn saevid-btn-outline" data-step="3" data-value="short">
+            {isEs ? "Nariz corta (Short-Fit / 240 mm)" : "Short-nose (Short-Fit / 240 mm)"}
+          </button>
+        </div>
+        <button type="button" id="finder-back-3" class="min-h-[44px] text-xs underline" style="color: var(--text-secondary);">
+          ← {isEs ? "Volver al paso 2" : "Back to step 2"}
+        </button>
+      </div>
+
+      <!-- Resultado -->
+      <div id="finder-result" hidden class="space-y-4">
+        <p class="text-xs uppercase tracking-wider" style="font-family: var(--font-mono); color: var(--accent-primary);">
+          {isEs ? "Recomendación Saevid" : "Recommended Saevid Saddle"}
+        </p>
+        <div
+          class="flex flex-col justify-between gap-4 rounded-[var(--radius-sm)] border p-5 sm:flex-row sm:items-center"
+          style="background-color: var(--surface-card); border-color: var(--border-strong);"
+        >
+          <div class="space-y-1">
+            <h3 id="finder-rec-name" class="text-xl font-bold" style="color: var(--text-primary);" />
+            <p id="finder-rec-why" class="text-xs leading-relaxed" style="color: var(--text-secondary);" />
+          </div>
+          <div class="flex shrink-0 flex-wrap gap-2">
+            <a id="finder-rec-link" href="#comparativa" class="saevid-btn saevid-btn-primary">
+              {isEs ? "Ver ficha técnica" : "View saddle"}
+            </a>
+            <button type="button" id="finder-restart" class="saevid-btn saevid-btn-outline">
+              {isEs ? "Repetir" : "Restart"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. COMPARADOR DE SILUETAS A ESCALA 1:1 (RF-CAT-003) -->
+<section
+  id="comparador-siluetas"
+  class="border-t py-12"
+  style="border-color: var(--border-subtle);"
+  aria-labelledby="sil-h2"
+>
+  <div class="mx-auto max-w-[1000px] px-4 sm:px-6">
+    <h2 id="sil-h2" class="mb-2 text-center text-2xl font-bold" style="font-family: var(--font-display);">
+      {isEs ? "Comparador visual de siluetas a escala (mm)" : "Scaled Geometry Silhouette Comparator (mm)"}
+    </h2>
+    <p class="mb-8 text-center text-xs" style="color: var(--text-secondary);">
+      {
+        isEs
+          ? "Superpone dos modelos para comparar al milímetro su longitud (240–270 mm) y anchura (127–143 mm)."
+          : "Overlay any two models to inspect exact length (240–270 mm) and width (127–143 mm) differences."
+      }
+    </p>
+
+    <div class="mb-6 grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="sil-model-a" class="mb-1.5 block text-xs font-medium" style="color: var(--text-secondary);">
+          {isEs ? "Modelo A (Contorno Oro Anodizado)" : "Model A (Anodized Gold Outline)"}
+        </label>
+        <select
+          id="sil-model-a"
+          class="min-h-[44px] w-full rounded-[var(--radius-sm)] border px-3 text-xs"
+          style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+        >
+          {
+            SADDLE_CATALOG.map((s) => (
+              <option value={s.slug} selected={s.slug === "alien"}>
+                {s.name} ({s.widthMm} × {s.lengthMm ?? 267} mm · {s.weightDisplay})
+              </option>
+            ))
+          }
+        </select>
+      </div>
+      <div>
+        <label for="sil-model-b" class="mb-1.5 block text-xs font-medium" style="color: var(--text-secondary);">
+          {isEs ? "Modelo B (Contorno Blanco)" : "Model B (White Outline)"}
+        </label>
+        <select
+          id="sil-model-b"
+          class="min-h-[44px] w-full rounded-[var(--radius-sm)] border px-3 text-xs"
+          style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+        >
+          {
+            SADDLE_CATALOG.map((s) => (
+              <option value={s.slug} selected={s.slug === "scr"}>
+                {s.name} ({s.widthMm} × {s.lengthMm ?? 267} mm · {s.weightDisplay})
+              </option>
+            ))
+          }
+        </select>
+      </div>
+    </div>
+
+    <div
+      class="rounded-[var(--radius-md)] border p-6 text-center"
+      style="background-color: var(--surface-elevated); border-color: var(--border-default);"
+    >
+      <svg
+        id="silhouette-svg"
+        viewBox="0 0 340 190"
+        class="mx-auto h-auto w-full max-w-[520px]"
+        role="img"
+        aria-label={isEs ? "Superposición geométrica a escala de dos sillines Saevid" : "Scaled geometric overlay of two Saevid saddles"}
+      >
+        <line x1="20" y1="95" x2="320" y2="95" stroke="#222222" stroke-dasharray="4 4" stroke-width="1" />
+        <path id="sil-path-b" d="" fill="rgba(245,245,245,0.06)" stroke="#f5f5f5" stroke-width="2" />
+        <path id="sil-path-a" d="" fill="rgba(229,152,25,0.12)" stroke="#e59819" stroke-width="2" />
+      </svg>
+      <p
+        id="sil-delta"
+        class="mt-4 text-xs"
+        style="font-family: var(--font-mono); color: var(--text-secondary);"
+        role="status"
+        aria-live="polite"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- 4. TABLA COMPARATIVA UNIFICADA -->
+<section id="comparativa" class="border-t py-12" style="border-color: var(--border-subtle);" aria-labelledby="comp-table-h2">
+  <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
+    <h2 id="comp-table-h2" class="mb-8 text-center text-2xl font-bold" style="font-family: var(--font-display);">
+      {isEs ? "Tabla comparativa técnica completa" : "Full Technical Comparison Table"}
+    </h2>
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-left text-xs">
+        <thead>
+          <tr class="border-b" style="border-color: var(--border-default); color: var(--text-primary);">
+            <th class="px-4 py-3 font-semibold">{isEs ? "Modelo" : "Model"}</th>
+            <th class="px-4 py-3 font-semibold">{isEs ? "Peso" : "Weight"}</th>
+            <th class="px-4 py-3 font-semibold">{isEs ? "Dimensiones" : "Dimensions"}</th>
+            <th class="px-4 py-3 font-semibold">{isEs ? "Antiprostático" : "Cutout"}</th>
+            <th class="px-4 py-3 font-semibold">{isEs ? "Disciplinas" : "Disciplines"}</th>
+            <th class="px-4 py-3 text-right font-semibold">{isEs ? "Precio" : "Price"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            SADDLE_CATALOG.map((item) => (
+              <tr class="border-b" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+                <td class="px-4 py-3.5 font-semibold">
+                  <a href={getSaddleUrl(item.slug, locale)} class="underline" style="color: var(--text-primary);">
+                    {item.name}
+                  </a>
+                </td>
+                <td class="px-4 py-3.5">{item.weightDisplay}</td>
+                <td class="px-4 py-3.5">{item.widthMm} × {isEs ? item.lengthDisplayEs : item.lengthDisplayEn}</td>
+                <td class="px-4 py-3.5">{isEs ? item.prostaticLabelEs : item.prostaticLabelEn}</td>
+                <td class="px-4 py-3.5">{isEs ? item.disciplinesLabelEs : item.disciplinesLabelEn}</td>
+                <td class="px-4 py-3.5 text-right font-semibold" style="color: var(--text-primary);">
+                  {item.isFromPrice ? (isEs ? "Desde " : "From ") : ""}
+                  {formatEuro(item.priceCents, locale)}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ catalogPayload, isEs }}>
+  (() => {
+    const discSelect = document.getElementById("filter-discipline");
+    const cutSelect = document.getElementById("filter-cutout");
+    const widthSelect = document.getElementById("filter-width");
+    const cards = [...document.querySelectorAll(".catalog-card")];
+    const countEl = document.getElementById("catalog-count");
+    const emptyEl = document.getElementById("catalog-empty");
+    const resetTop = document.getElementById("filter-reset-top");
+    const resetEmpty = document.getElementById("filter-reset-empty");
+
+    function applyFilters() {
+      const d = discSelect?.value || "all";
+      const c = cutSelect?.value || "all";
+      const w = widthSelect?.value || "all";
+      let shown = 0;
+
+      for (const card of cards) {
+        const discs = (card.getAttribute("data-disciplines") || "").split(",");
+        const cut = card.getAttribute("data-cutout") || "";
+        const width = card.getAttribute("data-width") || "";
+        const ok =
+          (d === "all" || discs.includes(d)) &&
+          (c === "all" || cut === c) &&
+          (w === "all" || width === w);
+        card.toggleAttribute("hidden", !ok);
+        if (ok) shown += 1;
+      }
+
+      if (countEl) {
+        countEl.textContent = isEs
+          ? `Mostrando ${shown} de ${cards.length} modelos`
+          : `Showing ${shown} of ${cards.length} models`;
+      }
+      if (emptyEl) {
+        emptyEl.toggleAttribute("hidden", shown > 0);
+      }
+    }
+
+    function resetFilters() {
+      if (discSelect) discSelect.value = "all";
+      if (cutSelect) cutSelect.value = "all";
+      if (widthSelect) widthSelect.value = "all";
+      applyFilters();
+    }
+
+    discSelect?.addEventListener("change", applyFilters);
+    cutSelect?.addEventListener("change", applyFilters);
+    widthSelect?.addEventListener("change", applyFilters);
+    resetTop?.addEventListener("click", resetFilters);
+    resetEmpty?.addEventListener("click", resetFilters);
+
+    // Saddle Finder (3 pasos)
+    const state = { discipline: "road", cutout: "yes", pref: "wide" };
+    const step1 = document.getElementById("finder-step-1");
+    const step2 = document.getElementById("finder-step-2");
+    const step3 = document.getElementById("finder-step-3");
+    const resultEl = document.getElementById("finder-result");
+    const progressEl = document.getElementById("finder-progress");
+    const recName = document.getElementById("finder-rec-name");
+    const recWhy = document.getElementById("finder-rec-why");
+    const recLink = document.getElementById("finder-rec-link");
+
+    function showFinderStep(step) {
+      step1?.toggleAttribute("hidden", step !== 1);
+      step2?.toggleAttribute("hidden", step !== 2);
+      step3?.toggleAttribute("hidden", step !== 3);
+      resultEl?.toggleAttribute("hidden", step !== 4);
+      if (progressEl) {
+        progressEl.textContent =
+          step <= 3
+            ? isEs
+              ? `Paso ${step} de 3`
+              : `Step ${step} of 3`
+            : isEs
+              ? "Resultado listo"
+              : "Match found";
+      }
+    }
+
+    function recommendModel() {
+      let targetSlug = "alien";
+      if (state.cutout === "yes") {
+        targetSlug = state.pref === "short" ? "alien-corto" : "alien";
+      } else if (state.discipline === "mtb") {
+        targetSlug = state.pref === "wide" ? "s1-2-ancho" : state.pref === "narrow" ? "s2" : "s1-2";
+      } else if (state.discipline === "triathlon" || state.pref === "short") {
+        targetSlug = state.pref === "narrow" ? "scr" : "delta";
+      } else {
+        targetSlug = state.pref === "wide" ? "s1-2-ancho" : "s1-2";
+      }
+
+      const found = catalogPayload.find((x) => x.slug === targetSlug) || catalogPayload[0];
+      if (recName) recName.textContent = `${found.name} (${found.weightDisplay}) — ${found.priceFormatted}`;
+      if (recWhy) {
+        recWhy.textContent = isEs
+          ? `Geometría ${found.widthMm} × ${found.lengthDisplay} · ${found.disciplinesLabel} · Canal: ${found.prostaticLabel}.`
+          : `Geometry ${found.widthMm} × ${found.lengthDisplay} · ${found.disciplinesLabel} · Cutout: ${found.prostaticLabel}.`;
+      }
+      if (recLink) recLink.setAttribute("href", found.url);
+      showFinderStep(4);
+    }
+
+    for (const btn of document.querySelectorAll(".finder-opt")) {
+      btn.addEventListener("click", () => {
+        const s = btn.getAttribute("data-step");
+        const val = btn.getAttribute("data-value") || "";
+        if (s === "1") {
+          state.discipline = val;
+          showFinderStep(2);
+        } else if (s === "2") {
+          state.cutout = val;
+          showFinderStep(3);
+        } else if (s === "3") {
+          state.pref = val;
+          recommendModel();
+        }
+      });
+    }
+
+    document.getElementById("finder-back-2")?.addEventListener("click", () => showFinderStep(1));
+    document.getElementById("finder-back-3")?.addEventListener("click", () => showFinderStep(2));
+    document.getElementById("finder-restart")?.addEventListener("click", () => showFinderStep(1));
+
+    // Comparador de siluetas a escala 1:1
+    const selA = document.getElementById("sil-model-a");
+    const selB = document.getElementById("sil-model-b");
+    const pathA = document.getElementById("sil-path-a");
+    const pathB = document.getElementById("sil-path-b");
+    const deltaEl = document.getElementById("sil-delta");
+
+    function buildSaddlePath(lengthMm, widthMm) {
+      const cy = 95;
+      const startX = 35;
+      const endX = startX + lengthMm;
+      const halfW = widthMm / 2;
+      const noseHalf = 15;
+      const midX = startX + lengthMm * 0.45;
+      const tailCtrlX = startX + lengthMm * 0.88;
+
+      return [
+        `M ${startX} ${cy - noseHalf}`,
+        `C ${midX} ${cy - noseHalf}, ${tailCtrlX} ${cy - halfW}, ${endX - 18} ${cy - halfW}`,
+        `Q ${endX} ${cy - halfW}, ${endX} ${cy - halfW * 0.45}`,
+        `Q ${endX - 10} ${cy}, ${endX} ${cy + halfW * 0.45}`,
+        `Q ${endX} ${cy + halfW}, ${endX - 18} ${cy + halfW}`,
+        `C ${tailCtrlX} ${cy + halfW}, ${midX} ${cy + noseHalf}, ${startX} ${cy + noseHalf}`,
+        `Q ${startX - 10} ${cy}, ${startX} ${cy - noseHalf} Z`,
+      ].join(" ");
+    }
+
+    function updateSilhouettes() {
+      const mA = catalogPayload.find((x) => x.slug === selA?.value) || catalogPayload[0];
+      const mB = catalogPayload.find((x) => x.slug === selB?.value) || catalogPayload[6];
+      if (pathA) pathA.setAttribute("d", buildSaddlePath(mA.lengthMm, mA.widthMm));
+      if (pathB) pathB.setAttribute("d", buildSaddlePath(mB.lengthMm, mB.widthMm));
+
+      if (deltaEl) {
+        const dL = mA.lengthMm - mB.lengthMm;
+        const dW = mA.widthMm - mB.widthMm;
+        const dG = mA.weightGrams - mB.weightGrams;
+        const fmt = (n, unit) => `${n >= 0 ? "+" : ""}${n} ${unit}`;
+        deltaEl.textContent = isEs
+          ? `${mA.name} vs ${mB.name} → Δ Largo: ${fmt(dL, "mm")} · Δ Ancho: ${fmt(dW, "mm")} · Δ Peso: ${fmt(dG, "g")}`
+          : `${mA.name} vs ${mB.name} → Δ Length: ${fmt(dL, "mm")} · Δ Width: ${fmt(dW, "mm")} · Δ Weight: ${fmt(dG, "g")}`;
+      }
+    }
+
+    selA?.addEventListener("change", updateSilhouettes);
+    selB?.addEventListener("change", updateSilhouettes);
+    updateSilhouettes();
+  })();
+</script>

@@ -20,5 +20,5 @@ Validación sintáctica sin errores de datos estructurados en cada plantilla de 
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Implementación y tests (`@spec`):** `src/pages/es/sillines/[slug].astro`
 <!-- /AUTO:TRAZABILIDAD -->

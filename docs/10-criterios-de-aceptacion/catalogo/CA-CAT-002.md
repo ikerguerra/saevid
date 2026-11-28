@@ -39,4 +39,5 @@ Feature: Comparación técnica, recomendación guiada Saddle Finder y superposic
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos:** [[RF-CAT-002]], [[RF-CAT-003]]
+- **Implementación y tests (`@spec`):** `tests/catalogo-finder.spec.ts`
 <!-- /AUTO:TRAZABILIDAD -->

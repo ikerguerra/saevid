@@ -1,0 +1,456 @@
+---
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-004.md
+// @spec docs/15-guia-de-estilos/Estilo Componentes.md
+import {
+  COMMON_SADDLE_FAQS,
+  formatEuro,
+  getSaddleBySlug,
+  type Locale,
+  SADDLE_CATALOG,
+  type SaddleModel,
+} from "../data/catalog";
+import { getCatalogBasePath, getCustomStudioUrl, getSaddleUrl } from "../i18n/ui";
+
+export interface Props {
+  saddle: SaddleModel;
+  locale: Locale;
+}
+
+const { saddle, locale } = Astro.props;
+const isEs = locale === "es";
+const sibling = saddle.siblingSlug ? getSaddleBySlug(saddle.siblingSlug) : undefined;
+const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "matte" });
+---
+
+<!-- 1. BUY BOX INMEDIATO ARRIBA DEL PLIEGUE (FLW-02 + FLW-03) -->
+<section class="border-b py-8 sm:py-12" style="border-color: var(--border-subtle);" aria-labelledby="buy-h1">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+    <nav aria-label={isEs ? "Migas de pan" : "Breadcrumb"} class="mb-6 text-xs" style="font-family: var(--font-mono); color: var(--text-muted);">
+      <a href={getCatalogBasePath(locale)} class="underline" style="color: var(--text-secondary);">
+        {isEs ? "Sillines de Carbono" : "Carbon Saddles"}
+      </a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span style="color: var(--text-primary);">{saddle.name}</span>
+    </nav>
+
+    <div class="grid items-start gap-10 lg:grid-cols-2">
+      <!-- Galería con botones accesibles -->
+      <div class="text-center">
+        <div class="flex min-h-[260px] items-center justify-center rounded-[var(--radius-sm)] p-4" style="background-color: var(--surface-bg);">
+          <img
+            id="pdp-main-img"
+            src={saddle.image}
+            alt={`${saddle.name} — ${isEs ? saddle.subtitleEs : saddle.subtitleEn}`}
+            width="640"
+            height="342"
+            loading="eager"
+            decoding="async"
+            class="max-h-[280px] w-auto object-contain"
+          />
+        </div>
+        <div class="mt-4 grid grid-cols-4 gap-3" role="group" aria-label={isEs ? "Vistas del producto" : "Product views"}>
+          <button
+            type="button"
+            class="pdp-thumb flex h-[62px] items-center justify-center rounded-[var(--radius-sm)] border p-1"
+            style="background-color: var(--surface-elevated); border-color: var(--text-primary);"
+            aria-pressed="true"
+            aria-label={isEs ? "Vista principal carbono mate" : "Main matte carbon view"}
+            data-src="/images/saddle-alien-cutout.png"
+          >
+            <img src="/images/saddle-alien-cutout.png" alt="" width="80" height="44" class="h-full w-full object-contain" />
+          </button>
+          <button
+            type="button"
+            class="pdp-thumb flex h-[62px] items-center justify-center rounded-[var(--radius-sm)] border p-1"
+            style="background-color: var(--surface-elevated); border-color: var(--border-default);"
+            aria-pressed="false"
+            aria-label={isEs ? "Detalle macro raíles 7 por 8,5 mm" : "Macro detail 7x8.5 mm rails"}
+            data-src="/images/carbon-macro-detail.jpg"
+          >
+            <img src="/images/carbon-macro-detail.jpg" alt="" width="80" height="44" class="h-full w-full object-cover" />
+          </button>
+          <button
+            type="button"
+            class="pdp-thumb flex h-[62px] items-center justify-center rounded-[var(--radius-sm)] border p-1"
+            style="background-color: var(--surface-elevated); border-color: var(--border-default);"
+            aria-pressed="false"
+            aria-label={isEs ? "Vista de estudio iluminación lateral" : "Studio rim lighting view"}
+            data-src="/images/saddle-alien-hero.jpg"
+          >
+            <img src="/images/saddle-alien-hero.jpg" alt="" width="80" height="44" class="h-full w-full object-cover" />
+          </button>
+          <button
+            type="button"
+            class="pdp-thumb flex h-[62px] items-center justify-center rounded-[var(--radius-sm)] border p-1"
+            style="background-color: var(--surface-elevated); border-color: var(--border-default);"
+            aria-pressed="false"
+            aria-label={isEs ? "Detalle tejido carbono autoclave" : "Autoclave carbon weave detail"}
+            data-src="/images/carbon-macro-detail.jpg"
+          >
+            <img src="/images/carbon-macro-detail.jpg" alt="" width="80" height="44" class="h-full w-full object-cover" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel de Configuración y Compra -->
+      <div>
+        <h1 id="buy-h1" class="mb-2 text-3xl font-bold" style="font-family: var(--font-display);">
+          {saddle.name} ({saddle.widthMm} × {isEs ? saddle.lengthDisplayEs : saddle.lengthDisplayEn})
+        </h1>
+
+        <p class="mb-3 text-xl font-bold" style="color: var(--text-primary);">
+          {saddle.originalPriceCents && (
+            <del class="mr-2 text-sm font-normal" style="color: var(--text-muted);">
+              {formatEuro(saddle.originalPriceCents, locale)}
+            </del>
+          )}
+          {saddle.isFromPrice ? (isEs ? "Desde " : "From ") : ""}
+          {formatEuro(saddle.priceCents, locale)}
+          <span class="ml-2 text-xs font-normal" style="color: var(--text-secondary);">
+            {isEs ? "IVA incluido" : "VAT included"}
+          </span>
+        </p>
+
+        <p class="mb-5 text-xs leading-relaxed" style="color: var(--text-secondary);">
+          {isEs ? saddle.descriptionEs : saddle.descriptionEn}
+        </p>
+
+        <!-- Selector 1: Geometría Hermana -->
+        {sibling && (
+          <div class="mb-4">
+            <span class="mb-2 block text-[11px] uppercase tracking-wider" style="font-family: var(--font-mono); color: var(--text-secondary);">
+              {isEs ? "1. Geometría y Longitud" : "1. Geometry & Length"}
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="inline-flex min-h-[44px] items-center rounded-[var(--radius-sm)] border px-3 text-xs font-semibold"
+                style="background-color: var(--surface-elevated); border-color: var(--text-primary); color: var(--text-primary);"
+              >
+                {saddle.name} ({saddle.widthMm} mm · {formatEuro(saddle.priceCents, locale)})
+              </span>
+              <a
+                href={getSaddleUrl(sibling.slug, locale)}
+                class="inline-flex min-h-[44px] items-center rounded-[var(--radius-sm)] border px-3 text-xs no-underline hover:border-[#f5f5f5]"
+                style="background-color: var(--surface-elevated); border-color: var(--border-default); color: var(--text-secondary);"
+              >
+                {isEs ? saddle.siblingLabelEs : saddle.siblingLabelEn} ({formatEuro(sibling.priceCents, locale)})
+              </a>
+            </div>
+          </div>
+        )}
+
+        <!-- Selector 2: Acabado -->
+        <div class="mb-4">
+          <span class="mb-2 block text-[11px] uppercase tracking-wider" style="font-family: var(--font-mono); color: var(--text-secondary);">
+            {sibling ? (isEs ? "2. Acabado superficial" : "2. Surface Finish") : (isEs ? "1. Acabado superficial" : "1. Surface Finish")}
+          </span>
+          <div class="flex flex-wrap gap-2" role="group" aria-label={isEs ? "Acabado superficial" : "Surface finish"}>
+            <button
+              type="button"
+              class="pdp-finish-btn min-h-[44px] rounded-[var(--radius-sm)] border px-3 text-xs font-semibold"
+              style="background-color: var(--surface-elevated); border-color: var(--text-primary); color: var(--text-primary);"
+              aria-pressed="true"
+              data-finish="matte"
+            >
+              {isEs ? "Carbono Mate" : "Matte Carbon"}
+            </button>
+            <button
+              type="button"
+              class="pdp-finish-btn min-h-[44px] rounded-[var(--radius-sm)] border px-3 text-xs"
+              style="background-color: var(--surface-elevated); border-color: var(--border-default); color: var(--text-secondary);"
+              aria-pressed="false"
+              data-finish="gloss"
+            >
+              {isEs ? "Carbono Brillo" : "Gloss Carbon"}
+            </button>
+            <button
+              type="button"
+              class="pdp-finish-btn min-h-[44px] rounded-[var(--radius-sm)] border px-3 text-xs"
+              style="background-color: var(--surface-elevated); border-color: var(--border-default); color: var(--text-secondary);"
+              aria-pressed="false"
+              data-finish="color"
+            >
+              {isEs ? "Color de Serie" : "Standard Color"}
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="pdp-add-btn"
+          data-slug={saddle.slug}
+          class="saevid-btn saevid-btn-primary mt-2 w-full"
+        >
+          {isEs ? `Añadir al carrito — ${formatEuro(saddle.priceCents, locale)}` : `Add to cart — ${formatEuro(saddle.priceCents, locale)}`}
+        </button>
+
+        <p
+          id="pdp-add-status"
+          class="mt-2 text-xs"
+          style="color: var(--status-success);"
+          role="status"
+          aria-live="polite"
+        />
+
+        <!-- Bloque de Compatibilidad Mecánica Inmediata (FLW-03) -->
+        <div
+          class="mt-4 flex flex-wrap justify-between gap-3 rounded-[var(--radius-sm)] border px-4 py-3 text-xs"
+          style="background-color: #0c0c0c; border-color: var(--border-subtle); color: var(--text-secondary);"
+        >
+          <span>{isEs ? "Raíles:" : "Rails:"} <strong style="color: var(--text-primary);">{saddle.railsMm}</strong></span>
+          <span>{isEs ? "Peso:" : "Weight:"} <strong style="color: var(--text-primary);">{saddle.weightDisplay}</strong></span>
+          <span>
+            {isEs ? "Límite:" : "Max:"} <strong style="color: var(--text-primary);">{saddle.riderWeightLimitKg} kg · {saddle.maxTorqueNm} Nm</strong>
+          </span>
+        </div>
+
+        <p class="mt-3 text-xs" style="color: var(--text-muted);">
+          {
+            isEs
+              ? "Prueba de satisfacción de 20 días en tu bicicleta · 2 años de garantía oficial"
+              : "20-day real-ride satisfaction trial · 2-year official warranty"
+          }
+        </p>
+
+        <!-- Bloque Custom Studio preseleccionado (FLW-06) -->
+        <div
+          class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-sm)] border p-4"
+          style="background-color: #0c0c0c; border-color: var(--border-subtle);"
+        >
+          <div class="flex items-center gap-3">
+            <img src="/images/carbon-macro-detail.jpg" alt="" width="56" height="40" class="h-10 w-14 rounded object-cover" />
+            <div>
+              <p class="text-xs font-bold" style="color: var(--text-primary);">SAEVID CUSTOM STUDIO</p>
+              <p class="text-xs" style="color: var(--text-secondary);">
+                {isEs ? `Personalizar ${saddle.name} a juego con tu bici` : `Customize ${saddle.name} to match your bike`}
+              </p>
+            </div>
+          </div>
+          <a id="pdp-custom-link" href={customUrl} class="saevid-btn saevid-btn-outline">
+            {isEs ? "Personalizar" : "Customize"}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SHOWCASE DE INGENIERÍA DE LUJO DEBAJO DEL BUY BOX (FLW-02) -->
+<section class="py-12" aria-labelledby="lux-h2">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+    <div class="grid items-center gap-8 md:grid-cols-2">
+      <div>
+        <h2
+          id="lux-h2"
+          class="mb-3 text-4xl font-bold leading-none sm:text-5xl"
+          style="font-family: var(--font-display);"
+        >
+          Ultralight
+          <span class="block" style="color: var(--text-secondary);">beyond extreme</span>
+        </h2>
+        <p class="text-xs uppercase tracking-[0.12em]" style="color: var(--text-muted);">
+          {isEs ? "HECHO A MANO EN AUTOCLAVE EN GIJÓN · PRUÉBALO 20 DÍAS" : "HANDCRAFTED IN AUTOCLAVE IN GIJÓN · 20-DAY TRIAL"}
+        </p>
+      </div>
+      <div>
+        <img
+          src="/images/saddle-alien-cutout.png"
+          alt={`${saddle.name} carbon profile`}
+          width="520"
+          height="278"
+          class="mx-auto max-h-[280px] w-auto object-contain"
+        />
+      </div>
+    </div>
+
+    <!-- 3 Métricas Monumentales -->
+    <div
+      class="mx-auto my-12 grid max-w-[820px] grid-cols-1 border-y sm:grid-cols-3"
+      style="border-color: var(--border-subtle);"
+    >
+      <div class="border-b px-4 py-6 text-center sm:border-b-0 sm:border-r" style="border-color: var(--border-subtle);">
+        <div class="font-bold leading-none" style="font-family: var(--font-display); font-size: var(--text-metric); color: var(--text-primary);">
+          {saddle.weightGrams}g
+        </div>
+        <div class="mt-2 text-xs" style="color: var(--text-secondary);">
+          {isEs ? "Peso en báscula (100% carbono)" : "Verified scale weight"}
+        </div>
+      </div>
+      <div class="border-b px-4 py-6 text-center sm:border-b-0 sm:border-r" style="border-color: var(--border-subtle);">
+        <div class="font-bold leading-none" style="font-family: var(--font-display); font-size: var(--text-metric); color: var(--text-primary);">
+          {saddle.widthMm}mm
+        </div>
+        <div class="mt-2 text-xs" style="color: var(--text-secondary);">
+          {isEs ? "Plataforma anatómica isquiones" : "Sit-bone support platform"}
+        </div>
+      </div>
+      <div class="px-4 py-6 text-center">
+        <div class="font-bold leading-none" style="font-family: var(--font-display); font-size: var(--text-metric); color: var(--text-primary);">
+          {saddle.lengthMm ?? 267}mm
+        </div>
+        <div class="mt-2 text-xs" style="color: var(--text-secondary);">
+          {isEs ? `Raíles ${saddle.railsMm} (UD + Malla)` : `Rails ${saddle.railsMm} (UD + Weave)`}
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Anillos Técnicos -->
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <div class="flex flex-col items-center gap-3 rounded-[var(--radius-sm)] px-3 py-6 text-center" style="background-color: var(--surface-elevated);">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full border" style="border-color: var(--border-strong); color: var(--text-secondary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 12h16M12 4v16" /></svg>
+        </div>
+        <span class="text-xs" style="color: var(--text-secondary);">{isEs ? "Molde al vacío & Autoclave" : "Vacuum mold & Autoclave"}</span>
+      </div>
+      <div class="flex flex-col items-center gap-3 rounded-[var(--radius-sm)] px-3 py-6 text-center" style="background-color: var(--surface-elevated);">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full border" style="border-color: var(--border-strong); color: var(--text-secondary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M4 12l4-4m-4 4l4 4m12-4l-4-4m4 4l-4 4" /></svg>
+        </div>
+        <span class="text-xs" style="color: var(--text-secondary);">{saddle.widthMm} × {saddle.lengthMm ?? 267} mm</span>
+      </div>
+      <div class="flex flex-col items-center gap-3 rounded-[var(--radius-sm)] px-3 py-6 text-center" style="background-color: var(--surface-elevated);">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full border" style="border-color: var(--border-strong); color: var(--text-secondary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5" /></svg>
+        </div>
+        <span class="text-xs" style="color: var(--text-secondary);">{isEs ? "100% Carbono Pre-preg" : "100% Pre-preg Carbon"}</span>
+      </div>
+      <div class="flex flex-col items-center gap-3 rounded-[var(--radius-sm)] px-3 py-6 text-center" style="background-color: var(--surface-elevated);">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full border" style="border-color: var(--border-strong); color: var(--text-secondary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="4" /></svg>
+        </div>
+        <span class="text-xs" style="color: var(--text-secondary);">{isEs ? saddle.prostaticLabelEs : saddle.prostaticLabelEn}</span>
+      </div>
+      <div class="flex flex-col items-center gap-3 rounded-[var(--radius-sm)] px-3 py-6 text-center" style="background-color: var(--surface-elevated);">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full border" style="border-color: var(--border-strong); color: var(--text-secondary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l2.5 2.5" /></svg>
+        </div>
+        <span class="text-xs" style="color: var(--text-secondary);">{isEs ? "Prueba de 20 Días" : "20-Day Trial"}</span>
+      </div>
+      <div class="flex flex-col items-center gap-3 rounded-[var(--radius-sm)] px-3 py-6 text-center" style="background-color: var(--surface-elevated);">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full border" style="border-color: var(--border-strong); color: var(--text-secondary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" /></svg>
+        </div>
+        <span class="text-xs" style="color: var(--text-secondary);">Raíles {saddle.railsMm} ({saddle.maxTorqueNm} Nm)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TABLA COMPARATIVA DE LOS 7 MODELOS -->
+<section id="tabla-comparativa" class="border-t py-12" style="border-color: var(--border-subtle);" aria-labelledby="pdp-comp-h2">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+    <h2 id="pdp-comp-h2" class="mb-8 text-center text-2xl font-bold" style="font-family: var(--font-display);">
+      {isEs ? `Compara ${saddle.name} con el resto de la gama` : `Compare ${saddle.name} across the lineup`}
+    </h2>
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-left text-xs">
+        <thead>
+          <tr class="border-b" style="border-color: var(--border-default); color: var(--text-primary);">
+            <th class="px-4 py-3 font-semibold">{isEs ? "Modelo" : "Model"}</th>
+            <th class="px-4 py-3 font-semibold">{isEs ? "Peso" : "Weight"}</th>
+            <th class="px-4 py-3 font-semibold">{isEs ? "Ancho × Largo" : "Width × Length"}</th>
+            <th class="px-4 py-3 font-semibold">{isEs ? "Disciplinas" : "Disciplines"}</th>
+            <th class="px-4 py-3 text-right font-semibold">{isEs ? "Precio" : "Price"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            SADDLE_CATALOG.map((item) => {
+              const isCurrent = item.slug === saddle.slug;
+              return (
+                <tr
+                  class="border-b"
+                  style={`border-color: var(--border-subtle); background-color: ${isCurrent ? "#121212" : "transparent"}; color: ${isCurrent ? "var(--text-primary)" : "var(--text-secondary)"};`}
+                >
+                  <td class="px-4 py-3.5 font-semibold">
+                    {isCurrent ? (
+                      <span>{item.name} ({isEs ? "Actual" : "Current"})</span>
+                    ) : (
+                      <a href={getSaddleUrl(item.slug, locale)} class="underline" style="color: var(--text-primary);">
+                        {item.name}
+                      </a>
+                    )}
+                  </td>
+                  <td class="px-4 py-3.5">{item.weightDisplay}</td>
+                  <td class="px-4 py-3.5">{item.widthMm} × {isEs ? item.lengthDisplayEs : item.lengthDisplayEn}</td>
+                  <td class="px-4 py-3.5">{isEs ? item.disciplinesLabelEs : item.disciplinesLabelEn}</td>
+                  <td class="px-4 py-3.5 text-right font-semibold">{formatEuro(item.priceCents, locale)}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PREGUNTAS FRECUENTES / AEO -->
+<section id="faq" class="border-t py-12" style="border-color: var(--border-subtle);" aria-labelledby="pdp-faq-h2">
+  <div class="mx-auto max-w-[880px] px-4 sm:px-6">
+    <h2 id="pdp-faq-h2" class="mb-8 text-center text-2xl font-bold" style="font-family: var(--font-display);">
+      {isEs ? "Preguntas frecuentes técnicas" : "Technical FAQ"}
+    </h2>
+    <div>
+      {
+        COMMON_SADDLE_FAQS.map((faq, idx) => (
+          <details class="border-b py-4" style="border-color: var(--border-default);" open={idx === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold" style="color: var(--text-primary);">
+              <span>{isEs ? faq.questionEs : faq.questionEn}</span>
+            </summary>
+            <p class="mt-3 text-xs leading-relaxed" style="color: var(--text-secondary);">
+              {isEs ? faq.answerEs : faq.answerEn}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ isEs, saddleSlug: saddle.slug, customBase: locale === "es" ? "/es/personalizacion" : "/en/custom-studio" }}>
+  (() => {
+    const mainImg = document.getElementById("pdp-main-img");
+    const thumbs = [...document.querySelectorAll(".pdp-thumb")];
+    for (const thumb of thumbs) {
+      thumb.addEventListener("click", () => {
+        const nextSrc = thumb.getAttribute("data-src");
+        if (mainImg && nextSrc) mainImg.setAttribute("src", nextSrc);
+        for (const t of thumbs) {
+          const active = t === thumb;
+          t.setAttribute("aria-pressed", active ? "true" : "false");
+          t.style.borderColor = active ? "var(--text-primary)" : "var(--border-default)";
+        }
+      });
+    }
+
+    let selectedFinish = "matte";
+    const finishBtns = [...document.querySelectorAll(".pdp-finish-btn")];
+    const customLink = document.getElementById("pdp-custom-link");
+    for (const btn of finishBtns) {
+      btn.addEventListener("click", () => {
+        selectedFinish = btn.getAttribute("data-finish") || "matte";
+        for (const b of finishBtns) {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+          b.style.borderColor = active ? "var(--text-primary)" : "var(--border-default)";
+          b.style.color = active ? "var(--text-primary)" : "var(--text-secondary)";
+          b.style.fontWeight = active ? "600" : "400";
+        }
+        if (customLink) {
+          customLink.setAttribute("href", `${customBase}?modelo=${saddleSlug}&acabado=${selectedFinish}`);
+        }
+      });
+    }
+
+    const addBtn = document.getElementById("pdp-add-btn");
+    const statusEl = document.getElementById("pdp-add-status");
+    addBtn?.addEventListener("click", () => {
+      if (statusEl) {
+        statusEl.textContent = isEs
+          ? `Seleccionado (${selectedFinish}). El carrito interactivo se completará en el Hito 2.`
+          : `Selected (${selectedFinish}). Interactive cart drawer will be wired in Milestone 2.`;
+      }
+    });
+  })();
+</script>

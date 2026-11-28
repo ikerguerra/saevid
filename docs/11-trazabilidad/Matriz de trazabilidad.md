@@ -17,10 +17,10 @@ actualizado: 2026-11-28
 | [[RF-CAR-001]] | Gestión persistente del carrito de compra con variantes configuradas | `borrador` | [[OBJ-001]], [[OBJ-004]] | [[NEC-004]] | [[CU-002]], [[CU-004]] | [[CA-CAR-001]] | — | — | — |
 | [[RF-CAR-002]] | Validación y aplicación en servidor de códigos promocionales en carrito | `borrador` | [[OBJ-001]], [[OBJ-004]] | [[NEC-004]] | [[CU-004]] | [[CA-CAR-001]] | [[ADR-003]] | — | — |
 | [[RF-CAT-001]] | Presentación de propuesta de valor y catálogo oficial de los 7 modelos con precios y ofertas | `borrador` | [[OBJ-001]], [[OBJ-003]] | [[NEC-001]] | [[CU-001]] | [[CA-CAT-001]] | [[ADR-001]], [[ADR-002]] | [[PA-001]], [[PA-007]] | `5` archivo(s) |
-| [[RF-CAT-002]] | Filtrado instantáneo y Tabla Comparativa Unificada de sillines por disciplina y anatomía | `borrador` | [[OBJ-002]] | [[NEC-002]] | [[CU-001]] | [[CA-CAT-002]] | — | [[PA-003]] | `1` archivo(s) |
-| [[RF-CAT-003]] | Asistente de recomendación Saevid Saddle Finder y comparador visual de siluetas | `borrador` | [[OBJ-002]] | [[NEC-002]] | [[CU-001]] | [[CA-CAT-002]] | — | [[PA-003]] | — |
-| [[RF-CAT-004]] | Ficha técnica de producto con selector de acabado, verificador de raíles 7x8,5 mm y enlace a variantes hermanas | `borrador` | [[OBJ-001]], [[OBJ-002]], [[OBJ-003]] | [[NEC-002]], [[NEC-003]] | [[CU-002]] | [[CA-CAT-003]] | — | [[PA-002]], [[PA-003]], [[PA-004]] | `1` archivo(s) |
-| [[RF-CAT-005]] | Navegación y localización bilingüe Español e Inglés (ES/EN) | `borrador` | [[OBJ-001]], [[OBJ-003]] | [[NEC-001]] | [[CU-001]], [[CU-002]] | [[CA-CAT-001]] | [[ADR-001]] | [[PA-008]] | `4` archivo(s) |
+| [[RF-CAT-002]] | Filtrado instantáneo y Tabla Comparativa Unificada de sillines por disciplina y anatomía | `borrador` | [[OBJ-002]] | [[NEC-002]] | [[CU-001]] | [[CA-CAT-002]] | — | [[PA-003]] | `4` archivo(s) |
+| [[RF-CAT-003]] | Asistente de recomendación Saevid Saddle Finder y comparador visual de siluetas | `borrador` | [[OBJ-002]] | [[NEC-002]] | [[CU-001]] | [[CA-CAT-002]] | — | [[PA-003]] | `3` archivo(s) |
+| [[RF-CAT-004]] | Ficha técnica de producto con selector de acabado, verificador de raíles 7x8,5 mm y enlace a variantes hermanas | `borrador` | [[OBJ-001]], [[OBJ-002]], [[OBJ-003]] | [[NEC-002]], [[NEC-003]] | [[CU-002]] | [[CA-CAT-003]] | — | [[PA-002]], [[PA-003]], [[PA-004]] | `4` archivo(s) |
+| [[RF-CAT-005]] | Navegación y localización bilingüe Español e Inglés (ES/EN) | `borrador` | [[OBJ-001]], [[OBJ-003]] | [[NEC-001]] | [[CU-001]], [[CU-002]] | [[CA-CAT-001]] | [[ADR-001]] | [[PA-008]] | `6` archivo(s) |
 | [[RF-CHK-001]] | Cálculo en servidor de envíos por zona, desglose precontractual y checkout como invitado | `borrador` | [[OBJ-001]], [[OBJ-004]] | [[NEC-004]] | [[CU-004]] | [[CA-CHK-001]] | [[ADR-002]], [[ADR-003]] | [[PA-004]], [[PA-006]] | — |
 | [[RF-CHK-002]] | Procesamiento de pago en modo Sandbox, registro de pedido y confirmación por correo | `borrador` | [[OBJ-001]], [[OBJ-004]] | [[NEC-004]] | [[CU-004]] | [[CA-CHK-001]] | [[ADR-003]] | [[PA-009]] | — |
 | [[RF-LEG-001]] | Páginas legales de Saevid, gestor bloqueante de cookies RGPD y protección noindex del dominio demo | `borrador` | [[OBJ-001]], [[OBJ-003]], [[OBJ-004]] | [[NEC-001]], [[NEC-004]] | [[CU-001]], [[CU-004]] | [[CA-LEG-001]] | [[ADR-001]] | [[PA-010]] | `6` archivo(s) |
@@ -46,7 +46,7 @@ actualizado: 2026-11-28
 | [[RNF-SEG-006]] | Delegación de datos de pago e idempotencia transaccional | `borrador` | — | — | [[ADR-003]] | [[PA-009]] | — |
 | [[RNF-SEO-001]] | Rastreabilidad e indexabilidad sin dependencia de JS | `borrador` | — | — | [[ADR-001]] | [[PA-008]] | — |
 | [[RNF-SEO-002]] | Metadatos únicos y jerarquía de encabezados | `borrador` | — | — | [[ADR-001]] | — | — |
-| [[RNF-SEO-003]] | Datos estructurados y respuestas directas (AEO) | `borrador` | — | — | — | — | — |
+| [[RNF-SEO-003]] | Datos estructurados y respuestas directas (AEO) | `borrador` | — | — | — | — | `1` archivo(s) |
 | [[RNF-SEO-004]] | Descubrimiento y legibilidad para motores generativos (GEO) | `borrador` | — | — | — | [[PA-007]] | — |
 | [[RNF-UX-001]] | Adaptabilidad multidispositivo sin desbordamiento | `borrador` | — | — | — | — | — |
 | [[RNF-UX-002]] | Ergonomía táctil y movimiento reducido | `borrador` | — | — | — | — | — |

@@ -1,0 +1,30 @@
+---
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-002.md
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-003.md
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-005.md
+import CatalogExplorer from "../../../components/CatalogExplorer.astro";
+import { SAEVID_CONTACT } from "../../../i18n/ui";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const siteUrl = Astro.site ? Astro.site.origin : SAEVID_CONTACT.demoSiteUrl;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Ultralight Carbon Fiber Bicycle Saddles — Saevid",
+  url: `${siteUrl}/en/saddles`,
+  inLanguage: "en-US",
+};
+---
+
+<BaseLayout
+  locale="en"
+  title="Carbon Fiber Bike Saddles: Compare 7 Models | Saevid"
+  description="Compare all 7 handmade Saevid carbon saddles (Alien, S1.2, S2, Delta, SCR). Filter by width (127-143 mm), weight (60-80 g), relief cutout and discipline."
+  canonicalPath="/en/saddles"
+  alternateEsPath="/es/sillines"
+  alternateEnPath="/en/saddles"
+  jsonLd={jsonLd}
+>
+  <CatalogExplorer locale="en" />
+</BaseLayout>

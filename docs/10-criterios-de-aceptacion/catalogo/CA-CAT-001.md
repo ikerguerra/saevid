@@ -35,4 +35,5 @@ Feature: Escaparate flagship, catálogo de 7 modelos y navegación bilingüe ES/
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos:** [[RF-CAT-001]], [[RF-CAT-005]]
+- **Implementación y tests (`@spec`):** `tests/catalogo-finder.spec.ts`
 <!-- /AUTO:TRAZABILIDAD -->
