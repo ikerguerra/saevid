@@ -20,5 +20,6 @@ Inspección de HTML inicial sin ejecución de JS y respuestas HTTP 200 en `/robo
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Decisiones de arquitectura (ADR):** [[ADR-001]]
+- **Preguntas abiertas / Evolución (PA):** [[PA-008]]
 <!-- /AUTO:TRAZABILIDAD -->

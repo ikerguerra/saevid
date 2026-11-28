@@ -20,5 +20,5 @@ Recorrido completo con Tab/Enter/Esc en navegación, modales y formularios sin b
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Guía de estilos:** [[Estilo Componentes]], [[Estilo Movimiento]]
 <!-- /AUTO:TRAZABILIDAD -->

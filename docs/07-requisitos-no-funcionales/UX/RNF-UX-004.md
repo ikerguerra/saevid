@@ -20,5 +20,6 @@ Prueba E2E con recarga de navegador manteniendo artículos en cesta y validació
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Preguntas abiertas / Evolución (PA):** [[PA-002]], [[PA-003]]
+- **Guía de estilos:** [[Estilo Componentes]]
 <!-- /AUTO:TRAZABILIDAD -->

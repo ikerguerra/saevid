@@ -20,5 +20,6 @@ Verificación de firma criptográfica en webhooks de pago, prueba de reenvío du
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Decisiones de arquitectura (ADR):** [[ADR-003]]
+- **Preguntas abiertas / Evolución (PA):** [[PA-009]]
 <!-- /AUTO:TRAZABILIDAD -->

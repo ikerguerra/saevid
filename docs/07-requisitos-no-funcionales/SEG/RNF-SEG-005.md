@@ -20,5 +20,6 @@ Pruebas de manipulación de payload en checkout confirmando que el servidor reca
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Decisiones de arquitectura (ADR):** [[ADR-002]], [[ADR-003]]
+- **Preguntas abiertas / Evolución (PA):** [[PA-001]], [[PA-009]]
 <!-- /AUTO:TRAZABILIDAD -->

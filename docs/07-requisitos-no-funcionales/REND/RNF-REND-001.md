@@ -20,5 +20,6 @@ Auditoría automatizada (Lighthouse / DevTools) con puntuación >= 90 en Perform
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Decisiones de arquitectura (ADR):** [[ADR-001]]
+- **Guía de estilos:** [[Estilo Movimiento]]
 <!-- /AUTO:TRAZABILIDAD -->

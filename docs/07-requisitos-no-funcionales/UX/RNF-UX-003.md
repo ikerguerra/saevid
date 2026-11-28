@@ -20,5 +20,5 @@ Simulación de latencia y fallo de red en DevTools sin pantallas en blanco ni fa
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Guía de estilos:** [[Estilo Color]], [[Estilo Componentes]], [[Estilo Espaciado y Geometria]], [[Estilo Movimiento]], [[Estilo Tipografia]]
 <!-- /AUTO:TRAZABILIDAD -->

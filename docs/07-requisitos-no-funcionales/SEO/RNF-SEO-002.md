@@ -20,5 +20,5 @@ Auditoría de DOM en todas las rutas públicas: 0 títulos duplicados y 1 único
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Decisiones de arquitectura (ADR):** [[ADR-001]]
 <!-- /AUTO:TRAZABILIDAD -->

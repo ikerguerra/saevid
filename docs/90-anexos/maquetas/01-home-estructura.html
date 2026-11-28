@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saevid | Sillines de Carbono Ultraligeros (60-80g) — 01 Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surface-bg: #080808;
+      --surface-elevated: #0E0E0E;
+      --surface-card: #121212;
+      --surface-card-hover: #171717;
+      --surface-glass: rgba(8, 8, 8, 0.88);
+      --surface-input: #0C0C0C;
+      --text-primary: #F5F5F5;
+      --text-secondary: #9E9E9E;
+      --text-muted: #6E6E6E;
+      --text-on-accent: #080808;
+      --accent-primary: #E59819;
+      --accent-primary-hover: #F2A829;
+      --accent-secondary: #C67D0F;
+      --accent-subtle: rgba(229, 152, 25, 0.08);
+      --border-subtle: #181818;
+      --border-default: #222222;
+      --border-strong: #4A4A4A;
+      --border-focus: #E59819;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.25rem;
+      --text-2xl: 1.5rem;
+      --text-3xl: 2.125rem;
+      --text-hero: clamp(3rem, 8.4vw, 6.8rem);
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5.5rem;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --transition-fast: 140ms ease-out;
+      --container-max: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--surface-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+    }
+
+    /* Barra discreta de cambio de maqueta */
+    .proto-bar {
+      background: #040404;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .proto-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .proto-bar a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-left: var(--space-4);
+    }
+    .proto-bar a.active {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* HEADER DE 2 NIVELES COMPACTOS COMO EN EL VÍDEO (after-01-home-hero.png) */
+    .site-header {
+      padding: var(--space-4) 0 var(--space-3);
+      background: var(--surface-bg);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-3);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      color: var(--surface-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .search-pill {
+      flex: 0 1 320px;
+      height: 36px;
+      background: #1B1B1B;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: var(--text-xs);
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: var(--text-xs);
+      color: var(--text-primary);
+    }
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+    }
+    .cart-count {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      font-size: 10px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .header-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      padding-top: var(--space-1);
+    }
+    .header-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      transition: var(--transition-fast);
+    }
+    .header-nav a:hover,
+    .header-nav a.is-active {
+      color: var(--text-primary);
+    }
+    @media (max-width: 768px) {
+      .search-pill {
+        display: none;
+      }
+      .header-nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        gap: var(--space-4);
+        padding-bottom: 4px;
+      }
+      .header-nav a {
+        white-space: nowrap;
+      }
+    }
+
+    /* BOTONES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 var(--space-5);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: var(--text-xs);
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+    }
+    .btn-cart-sq {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    /* 1. HERO CON COMPOSICIÓN EN EJE Z LIMPIA (Sillín recortado 100% transparente sobre el texto, sin recuadro ni botón encima de la imagen) */
+    .hero {
+      padding: var(--space-8) 0 var(--space-12);
+      text-align: center;
+      position: relative;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      background: linear-gradient(180deg, #FFFFFF 15%, #6B6B6B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      z-index: 1;
+      user-select: none;
+    }
+    .hero-visual-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: -2.2rem auto 0;
+    }
+    .hero-visual-link {
+      display: block;
+      text-decoration: none;
+    }
+    @media (max-width: 640px) {
+      .hero-visual-wrap {
+        margin-top: -0.9rem;
+      }
+    }
+    .hero-img {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.9));
+      transition: transform var(--transition-fast);
+    }
+    .hero-visual-link:hover .hero-img {
+      transform: scale(1.015);
+    }
+    .hero-caption {
+      margin-top: var(--space-5);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .hero-actions {
+      margin-top: var(--space-5);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-3);
+    }
+
+    /* 2. CATEGORÍAS DE PRODUCTOS COHESIVAS (Exacto a after-02-home-categorias-trust.png) */
+    .cat-section {
+      padding: var(--space-8) 0 var(--space-12);
+    }
+    .cat-heading {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      margin-bottom: var(--space-8);
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-5);
+    }
+    @media (max-width: 820px) {
+      /* En móvil se convierte en scroll horizontal como explica el vídeo en min 01:36 */
+      .cat-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: var(--space-3);
+        padding-bottom: var(--space-2);
+      }
+      .cat-tile {
+        min-width: 175px;
+        scroll-snap-align: start;
+      }
+    }
+    .cat-tile {
+      text-decoration: none;
+      color: var(--text-primary);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .cat-thumb {
+      background: var(--surface-elevated);
+      border-radius: var(--radius-sm);
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      transition: var(--transition-fast);
+    }
+    .cat-tile:hover .cat-thumb {
+      background: var(--surface-card-hover);
+    }
+    .cat-thumb img {
+      width: 82%;
+      height: 82%;
+      object-fit: cover;
+      mask-image: radial-gradient(circle, #000 55%, transparent 98%);
+      -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 98%);
+    }
+    .cat-name {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* 3. BANDA DE 4 ICONOS DE CONFIANZA SIN BORDES PESADOS (Exacto a after-03-home-product-cards.png) */
+    .trust-band {
+      background: var(--surface-elevated);
+      border-radius: var(--radius-sm);
+      padding: var(--space-6) var(--space-4);
+      margin-top: var(--space-10);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .trust-band {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: var(--space-5);
+      }
+    }
+    .trust-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .trust-cell svg {
+      width: 24px;
+      height: 24px;
+      color: var(--text-primary);
+    }
+    .trust-cell span {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* 4. SECCIONES DE PRODUCTO ("Elige un sillín...") (Exacto a after-03-home-product-cards.png) */
+    .showcase-section {
+      padding: var(--space-10) 0;
+    }
+    .showcase-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: var(--space-6);
+    }
+    .showcase-head h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+    }
+    .showcase-head a {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-underline-offset: 3px;
+    }
+    .showcase-head a:hover {
+      color: var(--text-primary);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+    }
+    @media (max-width: 980px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .p-card {
+      background: #0D0D0D;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: var(--space-5) var(--space-4) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: var(--transition-fast);
+    }
+    .p-card:hover {
+      border-color: var(--border-default);
+      background: var(--surface-card);
+    }
+    .p-img-box {
+      width: 100%;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-3);
+    }
+    .p-img-box img {
+      max-width: 92%;
+      max-height: 120px;
+      object-fit: cover;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 58%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 58%, transparent 100%);
+    }
+    /* Los 3 puntos debajo de la imagen como en after-03-home-product-cards.png */
+    .p-dots {
+      display: flex;
+      gap: 5px;
+      margin-bottom: var(--space-3);
+    }
+    .p-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-primary);
+    }
+    .p-dots span.is-accent {
+      background: var(--accent-primary);
+    }
+    .p-name {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .p-price {
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-4);
+    }
+    .p-price del {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-right: 5px;
+    }
+    .p-cta-row {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .p-cta-row .btn-outline {
+      flex: 1;
+      height: 40px;
+    }
+
+    /* Indicador de carrusel inferior (3 barras horizontales como en after-03) */
+    .slider-bars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: var(--space-6);
+    }
+    .slider-bars span {
+      width: 34px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--text-primary);
+    }
+    .slider-bars span.is-active {
+      background: var(--accent-primary);
+    }
+
+    /* 5. BANNER DE ASESORAMIENTO CON FOTO FUNDIDA EN NEGRO A LA DERECHA (Exacto a after-04-home-asesoramiento-cta.png) */
+    .advisory-wrap {
+      padding: var(--space-10) 0 var(--space-16);
+    }
+    .advisory-box {
+      position: relative;
+      background: #0C0C0C;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+    }
+    .advisory-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 64%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.75;
+    }
+    .advisory-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #0A0A0A 34%, rgba(10, 10, 10, 0.72) 58%, rgba(10, 10, 10, 0.15) 100%);
+    }
+    .advisory-content {
+      position: relative;
+      z-index: 2;
+      padding: var(--space-10);
+      max-width: 460px;
+    }
+    .advisory-content h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      margin-bottom: var(--space-3);
+    }
+    .advisory-content p {
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-5);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: var(--space-12) 0;
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+    }
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: var(--space-8);
+      margin-bottom: var(--space-8);
+    }
+    @media (max-width: 768px) {
+      .footer-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+    .footer-cols h3 {
+      font-size: var(--text-xs);
+      color: var(--text-primary);
+      margin-bottom: var(--space-3);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .footer-cols ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-cols a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .footer-cols a:hover {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <div class="container proto-bar-inner">
+      <span>SAEVID · MAQUETA 01 HOME (COMPOSICIÓN FIEL AL VÍDEO DE REFERENCIA)</span>
+      <div>
+        <a href="00-styleguide-tokens.html">00 Tokens</a>
+        <a href="01-home-estructura.html" class="active">01 Home</a>
+        <a href="02-pdp-luxury-sillin.html">02 Ficha Luxury PDP</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a href="01-home-estructura.html" class="brand">
+          <span class="brand-mark">SV</span>
+          <span>SAEVID</span>
+        </a>
+        <div class="search-pill" role="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Buscar modelo (Alien, Delta, S1.2...)</span>
+        </div>
+        <div class="header-meta">
+          <span>ES ▾</span>
+          <a href="#carrito" class="cart-trigger" aria-label="Carrito">
+            <span>189.00€</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="cart-count">1</span>
+          </a>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#polivalentes" class="is-active">Carretera &amp; MTB ▾</a>
+        <a href="#ultraligeros">Crono &amp; Triatlón (60g) ▾</a>
+        <a href="#polivalentes">Antiprostáticos ▾</a>
+        <a href="02-pdp-luxury-sillin.html#tabla-comparativa">Comparador 7 Modelos</a>
+        <a href="#asesoramiento">Saddle Finder</a>
+        <a href="#asesoramiento">Saevid Custom Studio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO MONUMENTAL EN EJE Z (Sillín PNG transparente clicable sobre el título + acciones limpias debajo del texto) -->
+    <section class="hero" aria-labelledby="hero-h1">
+      <div class="container">
+        <h1 id="hero-h1" class="hero-title">Nuevo ALIEN 76G</h1>
+        <div class="hero-visual-wrap">
+          <a href="02-pdp-luxury-sillin.html" class="hero-visual-link" aria-label="Ver detalles y configurar Saevid Alien 76g">
+            <img src="assets/saddle-alien-cutout.png" alt="Sillín de fibra de carbono Saevid Alien hecho a mano en Gijón" class="hero-img" />
+          </a>
+        </div>
+        <p class="hero-caption">FABRICACIÓN ARTESANAL EN AUTOCLAVE EN GIJÓN (ESPAÑA) · PRUÉBALO 20 DÍAS</p>
+        <div class="hero-actions">
+          <a href="02-pdp-luxury-sillin.html" class="btn btn-primary">Ver Alien — 189.00€</a>
+          <a href="#asesoramiento" class="btn btn-outline">Encontrar mi sillín</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CATEGORÍAS DE PRODUCTO + BANDA DE 4 ICONOS DE CONFIANZA (Exacto a after-02 y after-03) -->
+    <section class="cat-section" aria-labelledby="cat-h2">
+      <div class="container">
+        <h2 id="cat-h2" class="cat-heading">Categorías de Sillines</h2>
+        <div class="cat-grid">
+          <a href="#polivalentes" class="cat-tile">
+            <div class="cat-thumb">
+              <img src="assets/saddle-alien-cutout.png" alt="Sillines Antiprostáticos Alien y Alien Corto" />
+            </div>
+            <span class="cat-name">Antiprostáticos (143 mm)</span>
+          </a>
+          <a href="#ultraligeros" class="cat-tile">
+            <div class="cat-thumb">
+              <img src="assets/saddle-alien-cutout.png" alt="Sillines Ultraligeros 60g Delta y SCR" style="transform: scaleX(0.92);" />
+            </div>
+            <span class="cat-name">Carretera &amp; CRI (60 g)</span>
+          </a>
+          <a href="#polivalentes" class="cat-tile">
+            <div class="cat-thumb">
+              <img src="assets/saddle-alien-cutout.png" alt="Serie Clásica S1.2 y S2 para Carretera y MTB" />
+            </div>
+            <span class="cat-name">Serie S1.2 &amp; S2 (MTB / Road)</span>
+          </a>
+          <a href="#asesoramiento" class="cat-tile">
+            <div class="cat-thumb">
+              <img src="assets/carbon-macro-detail.jpg" alt="Personalización a medida Saevid Custom Studio" />
+            </div>
+            <span class="cat-name">Saevid Custom Studio</span>
+          </a>
+        </div>
+
+        <div class="trust-band" aria-label="Garantías de compra">
+          <div class="trust-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span>Envíos a toda Europa</span>
+          </div>
+          <div class="trust-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Prueba de 20 días</span>
+          </div>
+          <div class="trust-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Pago seguro y 2 años garantía</span>
+          </div>
+          <div class="trust-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            <span>Asesoramiento directo taller</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CARRUSEL / GRID 1: ELIGE UN SILLÍN POLIVALENTE (Exacto a after-03-home-product-cards.png) -->
+    <section id="polivalentes" class="showcase-section" aria-labelledby="h2-poli">
+      <div class="container">
+        <div class="showcase-head">
+          <h2 id="h2-poli">Elige un sillín Carretera &amp; MTB</h2>
+          <a href="02-pdp-luxury-sillin.html#tabla-comparativa">Ver todos los sillines</a>
+        </div>
+
+        <div class="cards-grid">
+          <article class="p-card">
+            <div class="p-img-box">
+              <img src="assets/saddle-alien-cutout.png" alt="Saevid Alien Corto" style="transform: scaleX(0.91);" />
+            </div>
+            <div class="p-dots"><span class="is-accent"></span><span></span><span></span></div>
+            <h3 class="p-name">SAEVID ALIEN CORTO (76G)</h3>
+            <div class="p-price"><del>189.00€</del> 170.80€</div>
+            <div class="p-cta-row">
+              <a href="02-pdp-luxury-sillin.html" class="btn btn-outline">Ver sillín</a>
+              <button type="button" class="btn btn-primary btn-cart-sq" aria-label="Añadir Saevid Alien Corto al carrito">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="p-card">
+            <div class="p-img-box">
+              <img src="assets/saddle-alien-cutout.png" alt="Saevid Alien 143 mm" />
+            </div>
+            <div class="p-dots"><span class="is-accent"></span><span></span><span></span></div>
+            <h3 class="p-name">SAEVID ALIEN (143MM)</h3>
+            <div class="p-price">189.00€</div>
+            <div class="p-cta-row">
+              <a href="02-pdp-luxury-sillin.html" class="btn btn-outline">Ver sillín</a>
+              <button type="button" class="btn btn-primary btn-cart-sq" aria-label="Añadir Saevid Alien al carrito">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="p-card">
+            <div class="p-img-box">
+              <img src="assets/saddle-alien-cutout.png" alt="Saevid S1.2 Ancho 143 mm" />
+            </div>
+            <div class="p-dots"><span class="is-accent"></span><span></span><span></span></div>
+            <h3 class="p-name">SAEVID S1.2 ANCHO (143MM)</h3>
+            <div class="p-price">Desde 159.00€</div>
+            <div class="p-cta-row">
+              <a href="02-pdp-luxury-sillin.html" class="btn btn-outline">Ver sillín</a>
+              <button type="button" class="btn btn-primary btn-cart-sq" aria-label="Añadir Saevid S1.2 Ancho al carrito">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="p-card">
+            <div class="p-img-box">
+              <img src="assets/saddle-alien-cutout.png" alt="Saevid S2 127 mm" />
+            </div>
+            <div class="p-dots"><span class="is-accent"></span><span></span><span></span></div>
+            <h3 class="p-name">SAEVID S2 (127MM)</h3>
+            <div class="p-price">Desde 159.00€</div>
+            <div class="p-cta-row">
+              <a href="02-pdp-luxury-sillin.html" class="btn btn-outline">Ver sillín</a>
+              <button type="button" class="btn btn-primary btn-cart-sq" aria-label="Añadir Saevid S2 al carrito">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="slider-bars" aria-hidden="true">
+          <span class="is-active"></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARRUSEL / GRID 2: ELIGE UN SILLÍN DE 60G & PERSONALIZACIÓN (Exacto a after-04 top) -->
+    <section id="ultraligeros" class="showcase-section" aria-labelledby="h2-aero">
+      <div class="container">
+        <div class="showcase-head">
+          <h2 id="h2-aero">Elige gama Ultraligera 60g &amp; Serie S</h2>
+          <a href="02-pdp-luxury-sillin.html#tabla-comparativa">Ver comparativa completa</a>
+        </div>
+
+        <div class="cards-grid">
+          <article class="p-card">
+            <div class="p-img-box">
+              <img src="assets/saddle-alien-cutout.png" alt="Saevid Delta 60g" style="transform: scaleX(0.89);" />
+            </div>
+            <div class="p-dots"><span class="is-accent"></span><span></span><span></span></div>
+            <h3 class="p-name">SAEVID DELTA (60G · 140MM)</h3>
+            <div class="p-price"><del>212.00€</del> 190.80€</div>
+            <div class="p-cta-row">
+              <a href="02-pdp-luxury-sillin.html" class="btn btn-outline">Ver sillín</a>
+              <button type="button" class="btn btn-primary btn-cart-sq" aria-label="Añadir Saevid Delta al carrito">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="p-card">
+            <div class="p-img-box">
+              <img src="assets/saddle-alien-cutout.png" alt="Saevid SCR 60g" style="transform: scaleX(0.89);" />
+            </div>
+            <div class="p-dots"><span class="is-accent"></span><span></span><span></span></div>
+            <h3 class="p-name">SAEVID SCR (60G · 127MM)</h3>
+            <div class="p-price">195.00€</div>
+            <div class="p-cta-row">
+              <a href="02-pdp-luxury-sillin.html" class="btn btn-outline">Ver sillín</a>
+              <button type="button" class="btn btn-primary btn-cart-sq" aria-label="Añadir Saevid SCR al carrito">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="p-card">
+            <div class="p-img-box">
+              <img src="assets/saddle-alien-cutout.png" alt="Saevid S1.2 127 mm" />
+            </div>
+            <div class="p-dots"><span class="is-accent"></span><span></span><span></span></div>
+            <h3 class="p-name">SAEVID S1.2 (127MM)</h3>
+            <div class="p-price">Desde 159.00€</div>
+            <div class="p-cta-row">
+              <a href="02-pdp-luxury-sillin.html" class="btn btn-outline">Ver sillín</a>
+              <button type="button" class="btn btn-primary btn-cart-sq" aria-label="Añadir Saevid S1.2 al carrito">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="p-card">
+            <div class="p-img-box">
+              <img src="assets/carbon-macro-detail.jpg" alt="Saevid Custom Studio" />
+            </div>
+            <div class="p-dots"><span class="is-accent"></span><span></span><span></span></div>
+            <h3 class="p-name">SAEVID CUSTOM STUDIO</h3>
+            <div class="p-price">A medida</div>
+            <div class="p-cta-row">
+              <a href="#asesoramiento" class="btn btn-outline">Personalizar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BANNER DE ASESORAMIENTO (Exacto a after-04-home-asesoramiento-cta.png) -->
+    <section id="asesoramiento" class="advisory-wrap" aria-labelledby="adv-h2">
+      <div class="container">
+        <div class="advisory-box">
+          <img src="assets/carbon-macro-detail.jpg" alt="Detalle macro de fibra de carbono en el taller de Saevid" class="advisory-bg" />
+          <div class="advisory-fade"></div>
+          <div class="advisory-content">
+            <h2 id="adv-h2">¿Necesitas asesoramiento?</h2>
+            <p>
+              No dudes en consultarnos o usar nuestro recomendador de talla: te asesoramos desde nuestro taller en Gijón para elegir ancho (127, 140 o 143 mm), compatibilidad de tija o diseño personalizado.
+            </p>
+            <a href="02-pdp-luxury-sillin.html#tabla-comparativa" class="btn btn-primary">Asesoramiento</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <div class="brand" style="margin-bottom: var(--space-3);">
+            <span class="brand-mark">SV</span>
+            <span>SAEVID</span>
+          </div>
+          <p style="max-width: 34ch; margin-bottom: var(--space-2);">
+            Sillines ultraligeros de fibra de carbono hechos a mano en autoclave.
+          </p>
+          <p style="color: var(--text-muted);">
+            Camino de la Escuela, 8, Nave 19B · 33390 Gijón, Asturias<br/>
+            +34 622 811 636 · info@saevid.com
+          </p>
+        </div>
+        <div>
+          <h3>Modelos</h3>
+          <ul>
+            <li><a href="02-pdp-luxury-sillin.html">Alien &amp; Alien Corto</a></li>
+            <li><a href="02-pdp-luxury-sillin.html">S1.2 &amp; S1.2 Ancho</a></li>
+            <li><a href="02-pdp-luxury-sillin.html">S2</a></li>
+            <li><a href="02-pdp-luxury-sillin.html">Delta &amp; SCR (60 g)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ingeniería</h3>
+          <ul>
+            <li><a href="02-pdp-luxury-sillin.html">Saevid Custom Studio</a></li>
+            <li><a href="02-pdp-luxury-sillin.html#tabla-comparativa">Tabla Comparativa</a></li>
+            <li><a href="02-pdp-luxury-sillin.html#faq">Compatibilidad Raíles 7×8,5 mm</a></li>
+            <li><a href="02-pdp-luxury-sillin.html">Prueba de 20 Días</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Información Legal</h3>
+          <ul>
+            <li><a href="#legal">Política de Privacidad</a></li>
+            <li><a href="#legal">Política de Cookies</a></li>
+            <li><a href="#legal">Aviso Legal</a></li>
+            <li><a href="#legal">Condiciones de Venta</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: var(--space-4); display: flex; justify-content: space-between; color: var(--text-muted);">
+        <span>© 2026 SAEVID · Gijón, Principado de Asturias</span>
+        <span>RedSys · Bizum · PayPal</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

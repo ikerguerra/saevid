@@ -20,5 +20,5 @@ El sistema debe cumplir WCAG 2.1 nivel AA en todas sus vistas, manteniendo un co
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Guía de estilos:** [[Estilo Color]], [[Estilo Tipografia]]
 <!-- /AUTO:TRAZABILIDAD -->

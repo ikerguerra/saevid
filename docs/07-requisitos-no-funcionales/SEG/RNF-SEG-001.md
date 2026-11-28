@@ -20,5 +20,5 @@ Inspección de cabeceras HTTP en staging y producción.
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Decisiones de arquitectura (ADR):** [[ADR-002]]
 <!-- /AUTO:TRAZABILIDAD -->

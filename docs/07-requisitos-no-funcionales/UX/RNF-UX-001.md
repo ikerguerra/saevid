@@ -20,5 +20,5 @@ Prueba en viewports 375 px, 768 px y 1440 px comprobando `scrollWidth <= innerWi
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Guía de estilos:** [[Estilo Espaciado y Geometria]]
 <!-- /AUTO:TRAZABILIDAD -->

@@ -20,5 +20,5 @@ Revisión del flujo completo de checkout hasta el paso final verificando desglos
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Preguntas abiertas / Evolución (PA):** [[PA-004]], [[PA-005]], [[PA-006]]
 <!-- /AUTO:TRAZABILIDAD -->

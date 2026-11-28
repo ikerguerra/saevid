@@ -20,5 +20,5 @@ El sistema debe excluir cualquier credencial, clave privada o dato sensible de l
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Decisiones de arquitectura (ADR):** [[ADR-002]]
 <!-- /AUTO:TRAZABILIDAD -->

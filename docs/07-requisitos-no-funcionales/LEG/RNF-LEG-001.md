@@ -20,5 +20,5 @@ Inspección de pestaña Red y Cookies en primera visita sin aceptar: 0 cookies n
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Preguntas abiertas / Evolución (PA):** [[PA-010]]
 <!-- /AUTO:TRAZABILIDAD -->

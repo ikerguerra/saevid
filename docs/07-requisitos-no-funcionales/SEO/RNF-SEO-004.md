@@ -20,5 +20,5 @@ Respuesta HTTP 200 en `/llms.txt` en texto plano estructurado y coherente con el
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Preguntas abiertas / Evolución (PA):** [[PA-007]]
 <!-- /AUTO:TRAZABILIDAD -->

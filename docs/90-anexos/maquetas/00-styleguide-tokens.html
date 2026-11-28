@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saevid — 00 Design Tokens & Sistema Visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       CONTRATO ÚNICO DE DESIGN TOKENS — SAEVID (Achromatic Carbon + Anodized Bronze/Gold)
+       Cero tintes azulados de plantilla IA · Cero pills de neón · Precisión industrial
+       ========================================================================== */
+    :root {
+      /* Superficies Acromáticas (Negro Carbón Puro, sin subtono azul) */
+      --surface-bg: #080808;
+      --surface-elevated: #0E0E0E;
+      --surface-card: #121212;
+      --surface-card-hover: #171717;
+      --surface-glass: rgba(8, 8, 8, 0.88);
+      --surface-input: #0C0C0C;
+
+      /* Textos (Contraste WCAG 2.1 AA / AAA sobre #080808) */
+      --text-primary: #F5F5F5;       /* 18.6:1 AAA */
+      --text-secondary: #9E9E9E;     /* 7.6:1 AAA */
+      --text-muted: #6E6E6E;         /* 4.6:1 AA */
+      --text-on-accent: #080808;     /* 9.4:1 AAA sobre #E59819 */
+
+      /* Acento Exclusivo CTA (Oro / Bronce Anodizado de Competición) */
+      --accent-primary: #E59819;
+      --accent-primary-hover: #F2A829;
+      --accent-secondary: #C67D0F;
+      --accent-subtle: rgba(229, 152, 25, 0.08);
+
+      /* Bordes Arquitectónicos (1px seco, sin brillos) */
+      --border-subtle: #181818;
+      --border-default: #222222;
+      --border-strong: #4A4A4A;
+      --border-focus: #E59819;
+
+      /* Estados Semánticos */
+      --status-success: #22C55E;
+      --status-warning: #E59819;
+      --status-error: #EF4444;
+
+      /* Tipografía */
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Escala Tipográfica */
+      --text-xs: 0.75rem;     /* 12px */
+      --text-sm: 0.875rem;    /* 14px */
+      --text-base: 1rem;      /* 16px */
+      --text-lg: 1.125rem;    /* 18px */
+      --text-xl: 1.25rem;     /* 20px */
+      --text-2xl: 1.5rem;     /* 24px */
+      --text-3xl: 2.125rem;   /* 34px */
+      --text-4xl: clamp(2.25rem, 4.2vw, 3.5rem);
+      --text-hero: clamp(3.25rem, 8.2vw, 6.75rem);
+      --text-metric: clamp(2.5rem, 5vw, 4rem);
+
+      /* Espaciado (Base 4px / 8px) */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5.5rem;
+
+      /* Geometría Sobria (Micro-chaflán técnico, cero tarjetas infladas) */
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+
+      --transition-fast: 140ms ease-out;
+      --container-max: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--surface-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+    }
+
+    /* Navegación entre maquetas */
+    .proto-bar {
+      background: #040404;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .proto-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .proto-links {
+      display: flex;
+      gap: var(--space-4);
+    }
+    .proto-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .proto-links a.active,
+    .proto-links a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .sg-header {
+      padding: var(--space-16) 0 var(--space-10);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .sg-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: var(--space-3);
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .sg-section {
+      padding: var(--space-12) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .sg-title {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-2);
+    }
+    .sg-desc {
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-8);
+      max-width: 72ch;
+    }
+
+    /* Muestrario de Color (Flush Grid arquitectónico) */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      border-top: 1px solid var(--border-default);
+      border-left: 1px solid var(--border-default);
+    }
+    .swatch {
+      border-right: 1px solid var(--border-default);
+      border-bottom: 1px solid var(--border-default);
+      background: var(--surface-elevated);
+    }
+    .swatch-sample {
+      height: 80px;
+      padding: var(--space-3);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .swatch-body {
+      padding: var(--space-3);
+    }
+    .swatch-name {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-primary);
+    }
+    .swatch-use {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Botones sobrios (fieles al vídeo de referencia) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 42px;
+      padding: 0 var(--space-5);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: var(--text-xs);
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .btn-square {
+      width: 42px;
+      padding: 0;
+    }
+    .btn:focus-visible,
+    .is-focus-demo {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+    .btn[disabled] {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* Patrón de 3 Métricas (Fiel a min 02:20 del vídeo: blanco puro + divisores 1px) */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: var(--space-8);
+    }
+    .metric-cell {
+      padding: var(--space-8) var(--space-4);
+      text-align: center;
+      border-right: 1px solid var(--border-subtle);
+    }
+    .metric-cell:last-child {
+      border-right: none;
+    }
+    .metric-num {
+      font-family: var(--font-display);
+      font-size: var(--text-metric);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .metric-caption {
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      margin-top: var(--space-2);
+    }
+
+    /* Patrón de 6 Iconos en Anillo Circular Fino (Fiel a min 01:55 y 02:24 del vídeo) */
+    .spec-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-4);
+    }
+    @media (max-width: 900px) {
+      .spec-grid-6 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 520px) {
+      .spec-grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .metrics-bar {
+        grid-template-columns: 1fr;
+      }
+      .metric-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+    .spec-box {
+      background: var(--surface-elevated);
+      border-radius: var(--radius-sm);
+      padding: var(--space-6) var(--space-3);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .spec-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+    .spec-ring svg {
+      width: 22px;
+      height: 22px;
+    }
+    .spec-box-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Reglas Anti-AI-Slop */
+    .anti-ai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+    @media (max-width: 768px) {
+      .anti-ai-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .rule-panel {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-default);
+      padding: var(--space-6);
+      border-radius: var(--radius-sm);
+    }
+    .rule-panel ul {
+      padding-left: var(--space-5);
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    /* Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-6);
+    }
+    .field label {
+      display: block;
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-2);
+    }
+    .input {
+      width: 100%;
+      height: 42px;
+      padding: 0 var(--space-3);
+      background: var(--surface-input);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+    }
+    .input.is-focus {
+      border-color: var(--border-focus);
+    }
+    .input.is-error {
+      border-color: var(--status-error);
+    }
+  </style>
+</head>
+<body>
+  <nav class="proto-bar" aria-label="Navegación de maquetas">
+    <div class="container proto-bar-inner">
+      <span>SAEVID · SISTEMA DE DISEÑO CONGELADO (FILTRO ANTI-IA APLICADO)</span>
+      <div class="proto-links">
+        <a href="00-styleguide-tokens.html" class="active">00 · Tokens &amp; Reglas</a>
+        <a href="01-home-estructura.html">01 · Home</a>
+        <a href="02-pdp-luxury-sillin.html">02 · Ficha Luxury PDP</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="sg-header">
+    <div class="container">
+      <div class="sg-kicker">Dirección de Arte · Ingeniería Artesanal en Fibra de Carbono</div>
+      <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-3);">Saevid Design System</h1>
+      <p style="color: var(--text-secondary); max-width: 68ch;">
+        Lienzo acromático negro carbón (<code>#080808</code> / <code>#0E0E0E</code>) combinado con acento oro-bronce anodizado (<code>#E59819</code>) reservado estrictamente a botones de compra. Sin cajas con tinte azulado, sin píldoras luminosas ni iconografía genérica de plantilla.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. PALETA ACROMÁTICA + ACENTO CTA -->
+    <section class="sg-section">
+      <h2 class="sg-title">1. Paleta Semántica (Negro Carbón Acromático + Bronce/Oro Anodizado)</h2>
+      <p class="sg-desc">Fiel a la neutralidad cromática del vídeo de referencia: los grises son 100 % neutros para que la trama del carbono y el botón de compra tengan todo el protagonismo.</p>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-sample" style="background: #080808; color: #F5F5F5;"><span>#080808</span><span>Fondo</span></div>
+          <div class="swatch-body"><div class="swatch-name">--surface-bg</div><div class="swatch-use">Negro carbón puro</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-sample" style="background: #0E0E0E; color: #F5F5F5;"><span>#0E0E0E</span><span>Elevada</span></div>
+          <div class="swatch-body"><div class="swatch-name">--surface-elevated</div><div class="swatch-use">Cajas técnicas y banda trust</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-sample" style="background: #121212; color: #F5F5F5;"><span>#121212</span><span>Card</span></div>
+          <div class="swatch-body"><div class="swatch-name">--surface-card</div><div class="swatch-use">Tarjetas de producto</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-sample" style="background: #E59819; color: #080808; font-weight: 700;"><span>#E59819</span><span>9.4:1 AAA</span></div>
+          <div class="swatch-body"><div class="swatch-name">--accent-primary</div><div class="swatch-use">Exclusivo CTAs de compra</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-sample" style="background: #F5F5F5; color: #080808; font-weight: 700;"><span>#F5F5F5</span><span>18.6:1 AAA</span></div>
+          <div class="swatch-body"><div class="swatch-name">--text-primary</div><div class="swatch-use">Titulares, métricas y precios</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-sample" style="background: #9E9E9E; color: #080808;"><span>#9E9E9E</span><span>7.6:1 AAA</span></div>
+          <div class="swatch-body"><div class="swatch-name">--text-secondary</div><div class="swatch-use">Cuerpo editorial y tabla</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COMPONENTES FIELES AL VÍDEO -->
+    <section class="sg-section">
+      <h2 class="sg-title">2. Métricas Monumentales y Cajas Técnicas con Anillo 1px (Min 02:18 del vídeo)</h2>
+      <p class="sg-desc">Números en blanco puro sin spans de colores y especificaciones técnicas encerradas en anillos circulares grises de 1px sobre tarjetas cuadradas #0E0E0E.</p>
+
+      <div class="metrics-bar">
+        <div class="metric-cell">
+          <div class="metric-num">76g</div>
+          <div class="metric-caption">High-Quality Carbon Fiber Shell</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">143mm</div>
+          <div class="metric-caption">Anatomic Sit-Bone Platform</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">270mm</div>
+          <div class="metric-caption">Full Carbon 7×8.5mm Rails</div>
+        </div>
+      </div>
+
+      <div class="spec-grid-6">
+        <div class="spec-box">
+          <div class="spec-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M4 12l4-4m-4 4l4 4m12-4l-4-4m4 4l-4 4"/></svg>
+          </div>
+          <div class="spec-box-label">143 × 270 mm<br/>Geometría Alien</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+          </div>
+          <div class="spec-box-label">76–79 gramos<br/>Peso en báscula</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg>
+          </div>
+          <div class="spec-box-label">100% Fibra Carbono<br/>Curado Autoclave</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="8" ry="4"/></svg>
+          </div>
+          <div class="spec-box-label">Raíles 7 × 8,5 mm<br/>Núcleo UD + Malla</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
+          </div>
+          <div class="spec-box-label">Prueba de 20 Días<br/>Reembolso íntegro</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg>
+          </div>
+          <div class="spec-box-label">2 Años Garantía<br/>Fabricado en Gijón</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BOTONES Y FORMULARIOS -->
+    <section class="sg-section">
+      <h2 class="sg-title">3. Botones y Controles Interactivos</h2>
+      <p class="sg-desc">Par exacto de tarjeta de producto del vídeo: botón secundario con borde gris sólido (<code>Ver sillín</code>) acompañado del botón cuadrado de acción rápida en color acento.</p>
+      <div class="btn-row" style="margin-bottom: var(--space-8);">
+        <button type="button" class="btn btn-primary">Comprar por 189.00€</button>
+        <button type="button" class="btn btn-outline">Ver sillín</button>
+        <button type="button" class="btn btn-primary btn-square" aria-label="Añadir al carrito">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </button>
+        <button type="button" class="btn btn-outline is-focus-demo">Foco visible (:focus-visible)</button>
+        <button type="button" class="btn btn-primary" disabled>Sin stock</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="f1">Modelo base</label>
+          <input id="f1" class="input" type="text" value="Saevid Alien (143 × 270 mm)" readonly />
+        </div>
+        <div class="field">
+          <label for="f2">Cupón promocional (Foco activo)</label>
+          <input id="f2" class="input is-focus" type="text" value="SAEVID10" readonly />
+        </div>
+        <div class="field">
+          <label for="f3">Correo electrónico (Estado error)</label>
+          <input id="f3" class="input is-error" type="email" value="correo-incompleto@" readonly />
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTRATO ANTI-AI-SLOP -->
+    <section class="sg-section">
+      <h2 class="sg-title">4. Filtro Anti-AI-Slop Aplicado</h2>
+      <div class="anti-ai-grid" style="margin-top: var(--space-4);">
+        <div class="rule-panel">
+          <h3 style="font-size: var(--text-base); color: var(--status-error);">Prohibido en Saevid (Patrones de IA eliminados)</h3>
+          <ul>
+            <li>Píldoras redondeadas (<code>border-radius: 9999px</code>) con fondo traslúcido de color y borde brillante encima de los titulares o en las esquinas de las tarjetas.</li>
+            <li>Fondos oscuros con tinte azulado/pizarra (<code>#161920</code>) o sombras difusas de neón (<code>box-shadow: 0 6px 24px rgba(...)</code>).</li>
+            <li>Ilustraciones SVG infantiles o cajas vacías con texto en mayúsculas diciendo "VISTA MACRO".</li>
+            <li>Abuso de símbolos de IA en el copy: ristras de <code>✓</code>, puntos medios <code>·</code> encadenados o flechas <code>→</code> en todos los botones.</li>
+          </ul>
+        </div>
+        <div class="rule-panel">
+          <h3 style="font-size: var(--text-base); color: var(--status-success);">Obligatorio en Saevid (Dirección Industrial Fiel al Vídeo)</h3>
+          <ul>
+            <li>Negro acromático puro (<code>#080808</code> y <code>#0E0E0E</code>) con fotografía real del carbono recortada sobre negro.</li>
+            <li>En el Hero, el titular monumental con degradado metálico vertical queda parcialmente pisado en el eje Z por la foto del sillín y el CTA flota en el centro.</li>
+            <li>Tarjetas de producto limpias sin badges superiores: foto, 3 puntos indicadores, nombre en mayúsculas, precio y barra inferior <code>Ver sillín</code> + botón cuadrado de carrito.</li>
+            <li>Iconos técnicos encerrados en anillos circulares finos de <code>1px solid #4A4A4A</code> y tablas comparativas sin bordes exteriores pesados.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

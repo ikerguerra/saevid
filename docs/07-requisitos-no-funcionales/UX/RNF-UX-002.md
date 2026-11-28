@@ -20,5 +20,5 @@ Inspección de áreas interactivas en vista móvil y prueba con emulación de mo
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Guía de estilos:** [[Estilo Espaciado y Geometria]]
 <!-- /AUTO:TRAZABILIDAD -->

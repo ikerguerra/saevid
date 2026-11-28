@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CRIB — Mapa de Requisitos (v0.2.0)</title>
+  <style>
+    :root {
+      --bg: #1c1c1c;
+      --surface: #252524;
+      --surface-alt: #2d2d2b;
+      --border: #383733;
+      --fg: #f9f6f0;
+      --mut: #b8b3aa;
+      --verified: #34d399;
+      --verified-text: #6ee7b7;
+      --impl: #fbbf24;
+      --impl-text: #fde68a;
+      --partial: #fb923c;
+      --partial-text: #fdba74;
+      --pending: #f87171;
+      --pending-text: #fca5a5;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--fg);
+      color: var(--bg);
+      padding: 10px 16px;
+      font-weight: 700;
+      border-radius: var(--radius);
+      z-index: 100;
+    }
+    .skip-link:focus { left: 12px; }
+    :focus-visible {
+      outline: 2px solid var(--fg);
+      outline-offset: 2px;
+    }
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mut);
+      margin: 0 0 6px;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      margin: 0;
+      line-height: 1.15;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--mut);
+    }
+    .meta-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      color: var(--fg);
+      font-weight: 600;
+    }
+    section { margin-bottom: 28px; }
+    .section-title {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mut);
+      margin: 0 0 12px;
+    }
+    .progress-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .progress-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .progress-main {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .progress-sub {
+      font-size: 0.875rem;
+      color: var(--mut);
+    }
+    .global-bar, .mini-bar {
+      display: flex;
+      width: 100%;
+      overflow: hidden;
+      background: #141413;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .global-bar { height: 14px; }
+    .mini-bar { height: 7px; margin: 8px 0; }
+    .seg-verified { background: var(--verified); }
+    .seg-impl { background: var(--impl); }
+    .seg-partial { background: var(--partial); }
+    .seg-pending { background: var(--pending); }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--mut);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      text-align: left;
+      color: var(--fg);
+      cursor: pointer;
+      min-height: 44px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .kpi-card:hover, .kpi-card.is-active {
+      border-color: var(--fg);
+      background: var(--surface-alt);
+    }
+    .kpi-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--mut);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      display: block;
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 4px 0 2px;
+    }
+    .kpi-note {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--mut);
+    }
+    .kpi-verified .kpi-value { color: var(--verified-text); }
+    .kpi-impl .kpi-value { color: var(--impl-text); }
+    .kpi-warn .kpi-value { color: var(--partial-text); }
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .mod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      text-align: left;
+      color: var(--fg);
+      cursor: pointer;
+      min-height: 44px;
+      transition: border-color 0.15s ease;
+    }
+    .mod-card:hover, .mod-card.is-active {
+      border-color: var(--fg);
+      background: var(--surface-alt);
+    }
+    .mod-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .mod-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .mod-stats {
+      font-size: 0.8rem;
+      color: var(--mut);
+    }
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-btn {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn:hover, .filter-btn.is-active {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+    .controls-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(170px, 210px) minmax(200px, 250px) auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .field label {
+      font-size: 0.78rem;
+      color: var(--mut);
+      font-weight: 600;
+    }
+    .field input, .field select {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      min-height: 44px;
+      font-size: 0.9rem;
+      width: 100%;
+      min-width: 0;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 14px;
+      min-height: 44px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--fg); }
+    .toolbar-status {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--mut);
+    }
+    .req-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .req-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .req-card[hidden] { display: none !important; }
+    .req-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .req-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .badge-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.03em;
+    }
+    .badge-mod, .badge-srs {
+      color: var(--mut);
+      font-weight: 600;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .status-verified {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--verified-text);
+    }
+    .status-impl {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--impl-text);
+    }
+    .status-partial {
+      background: rgba(251, 146, 60, 0.16);
+      border-color: rgba(251, 146, 60, 0.5);
+      color: var(--partial-text);
+    }
+    .status-pending, .status-regression {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: rgba(248, 113, 113, 0.5);
+      color: var(--pending-text);
+    }
+    .req-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+    .req-meta {
+      margin: 0 0 8px;
+      font-size: 0.84rem;
+      color: var(--mut);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .req-meta code, .detail-block code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82em;
+      background: var(--bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+    .req-gap-preview {
+      margin: 8px 0 10px;
+      padding: 8px 12px;
+      background: rgba(251, 191, 36, 0.08);
+      border-left: 3px solid var(--impl);
+      border-radius: 4px;
+      font-size: 0.86rem;
+      color: var(--fg);
+    }
+    .req-details summary {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--mut);
+    }
+    .req-details summary:hover { color: var(--fg); }
+    .req-details-body {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+    .detail-block h4 {
+      margin: 0 0 4px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mut);
+    }
+    .detail-block p { margin: 0; }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .detail-ok { color: var(--verified-text); }
+    .detail-gap { color: var(--impl-text); }
+    .muted { color: var(--mut); }
+    .file-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--mut);
+    }
+    .empty-state[hidden] { display: none; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--mut);
+    }
+    @media (max-width: 820px) {
+      .controls-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#requisitos-lista">Saltar al listado de requisitos</a>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">Inside Crib · Especificación SRS ISO/IEC/IEEE 29148</p>
+        <h1>Mapa Visual de Requisitos y Progreso</h1>
+      </div>
+      <div class="header-meta">
+        <span class="meta-pill">Versión v0.2.0</span>
+        <span>Actualizado: 2026-11-28</span>
+        <span>·</span>
+        <span>Auto-generado por <code>boveda.py</code></span>
+      </div>
+    </header>
+
+    <section aria-labelledby="resumen-heading">
+      <h2 id="resumen-heading" class="section-title">Progreso global de la aplicación</h2>
+      <div class="progress-panel">
+        <div class="progress-summary">
+          <span class="progress-main">0/34 requisitos verificados (0.0%)</span>
+          <span class="progress-sub">0/34 implementados o en curso (0.0%) · 12 RF + 22 RNF</span>
+        </div>
+        <div class="global-bar" role="img" aria-label="0 verificados, 0 implementados sin verificar, 0 parciales y 34 pendientes">
+          <span class="seg-verified" style="width:0.0%"></span>
+          <span class="seg-impl" style="width:0.0%"></span>
+          <span class="seg-partial" style="width:0.0%"></span>
+          <span class="seg-pending" style="width:100.0%"></span>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot seg-verified" aria-hidden="true"></span> Verificados (0)</span>
+          <span class="legend-item"><span class="dot seg-impl" aria-hidden="true"></span> Implementados sin verificar (0)</span>
+          <span class="legend-item"><span class="dot seg-partial" aria-hidden="true"></span> Parciales (0)</span>
+          <span class="legend-item"><span class="dot seg-pending" aria-hidden="true"></span> Pendientes (34)</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid" role="group" aria-label="Filtros rápidos por estado">
+        <button type="button" class="kpi-card is-active" data-kpi-filter="ALL" aria-pressed="true">
+          <span class="kpi-label">Total requisitos</span>
+          <span class="kpi-value">34</span>
+          <span class="kpi-note">12 RF funcionales · 22 RNF</span>
+        </button>
+        <button type="button" class="kpi-card kpi-verified" data-kpi-filter="VERIFIED" aria-pressed="false">
+          <span class="kpi-label">Verificados (DoD OK)</span>
+          <span class="kpi-value">0</span>
+          <span class="kpi-note">0.0% listos y verificados</span>
+        </button>
+        <button type="button" class="kpi-card kpi-impl" data-kpi-filter="IMPLEMENTED_UNVERIFIED" aria-pressed="false">
+          <span class="kpi-label">Implementados (sin verificar)</span>
+          <span class="kpi-value">0</span>
+          <span class="kpi-note">0.0% código hecho, falta E2E/CWV</span>
+        </button>
+        <button type="button" class="kpi-card kpi-warn" data-kpi-filter="NOT_READY" aria-pressed="false">
+          <span class="kpi-label">Parciales / Pendientes</span>
+          <span class="kpi-value">34</span>
+          <span class="kpi-note">0 parcial · 34 sin empezar</span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-labelledby="modulos-heading">
+      <h2 id="modulos-heading" class="section-title">Cobertura por módulo y categoría (clic para filtrar)</h2>
+      <div class="mod-grid">
+        <button type="button" class="mod-card" data-mod-filter="admin" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Backoffice /admin</span>
+    <span class="badge badge-type">RF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/1 verif. · 1 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="carrito" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Carrito</span>
+    <span class="badge badge-type">RF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/2 verif. · 2 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="catalogo" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Catálogo</span>
+    <span class="badge badge-type">RF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/5 verif. · 5 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="checkout" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Checkout &amp; Pagos</span>
+    <span class="badge badge-type">RF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/2 verif. · 2 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="legal" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Legal &amp; Privacidad</span>
+    <span class="badge badge-type">RF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/1 verif. · 1 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="personalizacion" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Personalizacion</span>
+    <span class="badge badge-type">RF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/1 verif. · 1 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="ACC" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Accesibilidad (WCAG 2.1 AA)</span>
+    <span class="badge badge-type">RNF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/3 verif. · 3 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="UX" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Experiencia de Usuario &amp; Responsive</span>
+    <span class="badge badge-type">RNF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/4 verif. · 4 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="LEG" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Legal &amp; Privacidad (RGPD/LSSI)</span>
+    <span class="badge badge-type">RNF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/3 verif. · 3 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="REND" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Rendimiento (Core Web Vitals)</span>
+    <span class="badge badge-type">RNF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/2 verif. · 2 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="SEO" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">SEO, GEO &amp; AEO</span>
+    <span class="badge badge-type">RNF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/4 verif. · 4 pend.</div>
+</button><button type="button" class="mod-card" data-mod-filter="SEG" aria-pressed="false">
+  <div class="mod-top">
+    <span class="mod-name">Seguridad</span>
+    <span class="badge badge-type">RNF</span>
+  </div>
+  <div class="mini-bar" aria-hidden="true">
+    <span class="seg-verified" style="width:0.0%"></span>
+    <span class="seg-impl" style="width:0.0%"></span>
+    <span class="seg-partial" style="width:0.0%"></span>
+    <span class="seg-pending" style="width:100.0%"></span>
+  </div>
+  <div class="mod-stats">0/6 verif. · 6 pend.</div>
+</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="filtros-heading">
+      <h2 id="filtros-heading" class="section-title">Explorar requisitos</h2>
+      <div class="controls">
+        <div class="filter-row" role="group" aria-label="Filtrar por estado">
+          <button type="button" class="filter-btn is-active" data-status-filter="ALL" aria-pressed="true">Todos (34)</button>
+          <button type="button" class="filter-btn" data-status-filter="VERIFIED" aria-pressed="false">Verificados (0)</button>
+          <button type="button" class="filter-btn" data-status-filter="IMPLEMENTED_UNVERIFIED" aria-pressed="false">Implementados sin verificar (0)</button>
+          <button type="button" class="filter-btn" data-status-filter="PARTIAL" aria-pressed="false">Parciales (0)</button>
+          <button type="button" class="filter-btn" data-status-filter="NOT_STARTED" aria-pressed="false">Pendientes (34)</button>
+          
+        </div>
+        <div class="controls-inputs">
+          <div class="field">
+            <label for="search-req">Buscar por ID, título, archivo o brecha</label>
+            <input type="search" id="search-req" placeholder="Ej: RF-ADM, RNF-REN-001, admin, Stripe..." />
+          </div>
+          <div class="field">
+            <label for="filter-tipo">Tipo de requisito</label>
+            <select id="filter-tipo">
+              <option value="ALL">Todos (RF + RNF)</option>
+              <option value="RF">Solo Funcionales (RF)</option>
+              <option value="RNF">Solo No Funcionales (RNF)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-modulo">Módulo / Categoría</label>
+            <select id="filter-modulo">
+              <option value="ALL">Todos los módulos</option><option value="admin">RF — Backoffice /admin (1)</option><option value="carrito">RF — Carrito (2)</option><option value="catalogo">RF — Catálogo (5)</option><option value="checkout">RF — Checkout &amp; Pagos (2)</option><option value="legal">RF — Legal &amp; Privacidad (1)</option><option value="personalizacion">RF — Personalizacion (1)</option><option value="ACC">RNF — Accesibilidad (WCAG 2.1 AA) (3)</option><option value="UX">RNF — Experiencia de Usuario &amp; Responsive (4)</option><option value="LEG">RNF — Legal &amp; Privacidad (RGPD/LSSI) (3)</option><option value="REND">RNF — Rendimiento (Core Web Vitals) (2)</option><option value="SEO">RNF — SEO, GEO &amp; AEO (4)</option><option value="SEG">RNF — Seguridad (6)</option>
+            </select>
+          </div>
+          <button type="button" id="reset-filters" class="btn-secondary">Limpiar filtros</button>
+        </div>
+        <div class="toolbar-status">
+          <span id="visible-count" role="status" aria-live="polite">Mostrando 34 de 34 requisitos</span>
+          <button type="button" id="toggle-all-details" class="btn-secondary">Expandir visibles</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="requisitos-lista">
+      <div class="req-list" id="req-list">
+        <article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="admin" data-search="rf-adm-001 rf backoffice /admin admin panel de administración para gestión de pedidos, solicitudes custom, catálogo y cupones el sistema debe proporcionar un panel de administración restringido a usuarios con rol de administrador que permita listar y actualizar el estado de los pedidos —exigiendo confirmación explícita ante transiciones terminales de cancelación o descarte y mostrando estados vacíos guiados cuando no existan registros—, consultar las solicitudes de *saevid custom studio* con sus archivos adjuntos, editar precios, ofertas o disponibilidad de los productos del catálogo y activar o desactivar cupones promocionales.   ca-adm-001 adr-002  ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-ADM-001</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Backoffice /admin</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Panel de administración para gestión de pedidos, solicitudes Custom, catálogo y cupones</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-ADM-001</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe proporcionar un panel de administración restringido a usuarios con rol de administrador que permita listar y actualizar el estado de los pedidos —exigiendo confirmación explícita ante transiciones terminales de cancelación o descarte y mostrando estados vacíos guiados cuando no existan registros—, consultar las solicitudes de *Saevid Custom Studio* con sus archivos adjuntos, editar precios, ofertas o disponibilidad de los productos del catálogo y activar o desactivar cupones promocionales.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/admin/RF-ADM-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-002</code> · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="carrito" data-search="rf-car-001 rf carrito carrito gestión persistente del carrito de compra con variantes configuradas el sistema debe permitir al comprador añadir variantes configuradas de sillines (modelo, acabado `brillo`/`mate` y color de serie) al carrito de compra —asignando la variante por defecto `carbono visto mate` en las acciones de compra rápida desde tarjetas y desplegando de inmediato un panel lateral de confirmación (*drawer*) donde ajustar acabado, cantidad o iniciar el checkout—, persistir el estado del carrito entre recargas y cambios de página y mostrar el subtotal actualizado en euros con impuestos incluidos.   ca-car-001   ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-CAR-001</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Carrito</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Gestión persistente del carrito de compra con variantes configuradas</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-CAR-001</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe permitir al comprador añadir variantes configuradas de sillines (modelo, acabado `Brillo`/`Mate` y color de serie) al carrito de compra —asignando la variante por defecto `Carbono Visto Mate` en las acciones de compra rápida desde tarjetas y desplegando de inmediato un panel lateral de confirmación (*Drawer*) donde ajustar acabado, cantidad o iniciar el checkout—, persistir el estado del carrito entre recargas y cambios de página y mostrar el subtotal actualizado en euros con impuestos incluidos.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/carrito/RF-CAR-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="carrito" data-search="rf-car-002 rf carrito carrito validación y aplicación en servidor de códigos promocionales en carrito el sistema debe permitir introducir un código promocional en el carrito o checkout, verificar en el servidor su existencia, vigencia e importe mínimo requerido y aplicar el descuento correspondiente en centavos de euro sobre el subtotal, mostrando un mensaje claro si el cupón es inválido o ha expirado.   ca-car-001 adr-003  ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-CAR-002</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Carrito</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Validación y aplicación en servidor de códigos promocionales en carrito</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-CAR-001</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe permitir introducir un código promocional en el carrito o checkout, verificar en el servidor su existencia, vigencia e importe mínimo requerido y aplicar el descuento correspondiente en centavos de euro sobre el subtotal, mostrando un mensaje claro si el cupón es inválido o ha expirado.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/carrito/RF-CAR-002.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-003</code> · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="catalogo" data-search="rf-cat-001 rf catálogo catalogo presentación de propuesta de valor y catálogo oficial de los 7 modelos con precios y ofertas el sistema debe mostrar en la portada la propuesta de valor diferencial de saevid (peso real de 60 a 80 gramos, fabricación artesanal en autoclave en gijón, prueba de satisfacción de 20 días y garantía de 2 años) con acceso directo clicable en el hero hacia el modelo protagonista y al recomendador, junto con el catálogo de los 7 modelos oficiales de sillines (`alien`, `alien corto`, `s1.2`, `s1.2 ancho`, `s2`, `delta` y `scr`), presentando sus precios exactos en euros con impuestos incluidos y destacando visualmente el precio de oferta cuando el modelo tenga un descuento activo.   ca-cat-001 adr-001 adr-002 pa-001 pa-007 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-CAT-001</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Catálogo</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Presentación de propuesta de valor y catálogo oficial de los 7 modelos con precios y ofertas</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-CAT-001</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe mostrar en la portada la propuesta de valor diferencial de Saevid (peso real de 60 a 80 gramos, fabricación artesanal en autoclave en Gijón, prueba de satisfacción de 20 días y garantía de 2 años) con acceso directo clicable en el Hero hacia el modelo protagonista y al recomendador, junto con el catálogo de los 7 modelos oficiales de sillines (`Alien`, `Alien Corto`, `S1.2`, `S1.2 Ancho`, `S2`, `Delta` y `SCR`), presentando sus precios exactos en euros con impuestos incluidos y destacando visualmente el precio de oferta cuando el modelo tenga un descuento activo.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/catalogo/RF-CAT-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-001</code>, <code>ADR-002</code> · <strong>PAs:</strong> <code>PA-001</code>, <code>PA-007</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="catalogo" data-search="rf-cat-002 rf catálogo catalogo filtrado instantáneo y tabla comparativa unificada de sillines por disciplina y anatomía el sistema debe permitir filtrar el catálogo y consultar una tabla comparativa unificada de los 7 modelos de sillines según disciplina ciclista (`carretera`, `mtb`, `triatlón/cri`), anchura (`127 mm`, `140 mm`, `143 mm`), longitud (`240 mm`, `267–270 mm`), presencia de canal antiprostático, peso en gramos y precio vigente.   ca-cat-002  pa-003 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-CAT-002</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Catálogo</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Filtrado instantáneo y Tabla Comparativa Unificada de sillines por disciplina y anatomía</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-CAT-002</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe permitir filtrar el catálogo y consultar una tabla comparativa unificada de los 7 modelos de sillines según disciplina ciclista (`Carretera`, `MTB`, `Triatlón/CRI`), anchura (`127 mm`, `140 mm`, `143 mm`), longitud (`240 mm`, `267–270 mm`), presencia de canal antiprostático, peso en gramos y precio vigente.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/catalogo/RF-CAT-002.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> <code>PA-003</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="catalogo" data-search="rf-cat-003 rf catálogo catalogo asistente de recomendación saevid saddle finder y comparador visual de siluetas el sistema debe proporcionar un asistente interactivo de 3 pasos (modalidad ciclista, preferencia de apertura antiprostática y anchura o longitud de apoyo) que recomiende de forma razonada el modelo o modelos óptimos del catálogo, acompañado de un comparador visual que permita superponer a escala las siluetas geométricas de dos sillines seleccionados.   ca-cat-002  pa-003 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-CAT-003</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Catálogo</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Asistente de recomendación Saevid Saddle Finder y comparador visual de siluetas</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-CAT-002</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe proporcionar un asistente interactivo de 3 pasos (modalidad ciclista, preferencia de apertura antiprostática y anchura o longitud de apoyo) que recomiende de forma razonada el modelo o modelos óptimos del catálogo, acompañado de un comparador visual que permita superponer a escala las siluetas geométricas de dos sillines seleccionados.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/catalogo/RF-CAT-003.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> <code>PA-003</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="catalogo" data-search="rf-cat-004 rf catálogo catalogo ficha técnica de producto con selector de acabado, verificador de raíles 7x8,5 mm y enlace a variantes hermanas el sistema debe situar en la apertura superior de cada ficha de sillín el bloque interactivo de compra con selectores agrupados de geometría hermana (`s1.2` ↔ `s1.2 ancho`, `alien` ↔ `alien corto`, `delta` ↔ `scr`), acabado (`brillo` o `mate`) y decoración de serie, el sello de prueba de satisfacción de 20 días y la información inmediata de compatibilidad mecánica (raíles de `7 x 8,5 mm`, límite de peso del ciclista y par máximo de apriete en `nm`), desplegando debajo la presentación editorial de ingeniería, métricas y tabla comparativa.   ca-cat-003  pa-002 pa-003 pa-004 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-CAT-004</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Catálogo</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Ficha técnica de producto con selector de acabado, verificador de raíles 7x8,5 mm y enlace a variantes hermanas</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-CAT-003</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe situar en la apertura superior de cada ficha de sillín el bloque interactivo de compra con selectores agrupados de geometría hermana (`S1.2` ↔ `S1.2 Ancho`, `Alien` ↔ `Alien Corto`, `Delta` ↔ `SCR`), acabado (`Brillo` o `Mate`) y decoración de serie, el sello de prueba de satisfacción de 20 días y la información inmediata de compatibilidad mecánica (raíles de `7 x 8,5 mm`, límite de peso del ciclista y par máximo de apriete en `Nm`), desplegando debajo la presentación editorial de ingeniería, métricas y tabla comparativa.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/catalogo/RF-CAT-004.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> <code>PA-002</code>, <code>PA-003</code>, <code>PA-004</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="catalogo" data-search="rf-cat-005 rf catálogo catalogo navegación y localización bilingüe español e inglés (es/en) el sistema debe ofrecer todas las páginas del escaparate, fichas de producto, herramientas de comparación, formulario de personalización y flujo de compra íntegramente localizados en español (`/es/`) e inglés (`/en/`), permitiendo cambiar de idioma en cualquier momento manteniendo la ruta equivalente y el contenido del carrito.   ca-cat-001 adr-001 pa-008 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-CAT-005</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Catálogo</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Navegación y localización bilingüe Español e Inglés (ES/EN)</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-CAT-001</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe ofrecer todas las páginas del escaparate, fichas de producto, herramientas de comparación, formulario de personalización y flujo de compra íntegramente localizados en español (`/es/`) e inglés (`/en/`), permitiendo cambiar de idioma en cualquier momento manteniendo la ruta equivalente y el contenido del carrito.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/catalogo/RF-CAT-005.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-001</code> · <strong>PAs:</strong> <code>PA-008</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="checkout" data-search="rf-chk-001 rf checkout &amp; pagos checkout cálculo en servidor de envíos por zona, desglose precontractual y checkout como invitado el sistema debe permitir completar el proceso de checkout sin exigir el registro previo de una cuenta —conservando en sesión los datos introducidos ante retrocesos o errores de validación—, deduciendo automáticamente la zona de envío desde el país y el código postal del comprador (españa peninsular, islas, unión europea o internacional) y recalculando en el servidor en centavos de euro el subtotal desde el catálogo oficial, el descuento por cupón, los gastos de envío y los impuestos incluidos, exigiendo la aceptación expresa de las condiciones de venta y del derecho de desistimiento antes de proceder al pago.   ca-chk-001 adr-002 adr-003 pa-004 pa-006 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-CHK-001</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Checkout &amp; Pagos</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Cálculo en servidor de envíos por zona, desglose precontractual y checkout como invitado</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-CHK-001</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe permitir completar el proceso de checkout sin exigir el registro previo de una cuenta —conservando en sesión los datos introducidos ante retrocesos o errores de validación—, deduciendo automáticamente la zona de envío desde el país y el código postal del comprador (España Peninsular, Islas, Unión Europea o Internacional) y recalculando en el servidor en centavos de euro el subtotal desde el catálogo oficial, el descuento por cupón, los gastos de envío y los impuestos incluidos, exigiendo la aceptación expresa de las condiciones de venta y del derecho de desistimiento antes de proceder al pago.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/checkout/RF-CHK-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-002</code>, <code>ADR-003</code> · <strong>PAs:</strong> <code>PA-004</code>, <code>PA-006</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="checkout" data-search="rf-chk-002 rf checkout &amp; pagos checkout procesamiento de pago en modo sandbox, registro de pedido y confirmación por correo el sistema debe procesar la transacción de compra a través de la pasarela de pagos en modo sandbox/test permitiendo simular pagos con tarjeta bancaria, carteras digitales, bizum o paypal, registrar de forma idempotente el pedido confirmado con su identificador único y enviar un correo electrónico transaccional de confirmación al comprador con el resumen completo de la orden.   ca-chk-001 adr-003 pa-009 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-CHK-002</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Checkout &amp; Pagos</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Procesamiento de pago en modo Sandbox, registro de pedido y confirmación por correo</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-CHK-001</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe procesar la transacción de compra a través de la pasarela de pagos en modo Sandbox/Test permitiendo simular pagos con tarjeta bancaria, carteras digitales, Bizum o PayPal, registrar de forma idempotente el pedido confirmado con su identificador único y enviar un correo electrónico transaccional de confirmación al comprador con el resumen completo de la orden.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/checkout/RF-CHK-002.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-003</code> · <strong>PAs:</strong> <code>PA-009</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="legal" data-search="rf-leg-001 rf legal &amp; privacidad legal páginas legales de saevid, gestor bloqueante de cookies rgpd y protección noindex del dominio demo el sistema debe publicar las páginas de aviso legal, política de privacidad, política de cookies, condiciones generales de venta y garantía/prueba de 20 días con los datos identificativos de saevid en gijón, presentar un banner de consentimiento de cookies con bloqueo previo de analítica no esencial y emitir directivas `noindex` mientras opere en el dominio demostrativo (`saevid.ikerguerra.es`) para impedir la duplicidad de indexación frente a `saevid.com`.   ca-leg-001 adr-001 pa-010 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-LEG-001</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Legal &amp; Privacidad</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Páginas legales de Saevid, gestor bloqueante de cookies RGPD y protección noindex del dominio demo</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-LEG-001</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe publicar las páginas de Aviso Legal, Política de Privacidad, Política de Cookies, Condiciones Generales de Venta y Garantía/Prueba de 20 días con los datos identificativos de Saevid en Gijón, presentar un banner de consentimiento de cookies con bloqueo previo de analítica no esencial y emitir directivas `noindex` mientras opere en el dominio demostrativo (`saevid.ikerguerra.es`) para impedir la duplicidad de indexación frente a `saevid.com`.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/legal/RF-LEG-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-001</code> · <strong>PAs:</strong> <code>PA-010</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="personalizacion" data-search="rf-per-001 rf personalizacion personalizacion solicitud guiada de diseño a medida en saevid custom studio con adjunto de referencia el sistema debe disponer de una página dedicada de personalización (`/personalizacion`) que muestre los niveles de acabado artesanal, una galería de diseños reales y un formulario guiado —preseleccionando automáticamente el modelo base y acabado cuando el usuario accede desde una ficha de producto e incluyendo opciones rápidas de inspiración— para describir los colores o diseño requerido y adjuntar opcionalmente un archivo de referencia validado, registrando la solicitud y enviando confirmación por correo electrónico al cliente y al taller.   ca-per-001 adr-002 pa-005 pa-007 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RF-PER-001</span>
+      <span class="badge badge-type">RF</span>
+      <span class="badge badge-mod">Personalizacion</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Solicitud guiada de diseño a medida en Saevid Custom Studio con adjunto de referencia</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: <code>CA-PER-001</code></span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe disponer de una página dedicada de personalización (`/personalizacion`) que muestre los niveles de acabado artesanal, una galería de diseños reales y un formulario guiado —preseleccionando automáticamente el modelo base y acabado cuando el usuario accede desde una ficha de producto e incluyendo opciones rápidas de inspiración— para describir los colores o diseño requerido y adjuntar opcionalmente un archivo de referencia validado, registrando la solicitud y enviando confirmación por correo electrónico al cliente y al taller.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/06-requisitos-funcionales/personalizacion/RF-PER-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-002</code> · <strong>PAs:</strong> <code>PA-005</code>, <code>PA-007</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="ACC" data-search="rnf-acc-001 rnf accesibilidad (wcag 2.1 aa) acc conformidad wcag 2.1 nivel aa y contraste cromático el sistema debe cumplir wcag 2.1 nivel aa en todas sus vistas, manteniendo un contraste mínimo de 4.5:1 en texto normal y 3:1 en texto grande y controles interactivos.      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-ACC-001</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Accesibilidad (WCAG 2.1 AA)</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Conformidad WCAG 2.1 nivel AA y contraste cromático</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe cumplir WCAG 2.1 nivel AA en todas sus vistas, manteniendo un contraste mínimo de 4.5:1 en texto normal y 3:1 en texto grande y controles interactivos.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/ACC/RNF-ACC-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="ACC" data-search="rnf-acc-002 rnf accesibilidad (wcag 2.1 aa) acc navegación por teclado y foco visible el sistema debe permitir operar toda funcionalidad interactiva exclusivamente mediante teclado, con un orden de tabulación lógico, sin trampas de foco y con indicador visual de foco claramente perceptible.      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-ACC-002</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Accesibilidad (WCAG 2.1 AA)</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Navegación por teclado y foco visible</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe permitir operar toda funcionalidad interactiva exclusivamente mediante teclado, con un orden de tabulación lógico, sin trampas de foco y con indicador visual de foco claramente perceptible.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/ACC/RNF-ACC-002.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="ACC" data-search="rnf-acc-003 rnf accesibilidad (wcag 2.1 aa) acc semántica, etiquetas y alternativas textuales el sistema debe estructurar cada vista con regiones semánticas nativas, asociar una etiqueta accesible a todo control de formulario y proporcionar texto alternativo descriptivo a toda imagen informativa (y atributo vacío a imágenes decorativas).      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-ACC-003</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Accesibilidad (WCAG 2.1 AA)</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Semántica, etiquetas y alternativas textuales</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe estructurar cada vista con regiones semánticas nativas, asociar una etiqueta accesible a todo control de formulario y proporcionar texto alternativo descriptivo a toda imagen informativa (y atributo vacío a imágenes decorativas).</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/ACC/RNF-ACC-003.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="LEG" data-search="rnf-leg-001 rnf legal &amp; privacidad (rgpd/lssi) leg bloqueo efectivo de cookies y rastreadores no esenciales el sistema debe impedir la carga de scripts de analítica, marketing o terceros no estrictamente necesarios hasta que el usuario otorgue consentimiento explícito y granular, permitiendo rechazar con el mismo esfuerzo que aceptar y revocar la decisión en cualquier momento.     pa-010 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-LEG-001</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Legal &amp; Privacidad (RGPD/LSSI)</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Bloqueo efectivo de cookies y rastreadores no esenciales</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe impedir la carga de scripts de analítica, marketing o terceros no estrictamente necesarios hasta que el usuario otorgue consentimiento explícito y granular, permitiendo rechazar con el mismo esfuerzo que aceptar y revocar la decisión en cualquier momento.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/LEG/RNF-LEG-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> <code>PA-010</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="LEG" data-search="rnf-leg-002 rnf legal &amp; privacidad (rgpd/lssi) leg información legal y consentimiento en formularios el sistema debe ofrecer acceso permanente desde todas las vistas a los textos legales aplicables (aviso legal, política de privacidad y política de cookies) y requerir aceptación expresa y no premarcada de la privacidad en todo formulario que recoja datos personales.      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-LEG-002</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Legal &amp; Privacidad (RGPD/LSSI)</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Información legal y consentimiento en formularios</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe ofrecer acceso permanente desde todas las vistas a los textos legales aplicables (Aviso Legal, Política de Privacidad y Política de Cookies) y requerir aceptación expresa y no premarcada de la privacidad en todo formulario que recoja datos personales.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/LEG/RNF-LEG-002.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="LEG" data-search="rnf-leg-003 rnf legal &amp; privacidad (rgpd/lssi) leg transparencia precontractual y derecho de desistimiento el sistema debe presentar antes de la confirmación del pago el precio total con impuestos y gastos de envío desglosados, las condiciones de contratación y envío, el derecho de desistimiento aplicable y un botón de confirmación que indique inequívocamente la obligación de pago.     pa-004 pa-005 pa-006 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-LEG-003</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Legal &amp; Privacidad (RGPD/LSSI)</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Transparencia precontractual y derecho de desistimiento</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe presentar antes de la confirmación del pago el precio total con impuestos y gastos de envío desglosados, las condiciones de contratación y envío, el derecho de desistimiento aplicable y un botón de confirmación que indique inequívocamente la obligación de pago.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/LEG/RNF-LEG-003.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> <code>PA-004</code>, <code>PA-005</code>, <code>PA-006</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="REND" data-search="rnf-rend-001 rnf rendimiento (core web vitals) rend umbrales de core web vitals el sistema debe cargar e interactuar dentro de los umbrales óptimos de rendimiento web en móvil y escritorio: lcp &lt;= 2,5 s, cls &lt;= 0,1 e inp &lt;= 200 ms.    adr-001  ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-REND-001</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Rendimiento (Core Web Vitals)</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Umbrales de Core Web Vitals</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe cargar e interactuar dentro de los umbrales óptimos de rendimiento web en móvil y escritorio: LCP &lt;= 2,5 s, CLS &lt;= 0,1 e INP &lt;= 200 ms.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/REND/RNF-REND-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-001</code> · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="REND" data-search="rnf-rend-002 rnf rendimiento (core web vitals) rend optimización de recursos multimedia y tipografías el sistema debe entregar imágenes en formatos modernos con dimensiones explícitas y carga diferida fuera del primer pantallazo, y servir tipografías evitando el bloqueo del renderizado del texto visible.      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-REND-002</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Rendimiento (Core Web Vitals)</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Optimización de recursos multimedia y tipografías</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe entregar imágenes en formatos modernos con dimensiones explícitas y carga diferida fuera del primer pantallazo, y servir tipografías evitando el bloqueo del renderizado del texto visible.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/REND/RNF-REND-002.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEG" data-search="rnf-seg-001 rnf seguridad seg cabeceras de seguridad http el sistema debe servir todas las respuestas bajo https con cabeceras de seguridad restrictivas que mitiguen ejecución de scripts no autorizados, secuestro de clics, rastreo indebido y detección errónea de tipos mime (`csp`, `hsts`, `x-frame-options`/`frame-ancestors`, `x-content-type-options`, `referrer-policy`).    adr-002  ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-SEG-001</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Seguridad</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Cabeceras de seguridad HTTP</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe servir todas las respuestas bajo HTTPS con cabeceras de seguridad restrictivas que mitiguen ejecución de scripts no autorizados, secuestro de clics, rastreo indebido y detección errónea de tipos MIME (`CSP`, `HSTS`, `X-Frame-Options`/`frame-ancestors`, `X-Content-Type-Options`, `Referrer-Policy`).</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/SEG/RNF-SEG-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-002</code> · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEG" data-search="rnf-seg-002 rnf seguridad seg validación en servidor y prevención de inyección el sistema debe validar, tipar y sanitizar en el lado del servidor toda entrada procedente del cliente antes de procesarla o persistirla, protegiendo contra inyección de código, xss y falsificación de peticiones entre sitios (csrf).      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-SEG-002</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Seguridad</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Validación en servidor y prevención de inyección</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe validar, tipar y sanitizar en el lado del servidor toda entrada procedente del cliente antes de procesarla o persistirla, protegiendo contra inyección de código, XSS y falsificación de peticiones entre sitios (CSRF).</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/SEG/RNF-SEG-002.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEG" data-search="rnf-seg-003 rnf seguridad seg protección de secretos y mínimo privilegio el sistema debe excluir cualquier credencial, clave privada o dato sensible de los artefactos entregados al navegador y del historial del repositorio, aplicando el principio de mínimo privilegio en todo acceso a datos.    adr-002  ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-SEG-003</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Seguridad</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Protección de secretos y mínimo privilegio</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe excluir cualquier credencial, clave privada o dato sensible de los artefactos entregados al navegador y del historial del repositorio, aplicando el principio de mínimo privilegio en todo acceso a datos.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/SEG/RNF-SEG-003.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-002</code> · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEG" data-search="rnf-seg-004 rnf seguridad seg mitigación de abuso en puntos de entrada públicos el sistema debe limitar la tasa de peticiones y aplicar protección contra envíos automatizados (spam/bots) en todos los formularios públicos y endpoints expuestos.      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-SEG-004</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Seguridad</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Mitigación de abuso en puntos de entrada públicos</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe limitar la tasa de peticiones y aplicar protección contra envíos automatizados (spam/bots) en todos los formularios públicos y endpoints expuestos.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/SEG/RNF-SEG-004.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEG" data-search="rnf-seg-005 rnf seguridad seg integridad monetaria y autoridad de precios en servidor el sistema debe calcular precios, descuentos, impuestos, gastos de envío e importes totales exclusivamente en el servidor utilizando unidades mínimas enteras de moneda (céntimos), ignorando cualquier importe o descuento enviado desde el navegador.    adr-002 adr-003 pa-001 pa-009 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-SEG-005</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Seguridad</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Integridad monetaria y autoridad de precios en servidor</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe calcular precios, descuentos, impuestos, gastos de envío e importes totales exclusivamente en el servidor utilizando unidades mínimas enteras de moneda (céntimos), ignorando cualquier importe o descuento enviado desde el navegador.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/SEG/RNF-SEG-005.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-002</code>, <code>ADR-003</code> · <strong>PAs:</strong> <code>PA-001</code>, <code>PA-009</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEG" data-search="rnf-seg-006 rnf seguridad seg delegación de datos de pago e idempotencia transaccional el sistema debe delegar la captura y procesamiento de datos de tarjeta a un proveedor certificado sin almacenar ni transitar números de tarjeta por infraestructura propia, y procesar las notificaciones de confirmación de pago de forma verificada e idempotente para evitar cobros o pedidos duplicados.    adr-003 pa-009 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-SEG-006</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Seguridad</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Delegación de datos de pago e idempotencia transaccional</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe delegar la captura y procesamiento de datos de tarjeta a un proveedor certificado sin almacenar ni transitar números de tarjeta por infraestructura propia, y procesar las notificaciones de confirmación de pago de forma verificada e idempotente para evitar cobros o pedidos duplicados.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/SEG/RNF-SEG-006.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-003</code> · <strong>PAs:</strong> <code>PA-009</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEO" data-search="rnf-seo-001 rnf seo, geo &amp; aeo seo rastreabilidad e indexabilidad sin dependencia de js el sistema debe entregar el contenido textual principal y los enlaces de navegación directamente en el html inicial de cada página indexable, junto con directivas válidas de rastreo (`robots.txt`), mapa del sitio actualizado (`sitemap.xml`) y url canónica autorreferenciada.    adr-001 pa-008 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-SEO-001</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">SEO, GEO &amp; AEO</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Rastreabilidad e indexabilidad sin dependencia de JS</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe entregar el contenido textual principal y los enlaces de navegación directamente en el HTML inicial de cada página indexable, junto con directivas válidas de rastreo (`robots.txt`), mapa del sitio actualizado (`sitemap.xml`) y URL canónica autorreferenciada.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/SEO/RNF-SEO-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-001</code> · <strong>PAs:</strong> <code>PA-008</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEO" data-search="rnf-seo-002 rnf seo, geo &amp; aeo seo metadatos únicos y jerarquía de encabezados el sistema debe renderizar en cada vista indexable un `&lt;title&gt;` y una meta descripción únicos, metadatos de compartición social (open graph) y una jerarquía de encabezados con exactamente un `&lt;h1&gt;` y sin saltos de nivel.    adr-001  ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-SEO-002</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">SEO, GEO &amp; AEO</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Metadatos únicos y jerarquía de encabezados</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe renderizar en cada vista indexable un `&lt;title&gt;` y una meta descripción únicos, metadatos de compartición social (Open Graph) y una jerarquía de encabezados con exactamente un `&lt;h1&gt;` y sin saltos de nivel.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/SEO/RNF-SEO-002.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> <code>ADR-001</code> · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEO" data-search="rnf-seo-003 rnf seo, geo &amp; aeo seo datos estructurados y respuestas directas (aeo) el sistema debe exponer datos estructurados válidos acordes al tipo de entidad de cada página y organizar la información clave en bloques semánticos claros que respondan de forma directa a preguntas frecuentes del dominio.      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-SEO-003</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">SEO, GEO &amp; AEO</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Datos estructurados y respuestas directas (AEO)</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe exponer datos estructurados válidos acordes al tipo de entidad de cada página y organizar la información clave en bloques semánticos claros que respondan de forma directa a preguntas frecuentes del dominio.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/SEO/RNF-SEO-003.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEO" data-search="rnf-seo-004 rnf seo, geo &amp; aeo seo descubrimiento y legibilidad para motores generativos (geo) el sistema debe publicar en la raíz un índice legible por agentes y modelos de lenguaje (`/llms.txt`) que resuma la entidad, estructura y recursos autoritativos del sitio, garantizando que el contenido clave sea extraíble como texto limpio con citas y datos atribuibles.     pa-007 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-SEO-004</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">SEO, GEO &amp; AEO</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Descubrimiento y legibilidad para motores generativos (GEO)</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe publicar en la raíz un índice legible por agentes y modelos de lenguaje (`/llms.txt`) que resuma la entidad, estructura y recursos autoritativos del sitio, garantizando que el contenido clave sea extraíble como texto limpio con citas y datos atribuibles.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/SEO/RNF-SEO-004.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> <code>PA-007</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="UX" data-search="rnf-ux-001 rnf experiencia de usuario &amp; responsive ux adaptabilidad multidispositivo sin desbordamiento el sistema debe adaptar su maquetación de forma fluida desde 360 px hasta 1920 px de ancho sin generar desplazamiento horizontal involuntario ni recorte de contenido o controles.      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-UX-001</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Experiencia de Usuario &amp; Responsive</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Adaptabilidad multidispositivo sin desbordamiento</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe adaptar su maquetación de forma fluida desde 360 px hasta 1920 px de ancho sin generar desplazamiento horizontal involuntario ni recorte de contenido o controles.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/UX/RNF-UX-001.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="UX" data-search="rnf-ux-002 rnf experiencia de usuario &amp; responsive ux ergonomía táctil y movimiento reducido el sistema debe proporcionar áreas clicables de al menos 44x44 px en dispositivos táctiles y suprimir o atenuar animaciones no esenciales cuando el usuario tenga activada la preferencia del sistema `prefers-reduced-motion`.      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-UX-002</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Experiencia de Usuario &amp; Responsive</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Ergonomía táctil y movimiento reducido</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe proporcionar áreas clicables de al menos 44x44 px en dispositivos táctiles y suprimir o atenuar animaciones no esenciales cuando el usuario tenga activada la preferencia del sistema `prefers-reduced-motion`.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/UX/RNF-UX-002.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="UX" data-search="rnf-ux-003 rnf experiencia de usuario &amp; responsive ux estados de interfaz explícitos el sistema debe presentar retroalimentación clara y comprensible al usuario ante operaciones en curso (estado de carga), ausencia de resultados (estado vacío) y fallos de red o validación (estado de error con acción de recuperación).      ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-UX-003</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Experiencia de Usuario &amp; Responsive</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Estados de interfaz explícitos</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe presentar retroalimentación clara y comprensible al usuario ante operaciones en curso (estado de carga), ausencia de resultados (estado vacío) y fallos de red o validación (estado de error con acción de recuperación).</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/UX/RNF-UX-003.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> —</p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="UX" data-search="rnf-ux-004 rnf experiencia de usuario &amp; responsive ux persistencia de cesta y validación de disponibilidad el sistema debe conservar el contenido de la cesta entre recargas de página, informar claramente de cambios de disponibilidad o precio antes del pago y mostrar un resumen claro de confirmación con identificador único tras completar un pedido.     pa-002 pa-003 ">
+  <div class="req-head">
+    <div class="req-badges">
+      <span class="badge badge-id">RNF-UX-004</span>
+      <span class="badge badge-type">RNF</span>
+      <span class="badge badge-mod">Experiencia de Usuario &amp; Responsive</span>
+      <span class="badge badge-srs">SRS: borrador</span>
+    </div>
+    <span class="status-pill status-pending">○ Pendiente</span>
+  </div>
+  <h3 class="req-title">Persistencia de cesta y validación de disponibilidad</h3>
+  <p class="req-meta">
+    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span>·</span>
+    <span>Criterios: —</span>
+  </p>
+  <p class="req-gap-preview"><strong>Qué falta:</strong> Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+  <details class="req-details">
+    <summary>Ver enunciado, evidencia y trazabilidad</summary>
+    <div class="req-details-body">
+      <div class="detail-block">
+        <h4>Enunciado (ISO/IEC/IEEE 29148)</h4>
+        <p>El sistema debe conservar el contenido de la cesta entre recargas de página, informar claramente de cambios de disponibilidad o precio antes del pago y mostrar un resumen claro de confirmación con identificador único tras completar un pedido.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Brechas / Siguiente paso</h4>
+        <p class="detail-gap">Pendiente de verificación ejecutable para promover a VERIFIED.</p>
+      </div>
+      <div class="detail-block">
+        <h4>Evidencia actual</h4>
+        <p>Sin evidencia registrada en Traceability-Matrix.md.</p>
+      </div>
+      <div class="detail-block detail-grid">
+        <div>
+          <h4>Trazabilidad documental</h4>
+          <p><strong>Nota SRS:</strong> <code>docs/07-requisitos-no-funcionales/UX/RNF-UX-004.md</code> (act. 2026-11-28)</p>
+          <p><strong>ADRs:</strong> — · <strong>PAs:</strong> <code>PA-002</code>, <code>PA-003</code></p>
+        </div>
+        <div>
+          <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
+          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+</article>
+      </div>
+      <div class="empty-state" id="empty-state" hidden>
+        No hay requisitos que coincidan con los filtros seleccionados.
+      </div>
+    </main>
+
+    <footer>
+      Fuente única de verdad: <code>docs/06-requisitos-funcionales/</code>, <code>docs/07-requisitos-no-funcionales/</code> y <code>docs/11-trazabilidad/Traceability-Matrix.md</code>. Ejecuta <code>python .claude/skills/validar-boveda/scripts/boveda.py indices</code> o <code>boveda.py mapa</code> para regenerar este archivo automáticamente.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.req-card'));
+      const total = cards.length;
+      const statusButtons = Array.from(document.querySelectorAll('[data-status-filter]'));
+      const kpiButtons = Array.from(document.querySelectorAll('[data-kpi-filter]'));
+      const modButtons = Array.from(document.querySelectorAll('[data-mod-filter]'));
+      const tipoSelect = document.getElementById('filter-tipo');
+      const modSelect = document.getElementById('filter-modulo');
+      const searchInput = document.getElementById('search-req');
+      const resetBtn = document.getElementById('reset-filters');
+      const toggleDetailsBtn = document.getElementById('toggle-all-details');
+      const visibleCountEl = document.getElementById('visible-count');
+      const emptyStateEl = document.getElementById('empty-state');
+
+      const state = {
+        status: 'ALL',
+        tipo: 'ALL',
+        modulo: 'ALL',
+        query: '',
+      };
+
+      function matchesStatus(cardStatus, filterValue) {
+        if (filterValue === 'ALL') return true;
+        if (filterValue === 'NOT_READY') {
+          return cardStatus === 'PARTIAL' || cardStatus === 'NOT_STARTED' || cardStatus === 'REGRESSION';
+        }
+        return cardStatus === filterValue;
+      }
+
+      function applyFilters() {
+        let shown = 0;
+        const q = state.query.trim().toLowerCase();
+
+        for (const card of cards) {
+          const okStatus = matchesStatus(card.dataset.dod || '', state.status);
+          const okTipo = state.tipo === 'ALL' || card.dataset.tipo === state.tipo;
+          const okMod = state.modulo === 'ALL' || card.dataset.modulo === state.modulo;
+          const okQuery = !q || (card.dataset.search || '').includes(q);
+          const visible = okStatus && okTipo && okMod && okQuery;
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        }
+
+        if (visibleCountEl) {
+          visibleCountEl.textContent = 'Mostrando ' + shown + ' de ' + total + ' requisitos';
+        }
+        if (emptyStateEl) {
+          emptyStateEl.hidden = shown > 0;
+        }
+
+        for (const btn of statusButtons) {
+          const active = btn.dataset.statusFilter === state.status;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        for (const btn of kpiButtons) {
+          const active = btn.dataset.kpiFilter === state.status;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        for (const btn of modButtons) {
+          const active = btn.dataset.modFilter === state.modulo;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        if (tipoSelect) tipoSelect.value = state.tipo;
+        if (modSelect) modSelect.value = state.modulo;
+      }
+
+      for (const btn of statusButtons) {
+        btn.addEventListener('click', function () {
+          state.status = btn.dataset.statusFilter || 'ALL';
+          applyFilters();
+        });
+      }
+
+      for (const btn of kpiButtons) {
+        btn.addEventListener('click', function () {
+          const next = btn.dataset.kpiFilter || 'ALL';
+          state.status = state.status === next && next !== 'ALL' ? 'ALL' : next;
+          applyFilters();
+        });
+      }
+
+      for (const btn of modButtons) {
+        btn.addEventListener('click', function () {
+          const next = btn.dataset.modFilter || 'ALL';
+          state.modulo = state.modulo === next ? 'ALL' : next;
+          applyFilters();
+        });
+      }
+
+      if (tipoSelect) {
+        tipoSelect.addEventListener('change', function () {
+          state.tipo = tipoSelect.value || 'ALL';
+          applyFilters();
+        });
+      }
+
+      if (modSelect) {
+        modSelect.addEventListener('change', function () {
+          state.modulo = modSelect.value || 'ALL';
+          applyFilters();
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          state.query = searchInput.value || '';
+          applyFilters();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          state.status = 'ALL';
+          state.tipo = 'ALL';
+          state.modulo = 'ALL';
+          state.query = '';
+          if (searchInput) searchInput.value = '';
+          applyFilters();
+        });
+      }
+
+      if (toggleDetailsBtn) {
+        let expanded = false;
+        toggleDetailsBtn.addEventListener('click', function () {
+          expanded = !expanded;
+          for (const card of cards) {
+            if (card.hidden) continue;
+            const det = card.querySelector('details');
+            if (det) det.open = expanded;
+          }
+          toggleDetailsBtn.textContent = expanded ? 'Contraer visibles' : 'Expandir visibles';
+        });
+      }
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
