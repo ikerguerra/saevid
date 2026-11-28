@@ -121,7 +121,7 @@ test("checkout UI: flujo completo con carrito real", async ({ page }) => {
   await page.fill("#c-name", "Test Usuario");
   await page.fill("#c-email", "t@example.com");
   await page.fill("#c-address", "Calle Falsa 123");
-  await page.fill("#c-city", "Gijón");
+  await page.fill("#c-city", "GijÃ³n");
   await page.fill("#c-cp", "33201");
   await page.check("#c-fail");
   await page.click("#chk-submit");
