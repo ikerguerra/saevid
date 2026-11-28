@@ -26,4 +26,5 @@ El sistema debe permitir filtrar el catálogo y consultar una tabla comparativa 
 - **Entidades:** [[Producto]]
 - **Criterios de aceptación (CA):** [[CA-CAT-002]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-003]]
+- **Implementación y tests (`@spec`):** `src/components/HomeStorefront.astro`
 <!-- /AUTO:TRAZABILIDAD -->

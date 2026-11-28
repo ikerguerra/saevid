@@ -31,4 +31,5 @@ El sistema debe situar en la apertura superior de cada ficha de sillín el bloqu
 - **Entidades:** [[Producto]], [[VarianteProducto]]
 - **Criterios de aceptación (CA):** [[CA-CAT-003]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-002]], [[PA-003]], [[PA-004]]
+- **Implementación y tests (`@spec`):** `src/data/catalog.ts`
 <!-- /AUTO:TRAZABILIDAD -->

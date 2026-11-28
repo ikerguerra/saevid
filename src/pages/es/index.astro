@@ -1,0 +1,29 @@
+---
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-001.md
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-005.md
+import HomeStorefront from "../../components/HomeStorefront.astro";
+import { SAEVID_CONTACT } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const siteUrl = Astro.site ? Astro.site.origin : SAEVID_CONTACT.demoSiteUrl;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Saevid",
+  url: `${siteUrl}/es`,
+  inLanguage: "es-ES",
+};
+---
+
+<BaseLayout
+  locale="es"
+  title="Saevid | Sillines de Carbono Ultraligeros (60-80g) en España"
+  description="Sillines 100% fibra de carbono hechos a mano en autoclave en Gijón. Entre 60 y 80 g para carretera, MTB y triatlón. Pruébalo 20 días y personalízalo."
+  canonicalPath="/es"
+  alternateEsPath="/es"
+  alternateEnPath="/en"
+  jsonLd={jsonLd}
+>
+  <HomeStorefront locale="es" />
+</BaseLayout>

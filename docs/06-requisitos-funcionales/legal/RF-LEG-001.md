@@ -29,4 +29,5 @@ El sistema debe publicar las páginas de Aviso Legal, Política de Privacidad, P
 - **Criterios de aceptación (CA):** [[CA-LEG-001]]
 - **Decisiones de arquitectura (ADR):** [[ADR-001]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-010]]
+- **Implementación y tests (`@spec`):** `src/components/CookieBanner.astro`, `src/components/Footer.astro`, `src/components/SeoHead.astro`, `src/pages/aviso-legal.astro`, `src/pages/politica-de-cookies.astro`, `src/pages/politica-de-privacidad.astro`
 <!-- /AUTO:TRAZABILIDAD -->

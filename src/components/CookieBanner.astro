@@ -1,0 +1,85 @@
+---
+// @spec docs/06-requisitos-funcionales/legal/RF-LEG-001.md
+// @spec docs/07-requisitos-no-funcionales/LEG/RNF-LEG-002.md
+import type { Locale } from "../data/catalog";
+import { UI_COPY } from "../i18n/ui";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = "es" } = Astro.props;
+const t = UI_COPY[locale];
+---
+
+<aside
+  id="cookie-consent-banner"
+  aria-label={t.cookies.bannerTitle}
+  hidden
+  class="fixed inset-x-0 bottom-4 z-50 mx-auto max-w-[680px] rounded-[var(--radius-md)] border p-4 shadow-2xl"
+  style="background-color: var(--surface-card); border-color: var(--border-strong);"
+>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="space-y-1">
+      <p class="text-xs font-semibold" style="color: var(--text-primary);">
+        {t.cookies.bannerTitle}
+      </p>
+      <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+        {t.cookies.bannerText}{" "}
+        <a href="/politica-de-cookies" class="underline" style="color: var(--text-primary);">
+          {t.cookies.moreInfo}
+        </a>
+      </p>
+    </div>
+    <div class="flex shrink-0 flex-wrap gap-2">
+      <button
+        type="button"
+        id="cookie-reject-btn"
+        class="saevid-btn saevid-btn-outline"
+      >
+        {t.cookies.rejectOptional}
+      </button>
+      <button
+        type="button"
+        id="cookie-accept-btn"
+        class="saevid-btn saevid-btn-outline"
+      >
+        {t.cookies.acceptAll}
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    const STORAGE_KEY = "saevid_cookie_consent_v1";
+    const banner = document.getElementById("cookie-consent-banner");
+    const acceptBtn = document.getElementById("cookie-accept-btn");
+    const rejectBtn = document.getElementById("cookie-reject-btn");
+    if (!banner || !acceptBtn || !rejectBtn) return;
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        banner.hidden = false;
+      }
+    } catch {
+      banner.hidden = false;
+    }
+
+    function saveChoice(analyticsAllowed) {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ necessary: true, analytics: analyticsAllowed, ts: Date.now() }),
+        );
+      } catch {
+        // Ignorar si almacenamiento bloqueado
+      }
+      banner.hidden = true;
+    }
+
+    acceptBtn.addEventListener("click", () => saveChoice(true));
+    rejectBtn.addEventListener("click", () => saveChoice(false));
+  })();
+</script>

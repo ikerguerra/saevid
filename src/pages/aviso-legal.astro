@@ -1,4 +1,6 @@
 ---
+// @spec docs/06-requisitos-funcionales/legal/RF-LEG-001.md
+import { SAEVID_CONTACT } from "../i18n/ui";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -8,34 +10,34 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   canonicalPath="/aviso-legal"
   noindex={true}
 >
-  <article class="prose max-w-3xl space-y-6">
+  <article class="mx-auto max-w-3xl space-y-6 px-4 py-12 sm:px-6">
     <h1 class="text-3xl font-bold">Aviso Legal</h1>
-    <p style="color: var(--text-secondary);">
+    <p class="text-sm" style="color: var(--text-secondary);">
       En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se exponen los datos identificativos del titular del sitio web.
     </p>
 
     <section class="space-y-2">
       <h2 class="text-xl font-semibold">1. Datos del titular</h2>
-      <ul class="list-disc space-y-1 pl-6" style="color: var(--text-secondary);">
-        <li><strong>Denominación o razón social:</strong> [RAZON_SOCIAL]</li>
-        <li><strong>NIF / CIF:</strong> [NIF_CIF]</li>
-        <li><strong>Domicilio fiscal:</strong> [DOMICILIO_FISCAL]</li>
-        <li><strong>Correo electrónico de contacto:</strong> [EMAIL_PRIVACIDAD]</li>
-        <li><strong>Datos registrales:</strong> [DATOS_REGISTRO]</li>
+      <ul class="list-disc space-y-1 pl-6 text-sm" style="color: var(--text-secondary);">
+        <li><strong>Marca comercial:</strong> {SAEVID_CONTACT.brand}</li>
+        <li><strong>Razón social y NIF / CIF:</strong> Pendiente de confirmación formal ([PA-010])</li>
+        <li><strong>Domicilio del taller:</strong> {SAEVID_CONTACT.address}</li>
+        <li><strong>Teléfono de contacto:</strong> {SAEVID_CONTACT.phone}</li>
+        <li><strong>Correo electrónico de contacto:</strong> {SAEVID_CONTACT.email}</li>
       </ul>
     </section>
 
     <section class="space-y-2">
-      <h2 class="text-xl font-semibold">2. Condiciones de uso</h2>
-      <p style="color: var(--text-secondary);">
-        El acceso y utilización de este sitio web atribuye la condición de usuario e implica la aceptación de las presentes condiciones generales de uso. El usuario se compromete a hacer un uso lícito y adecuado de los contenidos y servicios ofrecidos.
+      <h2 class="text-xl font-semibold">2. Condiciones de uso y prueba de 20 días</h2>
+      <p class="text-sm" style="color: var(--text-secondary);">
+        El acceso a este entorno demostrativo ({SAEVID_CONTACT.demoSiteUrl}) tiene carácter de propuesta técnica y comercial. Las compras definitivas se rigen por la prueba de satisfacción de 20 días y los 2 años de garantía oficial frente a defectos de fabricación.
       </p>
     </section>
 
     <section class="space-y-2">
       <h2 class="text-xl font-semibold">3. Propiedad intelectual e industrial</h2>
-      <p style="color: var(--text-secondary);">
-        Todos los contenidos del sitio web (textos, imágenes, diseño gráfico, código fuente y logotipos) son titularidad de [RAZON_SOCIAL] o de terceros que han autorizado su uso, quedando prohibida su reproducción o distribución sin autorización expresa.
+      <p class="text-sm" style="color: var(--text-secondary);">
+        Las marcas, denominaciones de modelos (Alien, S1.2, S2, Delta, SCR) y contenidos del sitio web pertenecen a sus respectivos titulares, quedando prohibida su reproducción no autorizada.
       </p>
     </section>
   </article>

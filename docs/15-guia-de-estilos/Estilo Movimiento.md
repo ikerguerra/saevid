@@ -23,4 +23,5 @@ Referencia principal: [[Guia de estilos]].
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos:** [[RNF-ACC-002]], [[RNF-REND-001]], [[RNF-UX-003]]
+- **Implementación y tests (`@spec`):** `src/styles/global.css`
 <!-- /AUTO:TRAZABILIDAD -->

@@ -20,5 +20,5 @@ Enlaces legales activos en pie de página y bloqueo de envío en formularios sin
 ## Trazabilidad (auto)
 
 <!-- AUTO:TRAZABILIDAD -->
-- *Sin enlaces de trazabilidad directa registrados todavía.*
+- **Implementación y tests (`@spec`):** `src/components/CookieBanner.astro`
 <!-- /AUTO:TRAZABILIDAD -->

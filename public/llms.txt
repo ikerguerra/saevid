@@ -1,14 +1,27 @@
 # Saevid
 
-> E-commerce oficial de Saevid
+> Fabricantes artesanales en Gijón (Asturias, España) de sillines ultraligeros 100 % de fibra de carbono curados en autoclave, de 60 a 80 gramos, para ciclismo de carretera, MTB y triatlón.
 
 ## Información general
-- Sitio web: https://example.com
-- Idioma principal: Español (es-ES)
-- Última actualización: 2026-11-28
+- Sitio web oficial: https://www.saevid.com (Propuesta demostrativa en https://saevid.ikerguerra.es)
+- Taller y dirección: Camino de la Escuela, 8, Nave 19B, 33390 Gijón, Principado de Asturias, España
+- Contacto: +34 622 811 636 · info@saevid.com
+- Idiomas: Español (`/es/`) e Inglés (`/en/`)
+- Garantía comercial: Prueba de satisfacción de 20 días con reembolso + 2 años de garantía de fabricación
+- Raíles estándar: Fibra de carbono 7 × 8,5 mm (núcleo unidireccional + malla trenzada)
+
+## Gama oficial de 7 modelos
+- Saevid Alien (`189,00 €`): 76–79 g · 143 × 270 mm · Con canal antiprostático · Carretera, MTB y Triatlón
+- Saevid Alien Corto (`170,80 €` oferta): ~76 g · 143 mm (Short-Fit) · Con canal antiprostático · Carretera, MTB y Gravel
+- Saevid S1.2 (`desde 159,00 €`): ~80 g · 127 × 267 mm · Carcasa continua · Carretera y MTB
+- Saevid S1.2 Ancho (`desde 159,00 €`): 78–88 g · 143 × 267 mm · Carcasa continua · Carretera y MTB
+- Saevid S2 (`desde 159,00 €`): 78–80 g · 127 × ~267 mm · Canal rebajado · Carretera y MTB
+- Saevid Delta (`190,80 €` oferta): 60 g · 140 × 240 mm (UCI) · Exclusivo Carretera, CRI y Triatlón
+- Saevid SCR (`195,00 €`): 60–62 g · 127 × 240 mm (UCI) · Exclusivo Carretera y CRI
 
 ## Páginas principales
-- [Inicio](/): Presentación y propósito de Saevid.
-- [Aviso legal](/aviso-legal): Información titular y condiciones de uso.
+- [Inicio ES](/es): Escaparate principal y comparativa en español.
+- [Home EN](/en): Main English storefront.
+- [Aviso legal](/aviso-legal): Información identificativa y condiciones de uso.
 - [Política de privacidad](/politica-de-privacidad): Tratamiento de datos personales (RGPD).
 - [Política de cookies](/politica-de-cookies): Inventario y gestión de cookies.

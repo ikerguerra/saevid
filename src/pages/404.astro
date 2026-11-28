@@ -7,16 +7,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   description="La página solicitada no existe o ha sido movida."
   noindex={true}
 >
-  <section class="py-12">
+  <section class="mx-auto max-w-[1240px] px-4 py-16 sm:px-6">
     <h1 class="mb-4 text-3xl font-bold">404 — Página no encontrada</h1>
-    <p class="mb-6 text-base" style="color: var(--text-secondary);">
+    <p class="mb-6 text-sm" style="color: var(--text-secondary);">
       Lo sentimos, la dirección solicitada no existe o ya no está disponible en Saevid.
     </p>
-    <a
-      href="/"
-      class="inline-flex min-h-[44px] items-center rounded px-5 py-2.5 text-sm font-semibold no-underline"
-      style="background-color: var(--accent-primary); color: var(--accent-contrast);"
-    >
+    <a href="/es" class="saevid-btn saevid-btn-primary">
       Volver al inicio
     </a>
   </section>

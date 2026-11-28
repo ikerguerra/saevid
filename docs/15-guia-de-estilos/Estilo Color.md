@@ -24,7 +24,7 @@ Referencia principal: [[Guia de estilos]].
 | `--surface-input` | `#0C0C0C` | Campos de formulario y selectores. | — |
 | `--text-primary` | `#F5F5F5` | Titulares, métricas gigantes (`76g`, `143mm`) y precios. | **18.6:1 (AAA)** vs `#080808` |
 | `--text-secondary` | `#9E9E9E` | Cuerpo descriptivo, subtítulos y filas de tabla comparativa. | **7.6:1 (AAA)** vs `#080808` |
-| `--text-muted` | `#6E6E6E` | Notas al pie, precios tachados (`<del>`) y microcopy de origen. | **4.6:1 (AA)** vs `#080808` |
+| `--text-muted` | `#7E7E7E` | Notas al pie, precios tachados (`<del>`) y microcopy de origen. | **4.9:1 (AA)** vs `#080808` |
 | `--text-on-accent` | `#080808` | Texto e iconos sobre botones de acento `--accent-primary`. | **9.4:1 (AAA)** vs `#E59819` |
 | `--accent-primary` | `#E59819` | **Exclusivo CTAs de compra**, punto activo de carrusel y estrellas. | **9.4:1 (AAA)** vs `#080808` |
 | `--accent-primary-hover` | `#F2A829` | Hover de botones de acción primaria. | **11.1:1 (AAA)** vs `#080808` |
@@ -39,4 +39,5 @@ Siguiendo el procedimiento del vídeo de referencia: **el color `--accent-primar
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos:** [[RNF-ACC-001]], [[RNF-UX-003]]
+- **Implementación y tests (`@spec`):** `src/styles/tokens.css`
 <!-- /AUTO:TRAZABILIDAD -->

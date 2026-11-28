@@ -1,37 +1,184 @@
 ---
+// @spec docs/06-requisitos-funcionales/legal/RF-LEG-001.md
+// @spec docs/15-guia-de-estilos/Estilo Componentes.md
+import type { Locale } from "../data/catalog";
+import { getRoutePrefix, SAEVID_CONTACT, UI_COPY } from "../i18n/ui";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = "es" } = Astro.props;
+const t = UI_COPY[locale];
+const prefix = getRoutePrefix(locale);
 const currentYear = new Date().getFullYear();
 ---
 
 <footer
   class="mt-auto w-full border-t"
-  style="background-color: var(--surface-secondary); border-color: var(--border-subtle);"
+  style="background-color: var(--surface-bg); border-color: var(--border-subtle);"
 >
-  <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center">
-    <p class="m-0 text-sm" style="color: var(--text-secondary);">
-      &copy; {currentYear} Saevid. Todos los derechos reservados.
-    </p>
-    <nav aria-label="Información legal" class="flex flex-wrap items-center gap-4">
-      <a
-        href="/aviso-legal"
-        class="inline-flex min-h-[44px] items-center text-sm underline"
-        style="color: var(--text-secondary);"
-      >
-        Aviso legal
-      </a>
-      <a
-        href="/politica-de-privacidad"
-        class="inline-flex min-h-[44px] items-center text-sm underline"
-        style="color: var(--text-secondary);"
-      >
-        Política de privacidad
-      </a>
-      <a
-        href="/politica-de-cookies"
-        class="inline-flex min-h-[44px] items-center text-sm underline"
-        style="color: var(--text-secondary);"
-      >
-        Política de cookies
-      </a>
-    </nav>
+  <div class="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
+    <div class="grid gap-8 md:grid-cols-4">
+      <div class="space-y-3">
+        <a
+          href={prefix}
+          class="inline-flex min-h-[44px] items-center gap-2.5 text-base font-bold tracking-[0.06em] no-underline"
+          style="font-family: var(--font-display); color: var(--text-primary);"
+        >
+          <span
+            class="inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold tracking-normal"
+            style="background-color: var(--text-primary); color: var(--surface-bg);"
+            aria-hidden="true"
+          >
+            SV
+          </span>
+          <span>SAEVID</span>
+        </a>
+        <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+          {t.footer.tagline}
+        </p>
+        <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+          {SAEVID_CONTACT.address}<br />
+          {SAEVID_CONTACT.phone} · {SAEVID_CONTACT.email}
+        </p>
+      </div>
+
+      <div>
+        <h2
+          class="mb-3 text-xs font-semibold uppercase tracking-wider"
+          style="color: var(--text-primary);"
+        >
+          {t.footer.modelsTitle}
+        </h2>
+        <ul class="space-y-1 text-xs">
+          <li>
+            <a
+              href={`${prefix}#polivalentes`}
+              class="inline-flex min-h-[44px] items-center no-underline hover:underline"
+              style="color: var(--text-secondary);"
+            >
+              Alien &amp; Alien Corto
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${prefix}#polivalentes`}
+              class="inline-flex min-h-[44px] items-center no-underline hover:underline"
+              style="color: var(--text-secondary);"
+            >
+              S1.2 &amp; S1.2 Ancho
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${prefix}#polivalentes`}
+              class="inline-flex min-h-[44px] items-center no-underline hover:underline"
+              style="color: var(--text-secondary);"
+            >
+              Saevid S2
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${prefix}#ultraligeros`}
+              class="inline-flex min-h-[44px] items-center no-underline hover:underline"
+              style="color: var(--text-secondary);"
+            >
+              Delta &amp; SCR (60 g)
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2
+          class="mb-3 text-xs font-semibold uppercase tracking-wider"
+          style="color: var(--text-primary);"
+        >
+          {t.footer.engineeringTitle}
+        </h2>
+        <ul class="space-y-1 text-xs">
+          <li>
+            <a
+              href={`${prefix}#asesoramiento`}
+              class="inline-flex min-h-[44px] items-center no-underline hover:underline"
+              style="color: var(--text-secondary);"
+            >
+              {t.footer.links.custom}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${prefix}#comparativa`}
+              class="inline-flex min-h-[44px] items-center no-underline hover:underline"
+              style="color: var(--text-secondary);"
+            >
+              {t.footer.links.comparator}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${prefix}#comparativa`}
+              class="inline-flex min-h-[44px] items-center no-underline hover:underline"
+              style="color: var(--text-secondary);"
+            >
+              {t.footer.links.compatibility}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${prefix}#garantia`}
+              class="inline-flex min-h-[44px] items-center no-underline hover:underline"
+              style="color: var(--text-secondary);"
+            >
+              {t.footer.links.warranty}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2
+          class="mb-3 text-xs font-semibold uppercase tracking-wider"
+          style="color: var(--text-primary);"
+        >
+          {t.footer.legalTitle}
+        </h2>
+        <nav aria-label={t.legalNavAria} class="flex flex-col space-y-1 text-xs">
+          <a
+            href="/aviso-legal"
+            class="inline-flex min-h-[44px] items-center underline"
+            style="color: var(--text-secondary);"
+          >
+            {t.footer.links.legalNotice}
+          </a>
+          <a
+            href="/politica-de-privacidad"
+            class="inline-flex min-h-[44px] items-center underline"
+            style="color: var(--text-secondary);"
+          >
+            {t.footer.links.privacy}
+          </a>
+          <a
+            href="/politica-de-cookies"
+            class="inline-flex min-h-[44px] items-center underline"
+            style="color: var(--text-secondary);"
+          >
+            {t.footer.links.cookies}
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div
+      class="mt-8 flex flex-col justify-between gap-2 border-t pt-6 text-xs sm:flex-row sm:items-center"
+      style="border-color: var(--border-subtle); color: var(--text-muted);"
+    >
+      <p class="m-0">
+        &copy; {currentYear} {SAEVID_CONTACT.brand}. {t.footer.rights}
+      </p>
+      <p class="m-0">{t.footer.demoBadge}</p>
+    </div>
   </div>
 </footer>

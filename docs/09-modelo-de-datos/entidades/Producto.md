@@ -25,4 +25,5 @@ Representa cada uno de los 7 modelos oficiales de sillines de fibra de carbono d
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos funcionales vinculados:** [[RF-ADM-001]], [[RF-CAR-001]], [[RF-CAT-001]], [[RF-CAT-002]], [[RF-CAT-003]], [[RF-CAT-004]], [[RF-CAT-005]], [[RF-PER-001]]
+- **Implementación y tests (`@spec`):** `src/data/catalog.ts`
 <!-- /AUTO:TRAZABILIDAD -->

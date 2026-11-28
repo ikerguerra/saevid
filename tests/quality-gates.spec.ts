@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 
 const PUBLIC_ROUTES = [
   "/",
+  "/es",
+  "/en",
   "/aviso-legal",
   "/politica-de-privacidad",
   "/politica-de-cookies",
@@ -122,6 +124,11 @@ test.describe("Quality Gates: Consola, Red, Accesibilidad, Responsive y Legal", 
     expect(seoData.canonical).toMatch(/^https?:\/\//);
     expect(seoData.jsonLdCount).toBeGreaterThan(0);
     expect(seoData.jsonLdValid).toBe(true);
+
+    const robotsMeta = await page
+      .locator('meta[name="robots"]')
+      .getAttribute("content");
+    expect(robotsMeta).toContain("noindex");
 
     const robotsRes = await request.get("/robots.txt");
     expect(robotsRes.status()).toBe(200);

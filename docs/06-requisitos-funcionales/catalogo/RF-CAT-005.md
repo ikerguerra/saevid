@@ -28,4 +28,5 @@ El sistema debe ofrecer todas las páginas del escaparate, fichas de producto, h
 - **Criterios de aceptación (CA):** [[CA-CAT-001]]
 - **Decisiones de arquitectura (ADR):** [[ADR-001]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-008]]
+- **Implementación y tests (`@spec`):** `src/components/Header.astro`, `src/i18n/ui.ts`, `src/pages/en/index.astro`, `src/pages/es/index.astro`
 <!-- /AUTO:TRAZABILIDAD -->

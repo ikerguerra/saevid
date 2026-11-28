@@ -33,4 +33,5 @@ Referencia principal: [[Guia de estilos]].
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos:** [[RNF-UX-001]], [[RNF-UX-002]], [[RNF-UX-003]]
+- **Implementación y tests (`@spec`):** `src/styles/tokens.css`
 <!-- /AUTO:TRAZABILIDAD -->

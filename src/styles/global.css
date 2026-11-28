@@ -1,3 +1,5 @@
+/* @spec docs/15-guia-de-estilos/Estilo Componentes.md */
+/* @spec docs/15-guia-de-estilos/Estilo Movimiento.md */
 @import "tailwindcss";
 @import "./tokens.css";
 
@@ -9,9 +11,11 @@
 
 html {
   font-family: var(--font-sans);
-  background-color: var(--surface-primary);
+  background-color: var(--surface-bg);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.55;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
@@ -19,13 +23,24 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background-color: var(--surface-primary);
+  background-color: var(--surface-bg);
   color: var(--text-primary);
+  overflow-x: hidden;
   overflow-wrap: anywhere;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
 :focus-visible {
-  outline: 3px solid var(--focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -36,10 +51,10 @@ body {
   z-index: 9999;
   padding: 0.75rem 1.25rem;
   background-color: var(--accent-primary);
-  color: var(--accent-contrast);
+  color: var(--text-on-accent);
   font-weight: 600;
   text-decoration: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 
 .skip-link:focus,
@@ -47,7 +62,48 @@ body {
   left: 0.5rem;
 }
 
+.saevid-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.saevid-btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.saevid-btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.saevid-btn-outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.saevid-btn-outline:hover {
+  border-color: var(--text-primary);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {

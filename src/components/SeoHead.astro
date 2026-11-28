@@ -1,4 +1,8 @@
 ---
+// @spec docs/06-requisitos-funcionales/legal/RF-LEG-001.md
+// @spec docs/12-decisiones/ADR-001.md
+import type { Locale } from "../data/catalog";
+
 export interface Props {
   title: string;
   description: string;
@@ -6,20 +10,29 @@ export interface Props {
   ogImage?: string;
   ogType?: "website" | "article";
   noindex?: boolean;
+  locale?: Locale;
+  alternateEsPath?: string;
+  alternateEnPath?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
+
+const isDemoNoindex =
+  import.meta.env.PUBLIC_DEMO_NOINDEX !== "false";
 
 const {
   title,
   description,
   canonicalPath,
-  ogImage = "/favicon.svg",
+  ogImage = "/images/saddle-alien-hero.jpg",
   ogType = "website",
-  noindex = false,
+  noindex = isDemoNoindex,
+  locale = "es",
+  alternateEsPath,
+  alternateEnPath,
   jsonLd,
 } = Astro.props;
 
-const siteUrl = Astro.site ? Astro.site.origin : "https://example.com";
+const siteUrl = Astro.site ? Astro.site.origin : "https://saevid.ikerguerra.es";
 const resolvedPath = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = new URL(resolvedPath, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
@@ -33,9 +46,32 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <meta name="robots" content={robotsContent} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+{alternateEsPath && (
+  <link
+    rel="alternate"
+    hreflang="es"
+    href={new URL(alternateEsPath, siteUrl).toString()}
+  />
+)}
+{alternateEnPath && (
+  <link
+    rel="alternate"
+    hreflang="en"
+    href={new URL(alternateEnPath, siteUrl).toString()}
+  />
+)}
+{alternateEsPath && (
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href={new URL(alternateEsPath, siteUrl).toString()}
+  />
+)}
+
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={ogType} />
+<meta property="og:locale" content={locale === "en" ? "en_US" : "es_ES"} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={ogImageUrl} />
 

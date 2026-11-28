@@ -44,4 +44,5 @@ Referencia principal: [[Guia de estilos]].
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos:** [[RNF-ACC-002]], [[RNF-UX-003]], [[RNF-UX-004]]
+- **Implementación y tests (`@spec`):** `src/components/Footer.astro`, `src/components/Header.astro`, `src/components/HomeStorefront.astro`, `src/styles/global.css`
 <!-- /AUTO:TRAZABILIDAD -->

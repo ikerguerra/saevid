@@ -1,4 +1,6 @@
 ---
+// @spec docs/06-requisitos-funcionales/legal/RF-LEG-001.md
+import { SAEVID_CONTACT } from "../i18n/ui";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -8,30 +10,30 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   canonicalPath="/politica-de-cookies"
   noindex={true}
 >
-  <article class="prose max-w-3xl space-y-6">
+  <article class="mx-auto max-w-3xl space-y-6 px-4 py-12 sm:px-6">
     <h1 class="text-3xl font-bold">Política de Cookies</h1>
-    <p style="color: var(--text-secondary);">
-      Este sitio web, titularidad de [RAZON_SOCIAL] ([NIF_CIF]), informa de forma transparente sobre el uso de dispositivos de almacenamiento y recuperación de datos en equipos terminales de los usuarios.
+    <p class="text-sm" style="color: var(--text-secondary);">
+      Este sitio web ({SAEVID_CONTACT.brand}, con sede en {SAEVID_CONTACT.address}) informa de forma transparente sobre el uso de dispositivos de almacenamiento y recuperación de datos en equipos terminales de los usuarios.
     </p>
 
     <section class="space-y-2">
       <h2 class="text-xl font-semibold">1. Qué son las cookies</h2>
-      <p style="color: var(--text-secondary);">
-        Las cookies son pequeños archivos de texto que el navegador almacena en el dispositivo del usuario al visitar una página web para permitir el funcionamiento técnico o recordar preferencias de navegación.
+      <p class="text-sm" style="color: var(--text-secondary);">
+        Las cookies y el almacenamiento local son pequeños archivos que el navegador guarda en el dispositivo del usuario para recordar el carrito, la sesión o sus preferencias de privacidad.
       </p>
     </section>
 
     <section class="space-y-2">
-      <h2 class="text-xl font-semibold">2. Cookies utilizadas en este sitio</h2>
-      <p style="color: var(--text-secondary);">
-        Por defecto, este sitio web utiliza exclusivamente cookies técnicas o almacenamiento estrictamente necesario para el funcionamiento y la seguridad de la navegación, sin instalar cookies analíticas ni publicitarias de terceros sin consentimiento previo explícito.
+      <h2 class="text-xl font-semibold">2. Cookies utilizadas y bloqueo previo</h2>
+      <p class="text-sm" style="color: var(--text-secondary);">
+        Por defecto, en la primera visita este sitio web no instala ninguna cookie ni script de analítica no esencial hasta que el usuario acepta expresamente su uso mediante el banner de consentimiento.
       </p>
     </section>
 
     <section class="space-y-2">
       <h2 class="text-xl font-semibold">3. Gestión y revocación</h2>
-      <p style="color: var(--text-secondary);">
-        El usuario puede configurar su navegador para bloquear o eliminar las cookies almacenadas en su equipo. Para cualquier consulta adicional sobre privacidad puede escribir a [EMAIL_PRIVACIDAD].
+      <p class="text-sm" style="color: var(--text-secondary);">
+        El usuario puede rechazar las cookies opcionales directamente desde el panel de consentimiento o configurar su navegador para bloquear o eliminar las cookies almacenadas. Contacto de privacidad: {SAEVID_CONTACT.email}.
       </p>
     </section>
   </article>

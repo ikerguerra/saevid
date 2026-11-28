@@ -1,0 +1,29 @@
+---
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-001.md
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-005.md
+import HomeStorefront from "../../components/HomeStorefront.astro";
+import { SAEVID_CONTACT } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const siteUrl = Astro.site ? Astro.site.origin : SAEVID_CONTACT.demoSiteUrl;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Saevid",
+  url: `${siteUrl}/en`,
+  inLanguage: "en-US",
+};
+---
+
+<BaseLayout
+  locale="en"
+  title="Saevid | Ultralight Handmade Carbon Saddles (60-80g) in Spain"
+  description="100% full carbon fiber bicycle saddles handcrafted in autoclave in Gijón, Spain. 60 to 80 g for road, MTB and triathlon. 20-day trial & custom finishes."
+  canonicalPath="/en"
+  alternateEsPath="/es"
+  alternateEnPath="/en"
+  jsonLd={jsonLd}
+>
+  <HomeStorefront locale="en" />
+</BaseLayout>
