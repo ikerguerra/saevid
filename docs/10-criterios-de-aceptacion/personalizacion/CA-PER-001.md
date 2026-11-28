@@ -33,4 +33,5 @@ Feature: Solicitud de diseño personalizado en Saevid Custom Studio
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos:** [[RF-PER-001]]
+- **Implementación y tests (`@spec`):** `src/components/CustomStudioView.astro`, `tests/hito2-carrito-custom.spec.ts`
 <!-- /AUTO:TRAZABILIDAD -->

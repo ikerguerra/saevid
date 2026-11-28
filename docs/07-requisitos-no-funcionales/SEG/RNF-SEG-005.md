@@ -22,4 +22,5 @@ Pruebas de manipulación de payload en checkout confirmando que el servidor reca
 <!-- AUTO:TRAZABILIDAD -->
 - **Decisiones de arquitectura (ADR):** [[ADR-002]], [[ADR-003]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-001]], [[PA-009]]
+- **Implementación y tests (`@spec`):** `src/lib/server/pricing.ts`, `src/pages/api/cupones/validar.ts`
 <!-- /AUTO:TRAZABILIDAD -->

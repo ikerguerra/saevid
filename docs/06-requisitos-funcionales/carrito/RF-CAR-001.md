@@ -27,4 +27,5 @@ El sistema debe permitir al comprador añadir variantes configuradas de sillines
 - **Casos de uso:** [[CU-002]], [[CU-004]]
 - **Entidades:** [[Producto]], [[VarianteProducto]]
 - **Criterios de aceptación (CA):** [[CA-CAR-001]]
+- **Implementación y tests (`@spec`):** `src/components/CartDrawer.astro`, `src/components/CartPageView.astro`, `src/pages/en/cart.astro`, `src/pages/es/carrito.astro`
 <!-- /AUTO:TRAZABILIDAD -->

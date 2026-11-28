@@ -1,0 +1,50 @@
+---
+// @spec docs/06-requisitos-funcionales/legal/RF-LEG-001.md
+import { SAEVID_CONTACT } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "How does Saevid's 20-day satisfaction trial work?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "You can test your standard-finish Saevid saddle on your own bike for 20 days. If it does not suit your riding ergonomics, contact info@saevid.com within 20 days to arrange a return and refund.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale="en"
+  title="20-Day Trial & 2-Year Warranty | Saevid"
+  description="Test any standard Saevid carbon saddle on your bike for 20 days with our satisfaction refund policy plus a 2-year manufacturing warranty."
+  canonicalPath="/en/warranty"
+  alternateEsPath="/es/garantia"
+  alternateEnPath="/en/warranty"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl space-y-6 px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-bold" style="font-family: var(--font-display);">
+      20-Day Satisfaction Trial &amp; 2-Year Warranty
+    </h1>
+    <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+      Ride any standard-finish Saevid saddle for <strong>20 real days on your own bike</strong>. If it does not meet your expectations, we issue a refund according to our return guidelines. Every saddle also carries a <strong>2-year manufacturing warranty</strong> from our workshop in Gijón, Spain.
+    </p>
+    <section class="space-y-2 rounded-[var(--radius-sm)] border p-5" style="background-color: var(--surface-elevated); border-color: var(--border-default);">
+      <h2 class="text-lg font-bold">Care guidelines during your trial</h2>
+      <ul class="list-disc space-y-1.5 pl-5 text-xs" style="color: var(--text-secondary);">
+        <li>Wrap the 7 × 8.5 mm carbon rail clamping zone with thin protective tape while dialing in your saddle height and setback.</li>
+        <li>Always use a calibrated torque wrench and verify seatpost clamp compatibility for oval carbon rails.</li>
+        <li>Bespoke custom-painted orders follow EU made-to-order exceptions.</li>
+      </ul>
+      <p class="pt-2 text-xs" style="color: var(--text-muted);">
+        Workshop support: {SAEVID_CONTACT.email} · {SAEVID_CONTACT.phone}
+      </p>
+    </section>
+  </article>
+</BaseLayout>

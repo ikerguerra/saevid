@@ -36,4 +36,5 @@ Feature: Gestión de carrito persistente y aplicación de códigos promocionales
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos:** [[RF-CAR-001]], [[RF-CAR-002]]
+- **Implementación y tests (`@spec`):** `tests/hito2-carrito-custom.spec.ts`
 <!-- /AUTO:TRAZABILIDAD -->

@@ -1,0 +1,61 @@
+---
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-004.md
+// @spec docs/07-requisitos-no-funcionales/SEO/RNF-SEO-003.md
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "How do I choose between 127 mm, 140 mm and 143 mm widths?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Choose 127 mm (S1.2, S2 or SCR) for narrower sit-bone spacing or maximum inner-thigh clearance. Choose 140 mm (Delta) or 143 mm (Alien, Alien Corto or S1.2 Ancho) for broader sit-bone support and central cutout options.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale="en"
+  title="Saddle Sizing & 7×8.5 mm Carbon Rail Compatibility Guide | Saevid"
+  description="How to pick between 127, 140 and 143 mm saddle widths, seatpost clamp compatibility for 7×8.5 mm carbon rails and torque recommendations."
+  canonicalPath="/en/compatibility-guide"
+  alternateEsPath="/es/guia-compatibilidad"
+  alternateEnPath="/en/compatibility-guide"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl space-y-8 px-4 py-12 sm:px-6">
+    <header class="space-y-3">
+      <h1 class="text-3xl font-bold" style="font-family: var(--font-display);">
+        Sizing &amp; 7 × 8.5 mm Carbon Rail Compatibility Guide
+      </h1>
+      <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+        Matching your sit-bone width (127, 140 or 143 mm) and confirming seatpost clamp geometry ensures our hand-laid carbon shell flexes right under your pelvis with maximum reliability.
+      </p>
+    </header>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold">1. Choosing between 127 mm, 140 mm and 143 mm</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+        Pick <strong>127 mm</strong> (S1.2, S2 or SCR) for narrower sit bones and crisp leg clearance. Pick <strong>140 mm</strong> (Delta) or <strong>143 mm</strong> (Alien, Alien Corto or S1.2 Ancho) for broader pelvic support across road, MTB and triathlon.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold">2. Seatpost compatibility with 7 × 8.5 mm rails</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+        Every Saevid saddle features <strong>7 × 8.5 mm</strong> oval carbon rails (unidirectional core + braided outer sleeve). Vertical-clamp (top/bottom) seatposts fit directly; side-clamp seatposts require standard 7×9 mm oval carbon rail ears.
+      </p>
+    </section>
+
+    <div class="pt-2">
+      <a href="/en/saddles#saddle-finder" class="saevid-btn saevid-btn-primary">
+        Launch Saevid Saddle Finder
+      </a>
+    </div>
+  </article>
+</BaseLayout>

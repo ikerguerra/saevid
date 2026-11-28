@@ -27,4 +27,5 @@ El sistema debe permitir introducir un código promocional en el carrito o check
 - **Entidades:** [[Cupon]], [[Pedido]]
 - **Criterios de aceptación (CA):** [[CA-CAR-001]]
 - **Decisiones de arquitectura (ADR):** [[ADR-003]]
+- **Implementación y tests (`@spec`):** `src/components/CartPageView.astro`, `src/lib/server/pricing.ts`, `src/lib/server/validation.ts`, `src/pages/api/cupones/validar.ts`, `src/pages/en/cart.astro`, `src/pages/es/carrito.astro`
 <!-- /AUTO:TRAZABILIDAD -->

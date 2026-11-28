@@ -24,4 +24,5 @@ Representa un código promocional aplicable en el carrito y validado en el servi
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos funcionales vinculados:** [[RF-ADM-001]], [[RF-CAR-002]], [[RF-CHK-001]]
+- **Implementación y tests (`@spec`):** `src/lib/server/repo.ts`
 <!-- /AUTO:TRAZABILIDAD -->

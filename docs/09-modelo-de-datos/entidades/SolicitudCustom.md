@@ -25,4 +25,5 @@ Representa un encargo o solicitud de presupuesto enviado desde *Saevid Custom St
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Requisitos funcionales vinculados:** [[RF-ADM-001]], [[RF-PER-001]]
+- **Implementación y tests (`@spec`):** `src/lib/server/repo.ts`
 <!-- /AUTO:TRAZABILIDAD -->

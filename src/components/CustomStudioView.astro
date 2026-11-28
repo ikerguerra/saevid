@@ -1,0 +1,322 @@
+---
+// @spec docs/06-requisitos-funcionales/personalizacion/RF-PER-001.md
+// @spec docs/10-criterios-de-aceptacion/personalizacion/CA-PER-001.md
+import { type Locale, SADDLE_CATALOG } from "../data/catalog";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEs = locale === "es";
+---
+
+<section class="py-10 sm:py-14" aria-labelledby="custom-h1">
+  <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+    <!-- Hero Editorial Custom Studio -->
+    <div class="mb-12 grid items-center gap-8 md:grid-cols-2">
+      <div class="space-y-4">
+        <p class="text-xs uppercase tracking-[0.14em]" style="font-family: var(--font-mono); color: var(--accent-primary);">
+          {isEs ? "Taller Artesanal en Gijón · A Medida" : "Gijón Artisanal Workshop · Bespoke"}
+        </p>
+        <h1 id="custom-h1" class="text-3xl font-bold sm:text-4xl" style="font-family: var(--font-display);">
+          {
+            isEs
+              ? "Saevid Custom Studio: Tu Sillín Único como tu Bicicleta"
+              : "Saevid Custom Studio: As Unique as Your Bike"
+          }
+        </h1>
+        <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+          {
+            isEs
+              ? "Laminamos y lacamos cada pieza uno a uno en nuestro taller de Asturias. Envíanos tu idea o fotografía de tu cuadro sin pago previo: preparamos presupuesto y boceto antes de fabricar."
+              : "We laminate and clear-coat every saddle one by one in our Asturias workshop. Share your idea or frame photo with zero upfront payment: we confirm artwork and quote before production."
+          }
+        </p>
+      </div>
+      <div class="overflow-hidden rounded-[var(--radius-sm)] border" style="border-color: var(--border-default);">
+        <img
+          src="/images/carbon-macro-detail.jpg"
+          alt={isEs ? "Detalle de fibra de carbono en el taller de Saevid" : "Macro detail of Saevid carbon weave"}
+          width="600"
+          height="420"
+          class="h-[260px] w-full object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- 3 Niveles de Personalización -->
+    <div class="mb-12 grid gap-4 sm:grid-cols-3">
+      <article class="rounded-[var(--radius-sm)] border p-5" style="background-color: var(--surface-elevated); border-color: var(--border-default);">
+        <h2 class="mb-2 text-base font-bold">
+          {isEs ? "1. Carbono Visto (Mate / Brillo)" : "1. Raw Carbon (Matte / Gloss)"}
+        </h2>
+        <p class="text-xs" style="color: var(--text-secondary);">
+          {isEs ? "Acabado directo sin pintura extra para lograr el mínimo peso en báscula (60–80 g)." : "Zero extra paint finish for absolute minimum scale weight (60–80 g)."}
+        </p>
+      </article>
+      <article class="rounded-[var(--radius-sm)] border p-5" style="background-color: var(--surface-elevated); border-color: var(--border-default);">
+        <h2 class="mb-2 text-base font-bold">
+          {isEs ? "2. Colores de Serie" : "2. Standard Color Accents"}
+        </h2>
+        <p class="text-xs" style="color: var(--text-secondary);">
+          {isEs ? "Detalles lacados en blanco, rojo, azul, verde, naranja, amarillo u oro." : "Clear-coated color accents in white, red, blue, green, orange, yellow or gold."}
+        </p>
+      </article>
+      <article class="rounded-[var(--radius-sm)] border p-5" style="background-color: var(--surface-elevated); border-color: var(--border-default);">
+        <h2 class="mb-2 text-base font-bold">
+          {isEs ? "3. Réplica Cuadro & Gráfica" : "3. Full Frame-Match Custom"}
+        </h2>
+        <p class="text-xs" style="color: var(--text-secondary);">
+          {isEs ? "Igualamos los códigos de color de tu cuadro, nombre, bandera o logotipo bajo laca." : "Color-matched to your frameset with custom lettering, flags or logos under clear coat."}
+        </p>
+      </article>
+    </div>
+
+    <!-- Formulario Guiado (RF-PER-001 + FLW-06) -->
+    <div
+      class="mx-auto max-w-[760px] rounded-[var(--radius-md)] border p-6 sm:p-8"
+      style="background-color: var(--surface-elevated); border-color: var(--border-default);"
+    >
+      <h2 class="mb-1 text-xl font-bold" style="font-family: var(--font-display);">
+        {isEs ? "Solicitar diseño personalizado" : "Request Custom Design"}
+      </h2>
+      <p class="mb-6 text-xs" style="color: var(--text-secondary);">
+        {isEs ? "Sin pago previo · Recibes valoración técnica y presupuesto en tu correo." : "No upfront payment · Receive technical feedback and a custom quote by email."}
+      </p>
+
+      <form id="custom-studio-form" class="space-y-5" novalidate>
+        <input type="hidden" name="locale" value={locale} />
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="cs-model" class="mb-1.5 block text-xs font-medium" style="color: var(--text-primary);">
+              {isEs ? "Modelo base *" : "Base model *"}
+            </label>
+            <select
+              id="cs-model"
+              name="modelSlug"
+              required
+              class="min-h-[44px] w-full rounded-[var(--radius-sm)] border px-3 text-xs"
+              style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+            >
+              {
+                SADDLE_CATALOG.map((s) => (
+                  <option value={s.slug}>{s.name} ({s.widthMm} mm · {s.weightDisplay})</option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div>
+            <label for="cs-finish" class="mb-1.5 block text-xs font-medium" style="color: var(--text-primary);">
+              {isEs ? "Acabado preferido *" : "Preferred finish *"}
+            </label>
+            <select
+              id="cs-finish"
+              name="finish"
+              required
+              class="min-h-[44px] w-full rounded-[var(--radius-sm)] border px-3 text-xs"
+              style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+            >
+              <option value="matte">{isEs ? "Carbono Mate" : "Matte Carbon"}</option>
+              <option value="gloss">{isEs ? "Carbono Brillo" : "Gloss Carbon"}</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="cs-level" class="mb-1.5 block text-xs font-medium" style="color: var(--text-primary);">
+            {isEs ? "Nivel de personalización *" : "Customization level *"}
+          </label>
+          <select
+            id="cs-level"
+            name="level"
+            required
+            class="min-h-[44px] w-full rounded-[var(--radius-sm)] border px-3 text-xs"
+            style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+          >
+            <option value="grafica_medida">{isEs ? "Diseño gráfico a medida (nombres / líneas)" : "Bespoke graphic design (stripes / name)"}</option>
+            <option value="replica_cuadro">{isEs ? "Réplica exacta de colores de mi bicicleta" : "Exact frame color match"}</option>
+            <option value="color_serie">{isEs ? "Color de serie personalizado" : "Standard custom color"}</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cs-description" class="mb-1.5 block text-xs font-medium" style="color: var(--text-primary);">
+            {isEs ? "Describe tu idea o colores *" : "Describe your design & colors *"}
+          </label>
+          <div class="mb-2 flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="cs-chip min-h-[36px] rounded border px-2.5 text-[11px]"
+              style="border-color: var(--border-default); color: var(--text-secondary);"
+              data-prompt={isEs ? "Colores exactos a juego con mi cuadro (marca/modelo/año): " : "Exact colors matching my bike frame (brand/model/year): "}
+            >
+              + {isEs ? "Colores de mi cuadro" : "Frame colors"}
+            </button>
+            <button
+              type="button"
+              class="cs-chip min-h-[36px] rounded border px-2.5 text-[11px]"
+              style="border-color: var(--border-default); color: var(--text-secondary);"
+              data-prompt={isEs ? "Incluir nombre y bandera en lateral: " : "Include name & flag on side edge: "}
+            >
+              + {isEs ? "Nombre / Bandera" : "Name / Flag"}
+            </button>
+          </div>
+          <textarea
+            id="cs-description"
+            name="description"
+            rows={4}
+            required
+            class="w-full rounded-[var(--radius-sm)] border p-3 text-xs"
+            style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+            placeholder={
+              isEs
+                ? "Ej.: Carbono mate visto con franja oro anodizado a juego con mi bicicleta..."
+                : "E.g.: Raw matte carbon with anodized gold pinstripe matching my frameset..."
+            }
+          />
+        </div>
+
+        <div>
+          <label for="cs-attachment" class="mb-1.5 block text-xs font-medium" style="color: var(--text-primary);">
+            {isEs ? "Foto de tu bici o boceto (opcional · PNG, JPG, WebP o PDF · Máx. 5 MB)" : "Bike photo or sketch (optional · PNG, JPG, WebP or PDF · Max 5 MB)"}
+          </label>
+          <input
+            id="cs-attachment"
+            name="attachment"
+            type="file"
+            accept=".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf"
+            class="min-h-[44px] w-full rounded-[var(--radius-sm)] border p-2 text-xs"
+            style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-secondary);"
+          />
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="cs-name" class="mb-1.5 block text-xs font-medium" style="color: var(--text-primary);">
+              {isEs ? "Nombre completo *" : "Full name *"}
+            </label>
+            <input
+              id="cs-name"
+              name="customerName"
+              type="text"
+              autocomplete="name"
+              required
+              class="min-h-[44px] w-full rounded-[var(--radius-sm)] border px-3 text-xs"
+              style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+            />
+          </div>
+          <div>
+            <label for="cs-email" class="mb-1.5 block text-xs font-medium" style="color: var(--text-primary);">
+              {isEs ? "Correo electrónico *" : "Email address *"}
+            </label>
+            <input
+              id="cs-email"
+              name="customerEmail"
+              type="email"
+              autocomplete="email"
+              required
+              class="min-h-[44px] w-full rounded-[var(--radius-sm)] border px-3 text-xs"
+              style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary);"
+            />
+          </div>
+        </div>
+
+        <p id="cs-error" hidden class="text-xs" style="color: var(--status-error);" role="alert" />
+
+        <button type="submit" id="cs-submit" class="saevid-btn saevid-btn-primary w-full">
+          {isEs ? "Enviar solicitud a taller" : "Send custom request"}
+        </button>
+      </form>
+
+      <div
+        id="cs-success"
+        hidden
+        class="mt-6 rounded-[var(--radius-sm)] border p-5"
+        style="background-color: var(--surface-card); border-color: var(--status-success);"
+        role="status"
+      >
+        <h3 class="mb-1 text-base font-bold" style="color: var(--status-success);">
+          {isEs ? "Solicitud registrada correctamente" : "Request received"}
+        </h3>
+        <p id="cs-success-msg" class="text-xs" style="color: var(--text-secondary);" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ isEs }}>
+  (() => {
+    const params = new URLSearchParams(window.location.search);
+    const modelSelect = document.getElementById("cs-model");
+    const finishSelect = document.getElementById("cs-finish");
+    const descEl = document.getElementById("cs-description");
+    const form = document.getElementById("custom-studio-form");
+    const errEl = document.getElementById("cs-error");
+    const submitBtn = document.getElementById("cs-submit");
+    const successBox = document.getElementById("cs-success");
+    const successMsg = document.getElementById("cs-success-msg");
+
+    const preModel = params.get("modelo");
+    if (preModel && modelSelect) {
+      const opt = [...modelSelect.options].find((o) => o.value === preModel);
+      if (opt) modelSelect.value = preModel;
+    }
+
+    const preFinish = params.get("acabado");
+    if (preFinish && finishSelect && (preFinish === "matte" || preFinish === "gloss")) {
+      finishSelect.value = preFinish;
+    }
+
+    for (const chip of document.querySelectorAll(".cs-chip")) {
+      chip.addEventListener("click", () => {
+        const txt = chip.getAttribute("data-prompt") || "";
+        if (descEl && !descEl.value.includes(txt.trim())) {
+          descEl.value = descEl.value ? `${descEl.value.trim()}\n${txt}` : txt;
+          descEl.focus();
+        }
+      });
+    }
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!errEl || !submitBtn || !successBox || !successMsg) return;
+
+      errEl.hidden = true;
+      successBox.hidden = true;
+      submitBtn.setAttribute("disabled", "true");
+      const origText = submitBtn.textContent;
+      submitBtn.textContent = isEs ? "Enviando solicitud..." : "Submitting...";
+
+      try {
+        const fd = new FormData(form);
+        const res = await fetch("/api/custom-studio", { method: "POST", body: fd });
+        let data = {};
+        try {
+          data = await res.json();
+        } catch {
+          data = {};
+        }
+
+        if (!res.ok || !data.ok) {
+          errEl.textContent = data.error || (isEs ? "Revisa los datos introducidos." : "Please verify your inputs.");
+          errEl.hidden = false;
+        } else {
+          successMsg.textContent = isEs
+            ? `Código de seguimiento: ${data.trackingCode}. Hemos enviado confirmación por correo electrónico.`
+            : `Tracking ID: ${data.trackingCode}. Confirmation email sent.`;
+          successBox.hidden = false;
+          form.reset();
+        }
+      } catch {
+        errEl.textContent = isEs ? "Error de red al enviar la solicitud." : "Network error submitting request.";
+        errEl.hidden = false;
+      } finally {
+        submitBtn.removeAttribute("disabled");
+        submitBtn.textContent = origText;
+      }
+    });
+  })();
+</script>

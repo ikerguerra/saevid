@@ -2,7 +2,7 @@
 // @spec docs/06-requisitos-funcionales/legal/RF-LEG-001.md
 // @spec docs/15-guia-de-estilos/Estilo Componentes.md
 import type { Locale } from "../data/catalog";
-import { getCatalogBasePath, getRoutePrefix, getSaddleUrl, SAEVID_CONTACT, UI_COPY } from "../i18n/ui";
+import { getCatalogBasePath, getCustomStudioUrl, getRoutePrefix, getSaddleUrl, SAEVID_CONTACT, UI_COPY } from "../i18n/ui";
 
 export interface Props {
   locale?: Locale;
@@ -12,6 +12,9 @@ const { locale = "es" } = Astro.props;
 const t = UI_COPY[locale];
 const prefix = getRoutePrefix(locale);
 const catalogPath = getCatalogBasePath(locale);
+const customPath = getCustomStudioUrl(locale);
+const warrantyPath = locale === "es" ? "/es/garantia" : "/en/warranty";
+const compatPath = locale === "es" ? "/es/guia-compatibilidad" : "/en/compatibility-guide";
 const currentYear = new Date().getFullYear();
 ---
 
@@ -102,7 +105,7 @@ const currentYear = new Date().getFullYear();
         <ul class="space-y-1 text-xs">
           <li>
             <a
-              href={`${prefix}#asesoramiento`}
+              href={customPath}
               class="inline-flex min-h-[44px] items-center no-underline hover:underline"
               style="color: var(--text-secondary);"
             >
@@ -120,7 +123,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
-              href={`${getSaddleUrl("alien", locale)}#faq`}
+              href={compatPath}
               class="inline-flex min-h-[44px] items-center no-underline hover:underline"
               style="color: var(--text-secondary);"
             >
@@ -129,7 +132,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
-              href={`${prefix}#garantia`}
+              href={warrantyPath}
               class="inline-flex min-h-[44px] items-center no-underline hover:underline"
               style="color: var(--text-secondary);"
             >

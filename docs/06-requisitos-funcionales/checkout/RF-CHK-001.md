@@ -31,4 +31,5 @@ El sistema debe permitir completar el proceso de checkout sin exigir el registro
 - **Criterios de aceptación (CA):** [[CA-CHK-001]]
 - **Decisiones de arquitectura (ADR):** [[ADR-002]], [[ADR-003]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-004]], [[PA-006]]
+- **Implementación y tests (`@spec`):** `src/lib/server/pricing.ts`
 <!-- /AUTO:TRAZABILIDAD -->

@@ -1,0 +1,58 @@
+---
+// @spec docs/06-requisitos-funcionales/legal/RF-LEG-001.md
+import { SAEVID_CONTACT } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Cómo funciona la prueba de satisfacción de 20 días de Saevid?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Puedes probar tu sillín Saevid en acabado estándar durante 20 días en tu bicicleta. Si no se adapta a tu ergonomía, contacta con info@saevid.com dentro del plazo y gestionamos la devolución y el reembolso del importe.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Qué cubre la garantía oficial de 2 años?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Todos los sillines fabricados en Gijón cuentan con 2 años de garantía frente a defectos de fabricación o laminado estructural, siempre que se respeten el límite de peso y el par máximo de apriete en los raíles.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale="es"
+  title="Prueba de 20 Días y Garantía de 2 Años | Saevid"
+  description="Condiciones de la garantía de satisfacción de 20 días en tu bicicleta y 2 años de garantía de fabricación artesanal en Gijón."
+  canonicalPath="/es/garantia"
+  alternateEsPath="/es/garantia"
+  alternateEnPath="/en/warranty"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl space-y-6 px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-bold" style="font-family: var(--font-display);">
+      Prueba de 20 Días y Garantía Oficial
+    </h1>
+    <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+      Puedes probar tu sillín Saevid en acabado estándar durante <strong>20 días reales en tu bicicleta</strong>. Si no te satisfacen sus sensaciones, te reembolsamos el importe conforme a nuestras condiciones de devolución. Además, cada unidad incluye <strong>2 años de garantía oficial</strong> frente a defectos de fabricación en nuestro taller de Gijón.
+    </p>
+    <section class="space-y-2 rounded-[var(--radius-sm)] border p-5" style="background-color: var(--surface-elevated); border-color: var(--border-default);">
+      <h2 class="text-lg font-bold">Recomendaciones para la prueba de 20 días</h2>
+      <ul class="list-disc space-y-1.5 pl-5 text-xs" style="color: var(--text-secondary);">
+        <li>Protege la zona de apoyo de los raíles de carbono (`7 × 8,5 mm`) con cinta aislante fina durante los primeros ajustes de altura y retroceso.</li>
+        <li>Utiliza siempre llave dinamométrica respetando el par máximo recomendado y asegúrate de que la cuna de la tija es apta para raíl ovalado.</li>
+        <li>Los diseños personalizados a medida bajo encargo (*Custom*) quedan sujetos a las excepciones legales del Art. 103.c TRLGDCU (pendiente de detalle operativo en `PA-004`).</li>
+      </ul>
+      <p class="pt-2 text-xs" style="color: var(--text-muted);">
+        Contacto directo de soporte y devoluciones: {SAEVID_CONTACT.email} · {SAEVID_CONTACT.phone}
+      </p>
+    </section>
+  </article>
+</BaseLayout>

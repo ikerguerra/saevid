@@ -10,6 +10,7 @@ import "@fontsource/plus-jakarta-sans/700.css";
 import "@fontsource/space-grotesk/500.css";
 import "@fontsource/space-grotesk/600.css";
 import "@fontsource/space-grotesk/700.css";
+import CartDrawer from "../components/CartDrawer.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -40,6 +41,7 @@ const t = UI_COPY[locale];
       <slot />
     </main>
     <Footer locale={locale} />
+    <CartDrawer locale={locale} />
     <CookieBanner locale={locale} />
   </body>
 </html>

@@ -31,5 +31,5 @@ El sistema debe situar en la apertura superior de cada ficha de sillín el bloqu
 - **Entidades:** [[Producto]], [[VarianteProducto]]
 - **Criterios de aceptación (CA):** [[CA-CAT-003]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-002]], [[PA-003]], [[PA-004]]
-- **Implementación y tests (`@spec`):** `src/components/ProductLuxuryView.astro`, `src/data/catalog.ts`, `src/pages/en/saddles/[slug].astro`, `src/pages/es/sillines/[slug].astro`
+- **Implementación y tests (`@spec`):** `src/components/ProductLuxuryView.astro`, `src/data/catalog.ts`, `src/pages/en/compatibility-guide.astro`, `src/pages/en/saddles/[slug].astro`, `src/pages/es/guia-compatibilidad.astro`, `src/pages/es/sillines/[slug].astro`
 <!-- /AUTO:TRAZABILIDAD -->

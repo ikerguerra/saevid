@@ -1,0 +1,69 @@
+---
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-004.md
+// @spec docs/07-requisitos-no-funcionales/SEO/RNF-SEO-003.md
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Cómo elegir entre 127 mm, 140 mm y 143 mm de ancho en Saevid?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Elige 127 mm (S1.2, S2 o SCR) si tienes una distancia estrecha entre isquiones o buscas máxima libertad interna de pedaleo. Elige 140 mm (Delta) o 143 mm (Alien, Alien Corto o S1.2 Ancho) si necesitas mayor superficie de apoyo pélvico o apertura antiprostática.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Qué tijas son compatibles con los raíles de carbono de 7 × 8,5 mm?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Todas las tijas de apriete vertical (cuna superior e inferior) sujetan directamente raíles ovalados de 7 × 8,5 mm. Si tu tija aprieta lateralmente desde los flancos, requiere cunas adaptadoras para raíl ovalado de carbono 7×9 mm.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale="es"
+  title="Guía de Elección y Compatibilidad de Tijas (7×8,5 mm) | Saevid"
+  description="Cómo elegir el ancho correcto (127, 140 o 143 mm), compatibilidad de raíles de carbono 7×8,5 mm con tijas verticales y laterales y pares de apriete."
+  canonicalPath="/es/guia-compatibilidad"
+  alternateEsPath="/es/guia-compatibilidad"
+  alternateEnPath="/en/compatibility-guide"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl space-y-8 px-4 py-12 sm:px-6">
+    <header class="space-y-3">
+      <h1 class="text-3xl font-bold" style="font-family: var(--font-display);">
+        Guía de Elección y Compatibilidad de Raíles (7 × 8,5 mm)
+      </h1>
+      <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+        Elegir la anchura correcta (127, 140 o 143 mm) y comprobar la sujeción de tu tija garantiza que la carcasa de fibra de carbono flexe exactamente bajo tus isquiones con total seguridad estructural.
+      </p>
+    </header>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold">1. ¿Cómo elegir entre 127 mm, 140 mm y 143 mm de ancho?</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+        Elige <strong>127 mm</strong> (S1.2, S2 o SCR) si tienes una separación estrecha de isquiones o prefieres máxima libertad interna para los muslos. Elige <strong>140 mm</strong> (Delta) o <strong>143 mm</strong> (Alien, Alien Corto o S1.2 Ancho) si buscas mayor plataforma de apoyo estable en carretera, MTB o triatlón.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold">2. Compatibilidad de tijas con raíles 7 × 8,5 mm</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+        Todos los sillines Saevid integran raíles de carbono de sección ovalada <strong>7 × 8,5 mm</strong> con núcleo unidireccional y malla trenzada exterior. Las tijas de apriete vertical (arriba y abajo) son compatibles de serie; las tijas de apriete lateral necesitan cunas para raíl ovalado (7×9 mm).
+      </p>
+    </section>
+
+    <div class="pt-2">
+      <a href="/es/sillines#saddle-finder" class="saevid-btn saevid-btn-primary">
+        Abrir Saevid Saddle Finder
+      </a>
+    </div>
+  </article>
+</BaseLayout>

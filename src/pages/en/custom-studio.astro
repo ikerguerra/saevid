@@ -1,0 +1,29 @@
+---
+// @spec docs/06-requisitos-funcionales/personalizacion/RF-PER-001.md
+// @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-005.md
+import CustomStudioView from "../../components/CustomStudioView.astro";
+import { SAEVID_CONTACT } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const siteUrl = Astro.site ? Astro.site.origin : SAEVID_CONTACT.demoSiteUrl;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Saevid Custom Studio — Bespoke Carbon Fiber Saddles",
+  provider: { "@type": "Organization", name: "Saevid", url: siteUrl },
+  areaServed: "Worldwide",
+};
+---
+
+<BaseLayout
+  locale="en"
+  title="Custom Painted Carbon Fiber Bike Saddles | Saevid Custom"
+  description="Customize your handmade Saevid carbon saddle in Gijón, Spain: matte or gloss finish, frame-matched colors, lettering and bespoke graphics."
+  canonicalPath="/en/custom-studio"
+  alternateEsPath="/es/personalizacion"
+  alternateEnPath="/en/custom-studio"
+  jsonLd={jsonLd}
+>
+  <CustomStudioView locale="en" />
+</BaseLayout>

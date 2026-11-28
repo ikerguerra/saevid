@@ -33,4 +33,5 @@ El sistema debe disponer de una página dedicada de personalización (`/personal
 - **Criterios de aceptación (CA):** [[CA-PER-001]]
 - **Decisiones de arquitectura (ADR):** [[ADR-002]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-005]], [[PA-007]]
+- **Implementación y tests (`@spec`):** `src/components/CustomStudioView.astro`, `src/lib/server/validation.ts`, `src/pages/api/custom-studio.ts`, `src/pages/en/custom-studio.astro`, `src/pages/es/personalizacion.astro`
 <!-- /AUTO:TRAZABILIDAD -->

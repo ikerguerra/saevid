@@ -3,7 +3,7 @@
 // @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-002.md
 // @spec docs/15-guia-de-estilos/Estilo Componentes.md
 import { formatEuro, type Locale, SADDLE_CATALOG } from "../data/catalog";
-import { getCatalogBasePath, getSaddleUrl } from "../i18n/ui";
+import { getCatalogBasePath, getCustomStudioUrl, getSaddleUrl } from "../i18n/ui";
 
 export interface Props {
   locale: Locale;
@@ -11,6 +11,7 @@ export interface Props {
 
 const { locale } = Astro.props;
 const catalogPath = getCatalogBasePath(locale);
+const customPath = getCustomStudioUrl(locale);
 const alienUrl = getSaddleUrl("alien", locale);
 const isEs = locale === "es";
 
@@ -272,9 +273,10 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
               <a href={getSaddleUrl(saddle.slug, locale)} class="saevid-btn saevid-btn-outline flex-1">
                 {isEs ? "Ver sillín" : "View saddle"}
               </a>
-              <a
-                href={getSaddleUrl(saddle.slug, locale)}
-                aria-label={isEs ? `Configurar y comprar ${saddle.name}` : `Configure and buy ${saddle.name}`}
+              <button
+                type="button"
+                data-quick-add={saddle.slug}
+                aria-label={isEs ? `Añadir rápido ${saddle.name} al carrito` : `Quick add ${saddle.name} to cart`}
                 class="saevid-btn saevid-btn-primary w-[44px] px-0"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -282,7 +284,7 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
                   <circle cx="20" cy="21" r="1" />
                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
                 </svg>
-              </a>
+              </button>
             </div>
           </article>
         ))
@@ -340,9 +342,10 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
               <a href={getSaddleUrl(saddle.slug, locale)} class="saevid-btn saevid-btn-outline flex-1">
                 {isEs ? "Ver sillín" : "View saddle"}
               </a>
-              <a
-                href={getSaddleUrl(saddle.slug, locale)}
-                aria-label={isEs ? `Configurar y comprar ${saddle.name}` : `Configure and buy ${saddle.name}`}
+              <button
+                type="button"
+                data-quick-add={saddle.slug}
+                aria-label={isEs ? `Añadir rápido ${saddle.name} al carrito` : `Quick add ${saddle.name} to cart`}
                 class="saevid-btn saevid-btn-primary w-[44px] px-0"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -350,7 +353,7 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
                   <circle cx="20" cy="21" r="1" />
                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
                 </svg>
-              </a>
+              </button>
             </div>
           </article>
         ))
@@ -381,7 +384,7 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
           {isEs ? "Diseño a medida" : "Bespoke finish"}
         </p>
         <div class="mt-auto flex w-full gap-2">
-          <a href="#asesoramiento" class="saevid-btn saevid-btn-outline flex-1">
+          <a href={customPath} class="saevid-btn saevid-btn-outline flex-1">
             {isEs ? "Personalizar" : "Customize"}
           </a>
         </div>
@@ -473,8 +476,8 @@ const aeroAndClassicModels = SADDLE_CATALOG.filter((s) =>
               : "Our Gijón workshop team helps you pick between 127, 140 and 143 mm widths, verify 7×8.5 mm rail compatibility or craft a custom finish matching your frameset."
           }
         </p>
-        <a href="mailto:info@saevid.com" class="saevid-btn saevid-btn-primary">
-          {isEs ? "Contactar con taller" : "Contact workshop"}
+        <a href={customPath} class="saevid-btn saevid-btn-primary">
+          {isEs ? "Abrir Saevid Custom Studio" : "Open Saevid Custom Studio"}
         </a>
       </div>
     </div>

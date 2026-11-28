@@ -19,6 +19,7 @@ test-results/
 node_modules/
 dist/
 .astro/
+.data/
 .next/
 .env
 .env.*

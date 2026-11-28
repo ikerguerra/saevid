@@ -1,0 +1,253 @@
+---
+// @spec docs/06-requisitos-funcionales/carrito/RF-CAR-001.md
+// @spec docs/06-requisitos-funcionales/carrito/RF-CAR-002.md
+import type { Locale } from "../data/catalog";
+import { getCatalogBasePath } from "../i18n/ui";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEs = locale === "es";
+const catalogHref = getCatalogBasePath(locale);
+---
+
+<section class="py-10 sm:py-14" aria-labelledby="cart-page-h1">
+  <div class="mx-auto max-w-[1040px] px-4 sm:px-6">
+    <h1 id="cart-page-h1" class="mb-2 text-3xl font-bold" style="font-family: var(--font-display);">
+      {isEs ? "Carrito de compra" : "Shopping Cart"}
+    </h1>
+    <p class="mb-8 text-xs" style="color: var(--text-secondary);">
+      {
+        isEs
+          ? "Revisa tus sillines seleccionados, ajusta el acabado Brillo/Mate o aplica un código promocional validado en servidor."
+          : "Review your selected saddles, adjust Matte/Gloss finish or apply a server-validated promo code."
+      }
+    </p>
+
+    <!-- Estado Vacío -->
+    <div
+      id="cart-page-empty"
+      class="rounded-[var(--radius-sm)] border p-10 text-center"
+      style="background-color: var(--surface-elevated); border-color: var(--border-default);"
+    >
+      <p class="mb-4 text-sm" style="color: var(--text-secondary);">
+        {isEs ? "Aún no has añadido ningún sillín al carrito." : "Your cart is currently empty."}
+      </p>
+      <a href={catalogHref} class="saevid-btn saevid-btn-primary">
+        {isEs ? "Explorar los 7 modelos" : "Explore all 7 models"}
+      </a>
+    </div>
+
+    <!-- Contenido del Carrito -->
+    <div id="cart-page-content" hidden class="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <ul id="cart-page-list" class="space-y-3" />
+      </div>
+
+      <aside
+        class="h-fit rounded-[var(--radius-sm)] border p-6"
+        style="background-color: var(--surface-elevated); border-color: var(--border-default);"
+        aria-label={isEs ? "Resumen económico y cupón" : "Order summary and promo code"}
+      >
+        <h2 class="mb-4 text-lg font-bold" style="font-family: var(--font-display);">
+          {isEs ? "Resumen del pedido" : "Order Summary"}
+        </h2>
+
+        <!-- Cupón -->
+        <form id="coupon-form" class="mb-5 space-y-2" novalidate>
+          <label for="coupon-code-input" class="block text-xs font-medium" style="color: var(--text-secondary);">
+            {isEs ? "Código promocional (ej. SAEVID10)" : "Promo code (e.g. SAEVID10)"}
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="coupon-code-input"
+              name="code"
+              type="text"
+              autocomplete="off"
+              class="min-h-[44px] flex-1 rounded-[var(--radius-sm)] border px-3 text-xs uppercase"
+              style="background-color: var(--surface-input); border-color: var(--border-default); color: var(--text-primary); font-family: var(--font-mono);"
+              placeholder="SAEVID10"
+            />
+            <button type="submit" id="coupon-apply-btn" class="saevid-btn saevid-btn-outline">
+              {isEs ? "Aplicar" : "Apply"}
+            </button>
+          </div>
+          <p id="coupon-feedback" class="text-xs" role="alert" aria-live="polite" />
+        </form>
+
+        <div class="space-y-2 border-t pt-4 text-xs" style="border-color: var(--border-subtle);">
+          <div class="flex justify-between" style="color: var(--text-secondary);">
+            <span>{isEs ? "Subtotal (IVA incl.)" : "Subtotal (VAT incl.)"}</span>
+            <span id="summary-subtotal" style="font-family: var(--font-mono);">0,00 €</span>
+          </div>
+          <div id="summary-discount-row" hidden class="flex justify-between" style="color: var(--status-success);">
+            <span id="summary-discount-label">{isEs ? "Descuento" : "Discount"}</span>
+            <span id="summary-discount-val" style="font-family: var(--font-mono);">-0,00 €</span>
+          </div>
+          <div class="flex justify-between border-t pt-3 text-base font-bold" style="border-color: var(--border-subtle); color: var(--text-primary);">
+            <span>{isEs ? "Total estimado" : "Estimated total"}</span>
+            <span id="summary-total" style="font-family: var(--font-mono);">0,00 €</span>
+          </div>
+        </div>
+
+        <p class="mt-4 text-[11px]" style="color: var(--text-muted);">
+          {
+            isEs
+              ? "El checkout invitado con cálculo automático de envío y pasarela Sandbox se habilitará en el Hito 3."
+              : "Guest checkout with automatic shipping zone detection and Sandbox payment will be enabled in Milestone 3."
+          }
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ isEs, locale }}>
+  (() => {
+    const emptyBox = document.getElementById("cart-page-empty");
+    const contentBox = document.getElementById("cart-page-content");
+    const listEl = document.getElementById("cart-page-list");
+    const subtotalEl = document.getElementById("summary-subtotal");
+    const discountRow = document.getElementById("summary-discount-row");
+    const discountLabel = document.getElementById("summary-discount-label");
+    const discountVal = document.getElementById("summary-discount-val");
+    const totalEl = document.getElementById("summary-total");
+    const couponForm = document.getElementById("coupon-form");
+    const couponInput = document.getElementById("coupon-code-input");
+    const couponFeedback = document.getElementById("coupon-feedback");
+    const couponBtn = document.getElementById("coupon-apply-btn");
+
+    let activeCoupon = null;
+
+    function getCartApi() {
+      return window.saevidCart;
+    }
+
+    function renderCartPage() {
+      const api = getCartApi();
+      if (!api || !emptyBox || !contentBox || !listEl) return;
+
+      const items = api.getItems();
+      if (items.length === 0) {
+        emptyBox.hidden = false;
+        contentBox.hidden = true;
+        return;
+      }
+
+      emptyBox.hidden = true;
+      contentBox.hidden = false;
+      listEl.innerHTML = "";
+
+      let subtotalCents = 0;
+      for (const item of items) {
+        const model = api.catalogMini.find((m) => m.slug === item.slug);
+        if (!model) continue;
+        subtotalCents += model.priceCents * item.quantity;
+
+        const li = document.createElement("li");
+        li.className = "flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-sm)] border p-4";
+        li.style.backgroundColor = "var(--surface-elevated)";
+        li.style.borderColor = "var(--border-default)";
+
+        const finishText =
+          item.finish === "gloss"
+            ? isEs ? "Carbono Brillo" : "Gloss Carbon"
+            : item.finish === "color"
+              ? isEs ? "Color de Serie" : "Standard Color"
+              : isEs ? "Carbono Mate" : "Matte Carbon";
+
+        li.innerHTML = `
+          <div class="flex items-center gap-4">
+            <img src="${model.image}" alt="${model.name}" width="72" height="40" class="h-10 w-18 object-contain" />
+            <div>
+              <p class="text-sm font-bold" style="color: var(--text-primary);">${model.name}</p>
+              <p class="text-xs" style="color: var(--text-secondary);">${finishText} · ${api.formatEur(model.priceCents)}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" data-op="dec" class="h-[44px] min-w-[44px] rounded border text-xs" style="border-color: var(--border-default);" aria-label="${isEs ? "Quitar una unidad" : "Decrease quantity"}">−</button>
+            <span class="text-xs font-semibold" style="font-family: var(--font-mono);">${item.quantity}</span>
+            <button type="button" data-op="inc" class="h-[44px] min-w-[44px] rounded border text-xs" style="border-color: var(--border-default);" aria-label="${isEs ? "Añadir una unidad" : "Increase quantity"}">+</button>
+            <strong class="min-w-[80px] text-right text-sm" style="font-family: var(--font-mono);">${api.formatEur(model.priceCents * item.quantity)}</strong>
+          </div>
+        `;
+
+        li.querySelector('[data-op="dec"]')?.addEventListener("click", () => api.updateQty(item.slug, item.finish, -1));
+        li.querySelector('[data-op="inc"]')?.addEventListener("click", () => api.updateQty(item.slug, item.finish, 1));
+        listEl.appendChild(li);
+      }
+
+      if (subtotalEl) subtotalEl.textContent = api.formatEur(subtotalCents);
+      const discountCents = activeCoupon ? Math.min(subtotalCents, activeCoupon.discountCents) : 0;
+
+      if (discountRow && discountVal && discountLabel) {
+        if (activeCoupon && discountCents > 0) {
+          discountRow.hidden = false;
+          discountLabel.textContent = `${isEs ? "Cupón" : "Promo"} (${activeCoupon.code})`;
+          discountVal.textContent = `-${api.formatEur(discountCents)}`;
+        } else {
+          discountRow.hidden = true;
+        }
+      }
+
+      if (totalEl) totalEl.textContent = api.formatEur(Math.max(0, subtotalCents - discountCents));
+    }
+
+    couponForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const api = getCartApi();
+      if (!api || !couponInput || !couponFeedback || !couponBtn) return;
+
+      const code = couponInput.value.trim();
+      if (!code) {
+        couponFeedback.style.color = "var(--status-error)";
+        couponFeedback.textContent = isEs ? "Introduce un código promocional." : "Enter a promo code.";
+        return;
+      }
+
+      couponBtn.setAttribute("disabled", "true");
+      couponFeedback.style.color = "var(--text-secondary)";
+      couponFeedback.textContent = isEs ? "Validando en servidor..." : "Validating...";
+
+      try {
+        const res = await fetch("/api/cupones/validar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, items: api.getItems(), locale }),
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.valid) {
+          activeCoupon = null;
+          couponInput.setAttribute("aria-invalid", "true");
+          couponFeedback.style.color = "var(--status-error)";
+          couponFeedback.textContent = data.error || (isEs ? "Cupón no válido." : "Invalid code.");
+        } else {
+          activeCoupon = { code: data.code, discountCents: data.discountCents };
+          try {
+            localStorage.setItem(api.COUPON_KEY, JSON.stringify(activeCoupon));
+          } catch {
+            // Ignorar
+          }
+          couponInput.removeAttribute("aria-invalid");
+          couponFeedback.style.color = "var(--status-success)";
+          couponFeedback.textContent = isEs
+            ? `Cupón ${data.code} aplicado (-${api.formatEur(data.discountCents)}).`
+            : `Code ${data.code} applied (-${api.formatEur(data.discountCents)}).`;
+        }
+        renderCartPage();
+      } catch {
+        couponFeedback.style.color = "var(--status-error)";
+        couponFeedback.textContent = isEs ? "Error de conexión al validar el cupón." : "Network error validating code.";
+      } finally {
+        couponBtn.removeAttribute("disabled");
+      }
+    });
+
+    window.addEventListener("saevid:cart-updated", renderCartPage);
+    document.addEventListener("DOMContentLoaded", renderCartPage);
+    renderCartPage();
+  })();
+</script>

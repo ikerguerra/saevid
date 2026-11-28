@@ -2,7 +2,13 @@
 // @spec docs/06-requisitos-funcionales/catalogo/RF-CAT-005.md
 // @spec docs/15-guia-de-estilos/Estilo Componentes.md
 import type { Locale } from "../data/catalog";
-import { getCatalogBasePath, getRoutePrefix, translatePath, UI_COPY } from "../i18n/ui";
+import {
+  getCatalogBasePath,
+  getCustomStudioUrl,
+  getRoutePrefix,
+  translatePath,
+  UI_COPY,
+} from "../i18n/ui";
 
 export interface Props {
   locale?: Locale;
@@ -12,6 +18,7 @@ const { locale = "es" } = Astro.props;
 const t = UI_COPY[locale];
 const prefix = getRoutePrefix(locale);
 const catalogPath = getCatalogBasePath(locale);
+const customPath = getCustomStudioUrl(locale);
 const targetLocale: Locale = locale === "es" ? "en" : "es";
 const switchHref = translatePath(Astro.url.pathname, targetLocale);
 ---
@@ -63,7 +70,7 @@ const switchHref = translatePath(Astro.url.pathname, targetLocale);
           {t.nav.roadMtb}
         </a>
         <a
-          href={`${prefix}#asesoramiento`}
+          href={customPath}
           class="inline-flex min-h-[44px] items-center px-2.5 text-xs font-medium no-underline transition-colors hover:text-[#f5f5f5]"
           style="color: var(--text-secondary);"
         >
@@ -81,6 +88,23 @@ const switchHref = translatePath(Astro.url.pathname, targetLocale);
           <span>{locale.toUpperCase()} → {targetLocale.toUpperCase()}</span>
           <span class="sr-only"> ({t.header.switchLangLabel})</span>
         </a>
+
+        <button
+          type="button"
+          id="header-cart-btn"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-sm)] border px-3 text-xs font-semibold"
+          style="background-color: var(--surface-elevated); border-color: var(--border-default); color: var(--text-primary); font-family: var(--font-mono);"
+        >
+          <span class="sr-only">{t.header.cartLabel}: </span>
+          <span id="header-cart-total">{locale === "es" ? "0,00 €" : "€0.00"}</span>
+          <span
+            id="header-cart-count"
+            class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 text-[11px] font-bold"
+            style="background-color: var(--accent-primary); color: var(--text-on-accent);"
+          >
+            0
+          </span>
+        </button>
       </div>
     </div>
   </div>

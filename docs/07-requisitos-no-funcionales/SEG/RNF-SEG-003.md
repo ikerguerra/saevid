@@ -21,4 +21,5 @@ El sistema debe excluir cualquier credencial, clave privada o dato sensible de l
 
 <!-- AUTO:TRAZABILIDAD -->
 - **Decisiones de arquitectura (ADR):** [[ADR-002]]
+- **Implementación y tests (`@spec`):** `src/lib/server/validation.ts`, `src/pages/api/custom-studio.ts`
 <!-- /AUTO:TRAZABILIDAD -->

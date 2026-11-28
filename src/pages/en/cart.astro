@@ -1,0 +1,18 @@
+---
+// @spec docs/06-requisitos-funcionales/carrito/RF-CAR-001.md
+// @spec docs/06-requisitos-funcionales/carrito/RF-CAR-002.md
+import CartPageView from "../../components/CartPageView.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  title="Shopping Cart | Saevid"
+  description="Review your handmade carbon saddles and apply valid promotional codes."
+  canonicalPath="/en/cart"
+  alternateEsPath="/es/carrito"
+  alternateEnPath="/en/cart"
+  noindex={true}
+>
+  <CartPageView locale="en" />
+</BaseLayout>

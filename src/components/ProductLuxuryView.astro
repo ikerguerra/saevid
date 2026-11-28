@@ -446,10 +446,13 @@ const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "ma
     const addBtn = document.getElementById("pdp-add-btn");
     const statusEl = document.getElementById("pdp-add-status");
     addBtn?.addEventListener("click", () => {
+      if (window.saevidCart) {
+        window.saevidCart.add(saddleSlug, selectedFinish, 1);
+      }
       if (statusEl) {
         statusEl.textContent = isEs
-          ? `Seleccionado (${selectedFinish}). El carrito interactivo se completará en el Hito 2.`
-          : `Selected (${selectedFinish}). Interactive cart drawer will be wired in Milestone 2.`;
+          ? `Añadido al carrito (${selectedFinish === "gloss" ? "Brillo" : selectedFinish === "color" ? "Color" : "Mate"}).`
+          : `Added to cart (${selectedFinish}).`;
       }
     });
   })();
