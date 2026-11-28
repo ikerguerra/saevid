@@ -28,5 +28,5 @@ El sistema debe mostrar en la portada la propuesta de valor diferencial de Saevi
 - **Criterios de aceptación (CA):** [[CA-CAT-001]]
 - **Decisiones de arquitectura (ADR):** [[ADR-001]], [[ADR-002]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-001]], [[PA-007]]
-- **Implementación y tests (`@spec`):** `src/components/HomeStorefront.astro`, `src/data/catalog.ts`, `src/pages/en/index.astro`, `src/pages/es/index.astro`, `src/pages/index.astro`
+- **Implementación y tests (`@spec`):** `src/components/HomeStorefront.astro`, `src/data/catalog.ts`, `src/pages/en/handcrafted-spain.astro`, `src/pages/en/index.astro`, `src/pages/es/fabricacion-asturias.astro`, `src/pages/es/index.astro`, `src/pages/index.astro`
 <!-- /AUTO:TRAZABILIDAD -->

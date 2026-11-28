@@ -1,0 +1,17 @@
+---
+// @spec docs/06-requisitos-funcionales/checkout/RF-CHK-001.md
+import CheckoutView from "../../components/CheckoutView.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="es"
+  title="Finalizar compra | Saevid"
+  description="Compra como invitado y paga de forma segura (pasarela de pruebas)."
+  canonicalPath="/es/checkout"
+  alternateEsPath="/es/checkout"
+  alternateEnPath="/en/checkout"
+  noindex={true}
+>
+  <CheckoutView locale="es" />
+</BaseLayout>

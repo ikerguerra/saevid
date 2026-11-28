@@ -737,7 +737,7 @@
 
     <main id="requisitos-lista">
       <div class="req-list" id="req-list">
-        <article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="admin" data-search="rf-adm-001 rf backoffice /admin admin panel de administración para gestión de pedidos, solicitudes custom, catálogo y cupones el sistema debe proporcionar un panel de administración restringido a usuarios con rol de administrador que permita listar y actualizar el estado de los pedidos —exigiendo confirmación explícita ante transiciones terminales de cancelación o descarte y mostrando estados vacíos guiados cuando no existan registros—, consultar las solicitudes de *saevid custom studio* con sus archivos adjuntos, editar precios, ofertas o disponibilidad de los productos del catálogo y activar o desactivar cupones promocionales.   ca-adm-001 adr-002  ">
+        <article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="admin" data-search="rf-adm-001 rf backoffice /admin admin panel de administración para gestión de pedidos, solicitudes custom, catálogo y cupones el sistema debe proporcionar un panel de administración restringido a usuarios con rol de administrador que permita listar y actualizar el estado de los pedidos —exigiendo confirmación explícita ante transiciones terminales de cancelación o descarte y mostrando estados vacíos guiados cuando no existan registros—, consultar las solicitudes de *saevid custom studio* con sus archivos adjuntos, editar precios, ofertas o disponibilidad de los productos del catálogo y activar o desactivar cupones promocionales.   ca-adm-001 adr-002  src/lib/server/auth.ts src/pages/admin/index.astro src/pages/admin/login.astro src/pages/api/admin/action.ts src/pages/api/admin/login.ts">
   <div class="req-head">
     <div class="req-badges">
       <span class="badge badge-id">RF-ADM-001</span>
@@ -749,7 +749,7 @@
   </div>
   <h3 class="req-title">Panel de administración para gestión de pedidos, solicitudes Custom, catálogo y cupones</h3>
   <p class="req-meta">
-    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span><strong>5</strong> archivo(s) vinculados</span>
     <span>·</span>
     <span>Criterios: <code>CA-ADM-001</code></span>
   </p>
@@ -777,7 +777,7 @@
         </div>
         <div>
           <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
-          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+          <ul class="file-list"><li><code>src/lib/server/auth.ts</code></li><li><code>src/pages/admin/index.astro</code></li><li><code>src/pages/admin/login.astro</code></li><li><code>src/pages/api/admin/action.ts</code></li><li><code>src/pages/api/admin/login.ts</code></li></ul>
         </div>
       </div>
     </div>
@@ -872,7 +872,7 @@
       </div>
     </div>
   </details>
-</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="catalogo" data-search="rf-cat-001 rf catálogo catalogo presentación de propuesta de valor y catálogo oficial de los 7 modelos con precios y ofertas el sistema debe mostrar en la portada la propuesta de valor diferencial de saevid (peso real de 60 a 80 gramos, fabricación artesanal en autoclave en gijón, prueba de satisfacción de 20 días y garantía de 2 años) con acceso directo clicable en el hero hacia el modelo protagonista y al recomendador, junto con el catálogo de los 7 modelos oficiales de sillines (`alien`, `alien corto`, `s1.2`, `s1.2 ancho`, `s2`, `delta` y `scr`), presentando sus precios exactos en euros con impuestos incluidos y destacando visualmente el precio de oferta cuando el modelo tenga un descuento activo.   ca-cat-001 adr-001 adr-002 pa-001 pa-007 src/components/homestorefront.astro src/data/catalog.ts src/pages/en/index.astro src/pages/es/index.astro src/pages/index.astro">
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="catalogo" data-search="rf-cat-001 rf catálogo catalogo presentación de propuesta de valor y catálogo oficial de los 7 modelos con precios y ofertas el sistema debe mostrar en la portada la propuesta de valor diferencial de saevid (peso real de 60 a 80 gramos, fabricación artesanal en autoclave en gijón, prueba de satisfacción de 20 días y garantía de 2 años) con acceso directo clicable en el hero hacia el modelo protagonista y al recomendador, junto con el catálogo de los 7 modelos oficiales de sillines (`alien`, `alien corto`, `s1.2`, `s1.2 ancho`, `s2`, `delta` y `scr`), presentando sus precios exactos en euros con impuestos incluidos y destacando visualmente el precio de oferta cuando el modelo tenga un descuento activo.   ca-cat-001 adr-001 adr-002 pa-001 pa-007 src/components/homestorefront.astro src/data/catalog.ts src/pages/en/handcrafted-spain.astro src/pages/en/index.astro src/pages/es/fabricacion-asturias.astro src/pages/es/index.astro src/pages/index.astro">
   <div class="req-head">
     <div class="req-badges">
       <span class="badge badge-id">RF-CAT-001</span>
@@ -884,7 +884,7 @@
   </div>
   <h3 class="req-title">Presentación de propuesta de valor y catálogo oficial de los 7 modelos con precios y ofertas</h3>
   <p class="req-meta">
-    <span><strong>5</strong> archivo(s) vinculados</span>
+    <span><strong>7</strong> archivo(s) vinculados</span>
     <span>·</span>
     <span>Criterios: <code>CA-CAT-001</code></span>
   </p>
@@ -912,7 +912,7 @@
         </div>
         <div>
           <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
-          <ul class="file-list"><li><code>src/components/HomeStorefront.astro</code></li><li><code>src/data/catalog.ts</code></li><li><code>src/pages/en/index.astro</code></li><li><code>src/pages/es/index.astro</code></li><li><code>src/pages/index.astro</code></li></ul>
+          <ul class="file-list"><li><code>src/components/HomeStorefront.astro</code></li><li><code>src/data/catalog.ts</code></li><li><code>src/pages/en/handcrafted-spain.astro</code></li><li><code>src/pages/en/index.astro</code></li><li><code>src/pages/es/fabricacion-asturias.astro</code></li><li><code>src/pages/es/index.astro</code></li><li><code>src/pages/index.astro</code></li></ul>
         </div>
       </div>
     </div>
@@ -1097,7 +1097,7 @@
       </div>
     </div>
   </details>
-</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="checkout" data-search="rf-chk-001 rf checkout &amp; pagos checkout cálculo en servidor de envíos por zona, desglose precontractual y checkout como invitado el sistema debe permitir completar el proceso de checkout sin exigir el registro previo de una cuenta —conservando en sesión los datos introducidos ante retrocesos o errores de validación—, deduciendo automáticamente la zona de envío desde el país y el código postal del comprador (españa peninsular, islas, unión europea o internacional) y recalculando en el servidor en centavos de euro el subtotal desde el catálogo oficial, el descuento por cupón, los gastos de envío y los impuestos incluidos, exigiendo la aceptación expresa de las condiciones de venta y del derecho de desistimiento antes de proceder al pago.   ca-chk-001 adr-002 adr-003 pa-004 pa-006 src/lib/server/pricing.ts">
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="checkout" data-search="rf-chk-001 rf checkout &amp; pagos checkout cálculo en servidor de envíos por zona, desglose precontractual y checkout como invitado el sistema debe permitir completar el proceso de checkout sin exigir el registro previo de una cuenta —conservando en sesión los datos introducidos ante retrocesos o errores de validación—, deduciendo automáticamente la zona de envío desde el país y el código postal del comprador (españa peninsular, islas, unión europea o internacional) y recalculando en el servidor en centavos de euro el subtotal desde el catálogo oficial, el descuento por cupón, los gastos de envío y los impuestos incluidos, exigiendo la aceptación expresa de las condiciones de venta y del derecho de desistimiento antes de proceder al pago.   ca-chk-001 adr-002 adr-003 pa-004 pa-006 src/components/checkoutview.astro src/lib/server/pricing.ts src/pages/api/checkout/envio.ts src/pages/api/checkout/index.ts src/pages/en/checkout.astro src/pages/es/checkout.astro">
   <div class="req-head">
     <div class="req-badges">
       <span class="badge badge-id">RF-CHK-001</span>
@@ -1109,7 +1109,7 @@
   </div>
   <h3 class="req-title">Cálculo en servidor de envíos por zona, desglose precontractual y checkout como invitado</h3>
   <p class="req-meta">
-    <span><strong>1</strong> archivo(s) vinculados</span>
+    <span><strong>6</strong> archivo(s) vinculados</span>
     <span>·</span>
     <span>Criterios: <code>CA-CHK-001</code></span>
   </p>
@@ -1137,12 +1137,12 @@
         </div>
         <div>
           <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
-          <ul class="file-list"><li><code>src/lib/server/pricing.ts</code></li></ul>
+          <ul class="file-list"><li><code>src/components/CheckoutView.astro</code></li><li><code>src/lib/server/pricing.ts</code></li><li><code>src/pages/api/checkout/envio.ts</code></li><li><code>src/pages/api/checkout/index.ts</code></li><li><code>src/pages/en/checkout.astro</code></li><li><code>src/pages/es/checkout.astro</code></li></ul>
         </div>
       </div>
     </div>
   </details>
-</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="checkout" data-search="rf-chk-002 rf checkout &amp; pagos checkout procesamiento de pago en modo sandbox, registro de pedido y confirmación por correo el sistema debe procesar la transacción de compra a través de la pasarela de pagos en modo sandbox/test permitiendo simular pagos con tarjeta bancaria, carteras digitales, bizum o paypal, registrar de forma idempotente el pedido confirmado con su identificador único y enviar un correo electrónico transaccional de confirmación al comprador con el resumen completo de la orden.   ca-chk-001 adr-003 pa-009 ">
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RF" data-modulo="checkout" data-search="rf-chk-002 rf checkout &amp; pagos checkout procesamiento de pago en modo sandbox, registro de pedido y confirmación por correo el sistema debe procesar la transacción de compra a través de la pasarela de pagos en modo sandbox/test permitiendo simular pagos con tarjeta bancaria, carteras digitales, bizum o paypal, registrar de forma idempotente el pedido confirmado con su identificador único y enviar un correo electrónico transaccional de confirmación al comprador con el resumen completo de la orden.   ca-chk-001 adr-003 pa-009 src/components/checkoutview.astro src/pages/api/checkout/index.ts">
   <div class="req-head">
     <div class="req-badges">
       <span class="badge badge-id">RF-CHK-002</span>
@@ -1154,7 +1154,7 @@
   </div>
   <h3 class="req-title">Procesamiento de pago en modo Sandbox, registro de pedido y confirmación por correo</h3>
   <p class="req-meta">
-    <span><strong>0</strong> archivo(s) vinculados</span>
+    <span><strong>2</strong> archivo(s) vinculados</span>
     <span>·</span>
     <span>Criterios: <code>CA-CHK-001</code></span>
   </p>
@@ -1182,7 +1182,7 @@
         </div>
         <div>
           <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
-          <p class="muted">Sin referencias directas `@spec` registradas.</p>
+          <ul class="file-list"><li><code>src/components/CheckoutView.astro</code></li><li><code>src/pages/api/checkout/index.ts</code></li></ul>
         </div>
       </div>
     </div>
@@ -1817,7 +1817,7 @@
       </div>
     </div>
   </details>
-</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEG" data-search="rnf-seg-005 rnf seguridad seg integridad monetaria y autoridad de precios en servidor el sistema debe calcular precios, descuentos, impuestos, gastos de envío e importes totales exclusivamente en el servidor utilizando unidades mínimas enteras de moneda (céntimos), ignorando cualquier importe o descuento enviado desde el navegador.    adr-002 adr-003 pa-001 pa-009 src/lib/server/pricing.ts src/pages/api/cupones/validar.ts">
+</article><article class="req-card" data-dod="NOT_STARTED" data-tipo="RNF" data-modulo="SEG" data-search="rnf-seg-005 rnf seguridad seg integridad monetaria y autoridad de precios en servidor el sistema debe calcular precios, descuentos, impuestos, gastos de envío e importes totales exclusivamente en el servidor utilizando unidades mínimas enteras de moneda (céntimos), ignorando cualquier importe o descuento enviado desde el navegador.    adr-002 adr-003 pa-001 pa-009 src/lib/server/pricing.ts src/pages/api/checkout/index.ts src/pages/api/cupones/validar.ts">
   <div class="req-head">
     <div class="req-badges">
       <span class="badge badge-id">RNF-SEG-005</span>
@@ -1829,7 +1829,7 @@
   </div>
   <h3 class="req-title">Integridad monetaria y autoridad de precios en servidor</h3>
   <p class="req-meta">
-    <span><strong>2</strong> archivo(s) vinculados</span>
+    <span><strong>3</strong> archivo(s) vinculados</span>
     <span>·</span>
     <span>Criterios: —</span>
   </p>
@@ -1857,7 +1857,7 @@
         </div>
         <div>
           <h4>Implementación y tests (<code>@spec</code> / SQL)</h4>
-          <ul class="file-list"><li><code>src/lib/server/pricing.ts</code></li><li><code>src/pages/api/cupones/validar.ts</code></li></ul>
+          <ul class="file-list"><li><code>src/lib/server/pricing.ts</code></li><li><code>src/pages/api/checkout/index.ts</code></li><li><code>src/pages/api/cupones/validar.ts</code></li></ul>
         </div>
       </div>
     </div>

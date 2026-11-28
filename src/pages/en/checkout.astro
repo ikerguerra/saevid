@@ -1,0 +1,17 @@
+---
+// @spec docs/06-requisitos-funcionales/checkout/RF-CHK-001.md
+import CheckoutView from "../../components/CheckoutView.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  title="Checkout | Saevid"
+  description="Guest checkout with a secure sandbox payment gateway."
+  canonicalPath="/en/checkout"
+  alternateEsPath="/es/checkout"
+  alternateEnPath="/en/checkout"
+  noindex={true}
+>
+  <CheckoutView locale="en" />
+</BaseLayout>

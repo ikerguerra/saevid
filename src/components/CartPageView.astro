@@ -92,11 +92,17 @@ const catalogHref = getCatalogBasePath(locale);
           </div>
         </div>
 
-        <p class="mt-4 text-[11px]" style="color: var(--text-muted);">
+        <a
+          href={isEs ? "/es/checkout" : "/en/checkout"}
+          class="saevid-btn saevid-btn-primary mt-5 w-full"
+        >
+          {isEs ? "Finalizar compra" : "Checkout"}
+        </a>
+        <p class="mt-3 text-[11px]" style="color: var(--text-muted);">
           {
             isEs
-              ? "El checkout invitado con cálculo automático de envío y pasarela Sandbox se habilitará en el Hito 3."
-              : "Guest checkout with automatic shipping zone detection and Sandbox payment will be enabled in Milestone 3."
+              ? "Compra como invitado, sin crear cuenta. Pasarela de pruebas (Sandbox)."
+              : "Guest checkout, no account needed. Sandbox payment gateway."
           }
         </p>
       </aside>

@@ -30,4 +30,5 @@ El sistema debe proporcionar un panel de administración restringido a usuarios 
 - **Entidades:** [[Cupon]], [[Pedido]], [[Producto]], [[SolicitudCustom]], [[VarianteProducto]]
 - **Criterios de aceptación (CA):** [[CA-ADM-001]]
 - **Decisiones de arquitectura (ADR):** [[ADR-002]]
+- **Implementación y tests (`@spec`):** `src/lib/server/auth.ts`, `src/pages/admin/index.astro`, `src/pages/admin/login.astro`, `src/pages/api/admin/action.ts`, `src/pages/api/admin/login.ts`
 <!-- /AUTO:TRAZABILIDAD -->

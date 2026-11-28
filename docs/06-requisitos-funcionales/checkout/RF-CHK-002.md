@@ -30,4 +30,5 @@ El sistema debe procesar la transacción de compra a través de la pasarela de p
 - **Criterios de aceptación (CA):** [[CA-CHK-001]]
 - **Decisiones de arquitectura (ADR):** [[ADR-003]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-009]]
+- **Implementación y tests (`@spec`):** `src/components/CheckoutView.astro`, `src/pages/api/checkout/index.ts`
 <!-- /AUTO:TRAZABILIDAD -->

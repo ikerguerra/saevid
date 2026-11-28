@@ -1,0 +1,157 @@
+---
+// @spec docs/06-requisitos-funcionales/checkout/RF-CHK-001.md
+// @spec docs/06-requisitos-funcionales/checkout/RF-CHK-002.md
+import type { Locale } from "../data/catalog";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const isEs = locale === "es";
+const t = (es: string, en: string) => (isEs ? es : en);
+const catalogHref = isEs ? "/es/sillines" : "/en/saddles";
+---
+
+<div class="mx-auto max-w-5xl px-6 py-12">
+  <h1 class="text-3xl font-semibold">{t("Finalizar compra", "Checkout")}</h1>
+
+  <div id="chk-empty" hidden class="mt-8">
+    <p>{t("Tu carrito está vacío.", "Your cart is empty.")}</p>
+    <a href={catalogHref} class="saevid-btn saevid-btn-outline mt-4">{t("Ver sillines", "Browse saddles")}</a>
+  </div>
+
+  <div id="chk-done" hidden class="mt-8" role="status" aria-live="polite">
+    <h2 class="text-2xl font-semibold">{t("¡Gracias por tu compra!", "Thank you for your order!")}</h2>
+    <p class="mt-3">{t("Referencia del pedido:", "Order reference:")} <strong id="chk-ref"></strong></p>
+    <p class="mt-1">{t("Total pagado:", "Total paid:")} <strong id="chk-paid"></strong></p>
+    <a href={catalogHref} class="saevid-btn saevid-btn-outline mt-5">{t("Seguir comprando", "Keep shopping")}</a>
+  </div>
+
+  <form id="chk-form" class="mt-8 grid gap-8 md:grid-cols-[1fr_320px]" novalidate>
+    <div class="grid gap-4">
+      <p id="chk-error" role="alert" hidden class="text-sm"></p>
+      <label for="c-name">{t("Nombre completo", "Full name")}</label>
+      <input id="c-name" name="customerName" required autocomplete="name" class="saevid-input" />
+      <label for="c-email">Email</label>
+      <input id="c-email" name="customerEmail" type="email" required autocomplete="email" class="saevid-input" />
+      <label for="c-address">{t("Dirección", "Address")}</label>
+      <input id="c-address" name="address" required autocomplete="street-address" class="saevid-input" />
+      <label for="c-city">{t("Ciudad", "City")}</label>
+      <input id="c-city" name="city" required autocomplete="address-level2" class="saevid-input" />
+      <label for="c-cp">{t("Código postal", "Postal code")}</label>
+      <input id="c-cp" name="postalCode" required autocomplete="postal-code" class="saevid-input" />
+      <label for="c-country">{t("País (código ISO de 2 letras)", "Country (2-letter ISO code)")}</label>
+      <input id="c-country" name="country" required maxlength="2" value="ES" autocomplete="country" class="saevid-input" />
+      <label for="c-pay">{t("Método de pago (Sandbox)", "Payment method (Sandbox)")}</label>
+      <select id="c-pay" name="paymentMethod" class="saevid-input">
+        <option value="card">{t("Tarjeta", "Card")}</option>
+        <option value="wallet">Apple Pay / Google Pay</option>
+        <option value="bizum">Bizum</option>
+        <option value="paypal">PayPal</option>
+      </select>
+      <label class="flex items-center gap-2 text-sm">
+        <input id="c-fail" type="checkbox" />
+        {t("Simular pago rechazado (pruebas)", "Simulate declined payment (testing)")}
+      </label>
+    </div>
+
+    <aside aria-labelledby="chk-sum-title" class="rounded border border-white/10 p-5 h-fit">
+      <h2 id="chk-sum-title" class="text-lg font-semibold">{t("Resumen", "Summary")}</h2>
+      <dl class="mt-3 grid gap-2 text-sm">
+        <div class="flex justify-between"><dt>Subtotal</dt><dd id="s-sub">—</dd></div>
+        <div class="flex justify-between"><dt>{t("Descuento", "Discount")}</dt><dd id="s-disc">—</dd></div>
+        <div class="flex justify-between"><dt>{t("Envío", "Shipping")} <span id="s-zone"></span></dt><dd id="s-ship">—</dd></div>
+        <div class="flex justify-between font-semibold"><dt>Total</dt><dd id="s-total">—</dd></div>
+      </dl>
+      <button id="chk-submit" type="submit" class="saevid-btn saevid-btn-primary mt-5 w-full">
+        {t("Pagar ahora", "Pay now")}
+      </button>
+    </aside>
+  </form>
+</div>
+
+<script is:inline define:vars={{ isEs }}>
+  (() => {
+    const form = document.getElementById("chk-form");
+    const err = document.getElementById("chk-error");
+    const eur = (c) => (c / 100).toFixed(2).replace(".", ",") + " €";
+    const api = window.saevidCart;
+    const readItems = () => (api ? api.getItems() : []).map((i) => ({
+      slug: i.slug, finish: i.finish, quantity: i.quantity ?? i.qty ?? 1,
+    }));
+    const readCoupon = () => {
+      try {
+        const raw = localStorage.getItem("saevid_coupon_v1");
+        if (!raw) return null;
+        try { const p = JSON.parse(raw); return typeof p === "string" ? p : p.code ?? null; } catch { return raw; }
+      } catch { return null; }
+    };
+    const items = readItems();
+    if (items.length === 0) {
+      form.hidden = true;
+      document.getElementById("chk-empty").hidden = false;
+      return;
+    }
+    const keyName = "saevid_checkout_key";
+    let key = sessionStorage.getItem(keyName);
+    if (!key) { key = crypto.randomUUID(); sessionStorage.setItem(keyName, key); }
+
+    const post = (url, body) => fetch(url, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    const set = (id, v) => { document.getElementById(id).textContent = v; };
+    async function refresh() {
+      const country = form.country.value.trim();
+      if (country.length !== 2) return;
+      const res = await post("/api/checkout/envio", {
+        items, couponCode: readCoupon(), country, postalCode: form.postalCode.value.trim(),
+      });
+      if (!res.ok) return;
+      const d = await res.json();
+      set("s-sub", eur(d.subtotalCents));
+      set("s-disc", d.discountCents ? "−" + eur(d.discountCents) : "—");
+      set("s-ship", d.shippingCents ? eur(d.shippingCents) : (isEs ? "Gratis" : "Free"));
+      set("s-zone", "(" + (isEs ? d.zoneLabelEs : d.zoneLabelEn) + ")");
+      set("s-total", eur(d.totalCents));
+    }
+    form.postalCode.addEventListener("input", refresh);
+    form.country.addEventListener("input", refresh);
+    refresh();
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      if (!form.checkValidity()) {
+        err.textContent = isEs ? "Revisa los campos obligatorios." : "Please check the required fields.";
+        err.hidden = false;
+        form.reportValidity();
+        return;
+      }
+      const btn = document.getElementById("chk-submit");
+      btn.disabled = true;
+      const res = await post("/api/checkout", {
+        idempotencyKey: key, items, couponCode: readCoupon(),
+        customerName: form.customerName.value, customerEmail: form.customerEmail.value,
+        address: form.address.value, city: form.city.value, postalCode: form.postalCode.value,
+        country: form.country.value, paymentMethod: form.paymentMethod.value,
+        simulateFailure: document.getElementById("c-fail").checked,
+      });
+      const d = await res.json().catch(() => ({}));
+      btn.disabled = false;
+      if (res.ok && d.ok) {
+        api.setItems([]);
+        localStorage.removeItem("saevid_coupon_v1");
+        sessionStorage.removeItem(keyName);
+        form.hidden = true;
+        set("chk-ref", d.reference);
+        set("chk-paid", eur(d.totalCents));
+        document.getElementById("chk-done").hidden = false;
+        return;
+      }
+      err.textContent = res.status === 402
+        ? (isEs ? "Pago rechazado. Tu carrito se conserva; inténtalo de nuevo o cambia de método." : "Payment declined. Your cart is kept; try again or switch method.")
+        : (isEs ? "No se pudo completar el pedido. Revisa los datos." : "Could not complete the order. Check your details.");
+      err.hidden = false;
+    });
+  })();
+</script>

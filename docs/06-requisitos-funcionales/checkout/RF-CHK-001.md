@@ -31,5 +31,5 @@ El sistema debe permitir completar el proceso de checkout sin exigir el registro
 - **Criterios de aceptación (CA):** [[CA-CHK-001]]
 - **Decisiones de arquitectura (ADR):** [[ADR-002]], [[ADR-003]]
 - **Preguntas abiertas / Evolución (PA):** [[PA-004]], [[PA-006]]
-- **Implementación y tests (`@spec`):** `src/lib/server/pricing.ts`
+- **Implementación y tests (`@spec`):** `src/components/CheckoutView.astro`, `src/lib/server/pricing.ts`, `src/pages/api/checkout/envio.ts`, `src/pages/api/checkout/index.ts`, `src/pages/en/checkout.astro`, `src/pages/es/checkout.astro`
 <!-- /AUTO:TRAZABILIDAD -->
