@@ -232,38 +232,7 @@ const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "ma
         </div>
       </div>
     </div>
-
-    {(saddle.gallery?.length || saddle.dimensionsImage) && (
-      <div class="mx-auto my-8 max-w-[1000px] grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[saddle.image, ...(saddle.gallery ?? [])].map((imgSrc, idx) => (
-          <figure
-            class="overflow-hidden rounded-[var(--radius-md)] border p-3"
-            style="background-color: var(--surface-card); border-color: var(--border-subtle);"
-          >
-            <img
-              src={imgSrc}
-              alt={isEs ? `${saddle.name} — vista ${idx + 1}` : `${saddle.name} — view ${idx + 1}`}
-              loading="lazy"
-              class="h-40 w-full object-contain"
-            />
-          </figure>
-        ))}
-        {saddle.dimensionsImage && (
-          <figure
-            class="overflow-hidden rounded-[var(--radius-md)] border p-3"
-            style="background-color: var(--surface-card); border-color: var(--border-subtle);"
-          >
-            <img
-              src={saddle.dimensionsImage}
-              alt={isEs ? `Dimensiones del ${saddle.name}` : `${saddle.name} dimensions`}
-              loading="lazy"
-              class="h-40 w-full object-contain"
-            />
-          </figure>
-        )}
-      </div>
-    )}
-
+  </div>
 </section>
 
 <!-- 2. SHOWCASE DE INGENIERÍA DE LUJO DEBAJO DEL BUY BOX (FLW-02) -->
@@ -356,37 +325,6 @@ const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "ma
       </div>
     </div>
 
-    {(saddle.gallery?.length || saddle.dimensionsImage) && (
-      <div class="mx-auto my-8 max-w-[1000px] grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[saddle.image, ...(saddle.gallery ?? [])].map((imgSrc, idx) => (
-          <figure
-            class="overflow-hidden rounded-[var(--radius-md)] border p-3"
-            style="background-color: var(--surface-card); border-color: var(--border-subtle);"
-          >
-            <img
-              src={imgSrc}
-              alt={isEs ? `${saddle.name} — vista ${idx + 1}` : `${saddle.name} — view ${idx + 1}`}
-              loading="lazy"
-              class="h-40 w-full object-contain"
-            />
-          </figure>
-        ))}
-        {saddle.dimensionsImage && (
-          <figure
-            class="overflow-hidden rounded-[var(--radius-md)] border p-3"
-            style="background-color: var(--surface-card); border-color: var(--border-subtle);"
-          >
-            <img
-              src={saddle.dimensionsImage}
-              alt={isEs ? `Dimensiones del ${saddle.name}` : `${saddle.name} dimensions`}
-              loading="lazy"
-              class="h-40 w-full object-contain"
-            />
-          </figure>
-        )}
-      </div>
-    )}
-
     <!-- 6 Anillos Técnicos -->
     <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
       <div class="flex flex-col items-center gap-3 rounded-[var(--radius-sm)] px-3 py-6 text-center" style="background-color: var(--surface-elevated);">
@@ -426,38 +364,7 @@ const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "ma
         <span class="text-xs" style="color: var(--text-secondary);">Raíles {saddle.railsMm} ({saddle.maxTorqueNm} Nm)</span>
       </div>
     </div>
-
-    {(saddle.gallery?.length || saddle.dimensionsImage) && (
-      <div class="mx-auto my-8 max-w-[1000px] grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[saddle.image, ...(saddle.gallery ?? [])].map((imgSrc, idx) => (
-          <figure
-            class="overflow-hidden rounded-[var(--radius-md)] border p-3"
-            style="background-color: var(--surface-card); border-color: var(--border-subtle);"
-          >
-            <img
-              src={imgSrc}
-              alt={isEs ? `${saddle.name} — vista ${idx + 1}` : `${saddle.name} — view ${idx + 1}`}
-              loading="lazy"
-              class="h-40 w-full object-contain"
-            />
-          </figure>
-        ))}
-        {saddle.dimensionsImage && (
-          <figure
-            class="overflow-hidden rounded-[var(--radius-md)] border p-3"
-            style="background-color: var(--surface-card); border-color: var(--border-subtle);"
-          >
-            <img
-              src={saddle.dimensionsImage}
-              alt={isEs ? `Dimensiones del ${saddle.name}` : `${saddle.name} dimensions`}
-              loading="lazy"
-              class="h-40 w-full object-contain"
-            />
-          </figure>
-        )}
-      </div>
-    )}
-
+  </div>
 </section>
 
 <!-- 3. TABLA COMPARATIVA DE LOS 7 MODELOS -->
