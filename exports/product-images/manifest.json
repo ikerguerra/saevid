@@ -1,0 +1,171 @@
+{
+  "generatedAt": "2026-11-29T13:09:39.782Z",
+  "outputDir": "exports/product-images",
+  "totalUniqueImages": 3,
+  "totalExisting": 3,
+  "totalMissing": 0,
+  "images": [
+    {
+      "image": "/images/carbon-macro-detail.jpg",
+      "publicPath": "/images/carbon-macro-detail.jpg",
+      "sourceFile": "public/images/carbon-macro-detail.jpg",
+      "copiedTo": "exports/product-images/images/carbon-macro-detail.jpg",
+      "exists": true,
+      "bytes": 507373,
+      "references": [
+        {
+          "slug": null,
+          "source": "src/components/CustomStudioView.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/HomeStorefront.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/HomeStorefront.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/HomeStorefront.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/ProductLuxuryView.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/ProductLuxuryView.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/ProductLuxuryView.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/ProductLuxuryView.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/ProductLuxuryView.astro"
+        }
+      ]
+    },
+    {
+      "image": "/images/saddle-alien-cutout.png",
+      "publicPath": "/images/saddle-alien-cutout.png",
+      "sourceFile": "public/images/saddle-alien-cutout.png",
+      "copiedTo": "exports/product-images/images/saddle-alien-cutout.png",
+      "exists": true,
+      "bytes": 825662,
+      "references": [
+        {
+          "slug": "alien",
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": "alien-corto",
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": "s1-2",
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": "s1-2-ancho",
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": "s2",
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": "delta",
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": "scr",
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": null,
+          "source": "src/components/HomeStorefront.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/HomeStorefront.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/HomeStorefront.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/HomeStorefront.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/ProductLuxuryView.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/ProductLuxuryView.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/ProductLuxuryView.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": null,
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": null,
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": null,
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": null,
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": null,
+          "source": "src/data/catalog.ts"
+        },
+        {
+          "slug": null,
+          "source": "src/data/catalog.ts"
+        }
+      ]
+    },
+    {
+      "image": "/images/saddle-alien-hero.jpg",
+      "publicPath": "/images/saddle-alien-hero.jpg",
+      "sourceFile": "public/images/saddle-alien-hero.jpg",
+      "copiedTo": "exports/product-images/images/saddle-alien-hero.jpg",
+      "exists": true,
+      "bytes": 465843,
+      "references": [
+        {
+          "slug": null,
+          "source": "src/components/ProductLuxuryView.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/ProductLuxuryView.astro"
+        },
+        {
+          "slug": null,
+          "source": "src/components/SeoHead.astro"
+        }
+      ]
+    }
+  ]
+}

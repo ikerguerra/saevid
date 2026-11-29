@@ -109,7 +109,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingSlug: "alien-corto",
     siblingLabelEs: "Alien Corto (Short-Fit)",
     siblingLabelEn: "Alien Short",
-    image: "/images/saddle-alien-cutout.png",
+    image: "/images/sillin-carbono-saevid-alien.jpg",
     variants: STANDARD_VARIANTS("ALIEN"),
   },
   {
@@ -142,7 +142,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingSlug: "alien",
     siblingLabelEs: "Alien Estándar (270 mm)",
     siblingLabelEn: "Alien Standard (270 mm)",
-    image: "/images/saddle-alien-cutout.png",
+    image: "/images/sillin-carbono-saevid-alien-corto.png",
     variants: STANDARD_VARIANTS("ALIENC"),
   },
   {
@@ -175,7 +175,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingSlug: "s1-2-ancho",
     siblingLabelEs: "S1.2 Ancho (143 mm)",
     siblingLabelEn: "S1.2 Wide (143 mm)",
-    image: "/images/saddle-alien-cutout.png",
+    image: "/images/sillin-carbono-saevid-s1-2.png",
     variants: STANDARD_VARIANTS("S12"),
   },
   {
@@ -208,7 +208,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingSlug: "s1-2",
     siblingLabelEs: "S1.2 Estándar (127 mm)",
     siblingLabelEn: "S1.2 Standard (127 mm)",
-    image: "/images/saddle-alien-cutout.png",
+    image: "/images/sillin-carbono-saevid-s1-2-ancho.jpg",
     variants: STANDARD_VARIANTS("S12W"),
   },
   {
@@ -241,7 +241,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingSlug: "s1-2",
     siblingLabelEs: "S1.2 (127 mm)",
     siblingLabelEn: "S1.2 (127 mm)",
-    image: "/images/saddle-alien-cutout.png",
+    image: "/images/sillin-carbono-saevid-s2.png",
     variants: STANDARD_VARIANTS("S2"),
   },
   {
@@ -274,7 +274,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingSlug: "scr",
     siblingLabelEs: "SCR (60 g · 127 mm)",
     siblingLabelEn: "SCR (60 g · 127 mm)",
-    image: "/images/saddle-alien-cutout.png",
+    image: "/images/sillin-carbono-saevid-delta.png",
     variants: STANDARD_VARIANTS("DELTA"),
   },
   {
@@ -306,7 +306,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingSlug: "delta",
     siblingLabelEs: "Delta (60 g · 140 mm)",
     siblingLabelEn: "Delta (60 g · 140 mm)",
-    image: "/images/saddle-alien-cutout.png",
+    image: "/images/sillin-carbono-saevid-scr.jpg",
     variants: STANDARD_VARIANTS("SCR"),
   },
 ];

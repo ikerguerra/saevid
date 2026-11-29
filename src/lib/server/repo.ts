@@ -1,4 +1,4 @@
-﻿// @spec docs/12-decisiones/ADR-002.md
+// @spec docs/12-decisiones/ADR-002.md
 // @spec docs/09-modelo-de-datos/entidades/Cupon.md
 // @spec docs/09-modelo-de-datos/entidades/SolicitudCustom.md
 import { randomUUID } from "node:crypto";

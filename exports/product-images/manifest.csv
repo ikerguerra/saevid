@@ -1,0 +1,4 @@
+image,exists,bytes,copiedTo,slugs,sources
+"/images/carbon-macro-detail.jpg","true","507373","exports/product-images/images/carbon-macro-detail.jpg","","src/components/CustomStudioView.astro|src/components/HomeStorefront.astro|src/components/ProductLuxuryView.astro"
+"/images/saddle-alien-cutout.png","true","825662","exports/product-images/images/saddle-alien-cutout.png","alien|alien-corto|s1-2|s1-2-ancho|s2|delta|scr","src/data/catalog.ts|src/components/HomeStorefront.astro|src/components/ProductLuxuryView.astro"
+"/images/saddle-alien-hero.jpg","true","465843","exports/product-images/images/saddle-alien-hero.jpg","","src/components/ProductLuxuryView.astro|src/components/SeoHead.astro"
