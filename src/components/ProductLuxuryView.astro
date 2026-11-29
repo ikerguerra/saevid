@@ -20,6 +20,24 @@ const { saddle, locale } = Astro.props;
 const isEs = locale === "es";
 const sibling = saddle.siblingSlug ? getSaddleBySlug(saddle.siblingSlug) : undefined;
 const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "matte" });
+const galleryImages = [
+  {
+    src: saddle.image,
+    label: isEs ? `${saddle.name} — vista principal` : `${saddle.name} — main view`,
+  },
+  ...(saddle.gallery ?? []).map((src, i) => ({
+    src,
+    label: isEs ? `${saddle.name} — vista ${i + 2}` : `${saddle.name} — view ${i + 2}`,
+  })),
+  ...(saddle.dimensionsImage
+    ? [
+        {
+          src: saddle.dimensionsImage,
+          label: isEs ? `Dimensiones del ${saddle.name}` : `${saddle.name} dimensions`,
+        },
+      ]
+    : []),
+];
 ---
 
 <!-- 1. BUY BOX INMEDIATO ARRIBA DEL PLIEGUE (FLW-02 + FLW-03) -->
@@ -49,46 +67,20 @@ const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "ma
           />
         </div>
         <div class="mt-4 grid grid-cols-4 gap-3" role="group" aria-label={isEs ? "Vistas del producto" : "Product views"}>
-          <button
-            type="button"
-            class="pdp-thumb flex h-[62px] items-center justify-center rounded-[var(--radius-sm)] border p-1"
-            style="background-color: var(--surface-elevated); border-color: var(--text-primary);"
-            aria-pressed="true"
-            aria-label={isEs ? "Vista principal carbono mate" : "Main matte carbon view"}
-            data-src="/images/saddle-alien-cutout.png"
-          >
-            <img src="/images/saddle-alien-cutout.png" alt="" width="80" height="44" class="h-full w-full object-contain" />
-          </button>
-          <button
-            type="button"
-            class="pdp-thumb flex h-[62px] items-center justify-center rounded-[var(--radius-sm)] border p-1"
-            style="background-color: var(--surface-elevated); border-color: var(--border-default);"
-            aria-pressed="false"
-            aria-label={isEs ? "Detalle macro raíles 7 por 8,5 mm" : "Macro detail 7x8.5 mm rails"}
-            data-src="/images/carbon-macro-detail.jpg"
-          >
-            <img src="/images/carbon-macro-detail.jpg" alt="" width="80" height="44" class="h-full w-full object-cover" />
-          </button>
-          <button
-            type="button"
-            class="pdp-thumb flex h-[62px] items-center justify-center rounded-[var(--radius-sm)] border p-1"
-            style="background-color: var(--surface-elevated); border-color: var(--border-default);"
-            aria-pressed="false"
-            aria-label={isEs ? "Vista de estudio iluminación lateral" : "Studio rim lighting view"}
-            data-src="/images/saddle-alien-hero.jpg"
-          >
-            <img src="/images/saddle-alien-hero.jpg" alt="" width="80" height="44" class="h-full w-full object-cover" />
-          </button>
-          <button
-            type="button"
-            class="pdp-thumb flex h-[62px] items-center justify-center rounded-[var(--radius-sm)] border p-1"
-            style="background-color: var(--surface-elevated); border-color: var(--border-default);"
-            aria-pressed="false"
-            aria-label={isEs ? "Detalle tejido carbono autoclave" : "Autoclave carbon weave detail"}
-            data-src="/images/carbon-macro-detail.jpg"
-          >
-            <img src="/images/carbon-macro-detail.jpg" alt="" width="80" height="44" class="h-full w-full object-cover" />
-          </button>
+          {
+            galleryImages.map((item, idx) => (
+              <button
+                type="button"
+                class="pdp-thumb flex h-[62px] items-center justify-center rounded-[var(--radius-sm)] border p-1"
+                style={`background-color: var(--surface-elevated); border-color: ${idx === 0 ? "var(--text-primary)" : "var(--border-default)"};`}
+                aria-pressed={idx === 0 ? "true" : "false"}
+                aria-label={item.label}
+                data-src={item.src}
+              >
+                <img src={item.src} alt="" width="80" height="44" class="h-full w-full object-contain" />
+              </button>
+            ))
+          }
         </div>
       </div>
 
@@ -262,37 +254,6 @@ const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "ma
         />
       </div>
     </div>
-
-    {(saddle.gallery?.length || saddle.dimensionsImage) && (
-      <div class="mx-auto my-8 max-w-[1000px] grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[saddle.image, ...(saddle.gallery ?? [])].map((imgSrc, idx) => (
-          <figure
-            class="overflow-hidden rounded-[var(--radius-md)] border p-3"
-            style="background-color: var(--surface-card); border-color: var(--border-subtle);"
-          >
-            <img
-              src={imgSrc}
-              alt={isEs ? `${saddle.name} — vista ${idx + 1}` : `${saddle.name} — view ${idx + 1}`}
-              loading="lazy"
-              class="h-40 w-full object-contain"
-            />
-          </figure>
-        ))}
-        {saddle.dimensionsImage && (
-          <figure
-            class="overflow-hidden rounded-[var(--radius-md)] border p-3"
-            style="background-color: var(--surface-card); border-color: var(--border-subtle);"
-          >
-            <img
-              src={saddle.dimensionsImage}
-              alt={isEs ? `Dimensiones del ${saddle.name}` : `${saddle.name} dimensions`}
-              loading="lazy"
-              class="h-40 w-full object-contain"
-            />
-          </figure>
-        )}
-      </div>
-    )}
 
     <!-- 3 Métricas Monumentales -->
     <div
