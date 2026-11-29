@@ -254,7 +254,7 @@ const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "ma
       </div>
       <div>
         <img
-          src="/images/saddle-alien-cutout.png"
+          src={saddle.gallery?.[0] ?? saddle.image}
           alt={isEs ? `Perfil de carbono del ${saddle.name}` : `${saddle.name} carbon profile`}
           width="520"
           height="278"

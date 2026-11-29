@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:14:57.455Z",
+  "generatedAt": "2026-11-29T13:34:14.210Z",
   "source": "https://www.saevid.com",
   "delayMs": 1500,
   "dryRun": false,
@@ -43,41 +43,64 @@
   ],
   "totalImageRefs": 192,
   "totalUniqueImageUrls": 146,
-  "totalSelected": 16,
-  "downloaded": 16,
+  "totalSelected": 52,
+  "downloaded": 52,
   "errors": 0,
   "images": [
     {
-      "selectedUrl": "https://www.saevid.com/287-thickbox_default/saddle-alien.jpg",
+      "selectedUrl": "https://www.saevid.com/89-thickbox_default/saddle-alien.jpg",
       "selectedSize": "thickbox_default",
-      "filename": "saddle-alien__287-thickbox_default.jpg",
-      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__287-thickbox_default.jpg",
+      "filename": "saddle-alien__89-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__89-thickbox_default.jpg",
       "variants": {
-        "home_default": "https://www.saevid.com/283-home_default/saddle-alien.jpg",
-        "thickbox_default": "https://www.saevid.com/287-thickbox_default/saddle-alien.jpg",
-        "large_default": "https://www.saevid.com/287-large_default/saddle-alien.jpg",
-        "medium_default": "https://www.saevid.com/287-medium_default/saddle-alien.jpg"
+        "home_default": "https://www.saevid.com/89-home_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/89-thickbox_default/saddle-alien.jpg",
+        "large_default": "https://www.saevid.com/89-large_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/89-medium_default/saddle-alien.jpg"
       },
       "foundOn": [
         "https://www.saevid.com/en/19-all",
         "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/37-181-saddle-alien.html",
         "https://www.saevid.com/en/all/55-208-saddle-alien.html"
       ],
       "status": "ok",
-      "bytes": 134771,
+      "bytes": 64650,
       "contentType": "image/jpeg",
       "error": null
     },
     {
-      "selectedUrl": "https://www.saevid.com/264-thickbox_default/sillin-s2-curve.jpg",
+      "selectedUrl": "https://www.saevid.com/88-thickbox_default/saddle-alien.jpg",
       "selectedSize": "thickbox_default",
-      "filename": "sillin-s2-curve__264-thickbox_default.jpg",
-      "copiedTo": "exports/saevid-com-product-images/images/sillin-s2-curve__264-thickbox_default.jpg",
+      "filename": "saddle-alien__88-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__88-thickbox_default.jpg",
       "variants": {
-        "home_default": "https://www.saevid.com/260-home_default/sillin-s2-curve.jpg",
-        "thickbox_default": "https://www.saevid.com/264-thickbox_default/sillin-s2-curve.jpg",
-        "large_default": "https://www.saevid.com/264-large_default/sillin-s2-curve.jpg",
-        "medium_default": "https://www.saevid.com/264-medium_default/sillin-s2-curve.jpg"
+        "home_default": "https://www.saevid.com/88-home_default/saddle-alien.jpg",
+        "large_default": "https://www.saevid.com/88-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/88-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/88-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/37-181-saddle-alien.html",
+        "https://www.saevid.com/en/all/55-208-saddle-alien.html"
+      ],
+      "status": "ok",
+      "bytes": 52388,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/259-thickbox_default/sillin-s2-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-s2-curve__259-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-s2-curve__259-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/259-home_default/sillin-s2-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/259-thickbox_default/sillin-s2-curve.jpg",
+        "large_default": "https://www.saevid.com/259-large_default/sillin-s2-curve.jpg",
+        "medium_default": "https://www.saevid.com/259-medium_default/sillin-s2-curve.jpg"
       },
       "foundOn": [
         "https://www.saevid.com/en/19-all",
@@ -89,7 +112,530 @@
         "https://www.saevid.com/en/all/55-208-saddle-alien.html"
       ],
       "status": "ok",
+      "bytes": 71927,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/260-thickbox_default/sillin-s2-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-s2-curve__260-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-s2-curve__260-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/260-home_default/sillin-s2-curve.jpg",
+        "large_default": "https://www.saevid.com/260-large_default/sillin-s2-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/260-thickbox_default/sillin-s2-curve.jpg",
+        "medium_default": "https://www.saevid.com/260-medium_default/sillin-s2-curve.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/37-181-saddle-alien.html",
+        "https://www.saevid.com/en/all/32-166-sillin-s2-curve.html",
+        "https://www.saevid.com/en/all/22-168-s12-curve.html",
+        "https://www.saevid.com/en/all/48-193-s12-curve.html",
+        "https://www.saevid.com/en/all/55-208-saddle-alien.html"
+      ],
+      "status": "ok",
+      "bytes": 71572,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/122-thickbox_default/s12-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "s12-curve__122-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/s12-curve__122-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/122-home_default/s12-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/122-thickbox_default/s12-curve.jpg",
+        "large_default": "https://www.saevid.com/122-large_default/s12-curve.jpg",
+        "medium_default": "https://www.saevid.com/122-medium_default/s12-curve.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/22-168-s12-curve.html"
+      ],
+      "status": "ok",
+      "bytes": 77912,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/123-thickbox_default/s12-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "s12-curve__123-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/s12-curve__123-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/123-home_default/s12-curve.jpg",
+        "large_default": "https://www.saevid.com/123-large_default/s12-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/123-thickbox_default/s12-curve.jpg",
+        "medium_default": "https://www.saevid.com/123-medium_default/s12-curve.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/22-168-s12-curve.html"
+      ],
+      "status": "ok",
+      "bytes": 74280,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/163-thickbox_default/sillin-scr.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-scr__163-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__163-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/163-home_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/163-thickbox_default/sillin-scr.jpg",
+        "large_default": "https://www.saevid.com/163-large_default/sillin-scr.jpg",
+        "medium_default": "https://www.saevid.com/163-medium_default/sillin-scr.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/47-190-sillin-scr.html"
+      ],
+      "status": "ok",
+      "bytes": 75357,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/157-thickbox_default/sillin-scr.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-scr__157-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__157-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/157-home_default/sillin-scr.jpg",
+        "large_default": "https://www.saevid.com/157-large_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/157-thickbox_default/sillin-scr.jpg",
+        "medium_default": "https://www.saevid.com/157-medium_default/sillin-scr.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/47-190-sillin-scr.html"
+      ],
+      "status": "ok",
+      "bytes": 90335,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/194-thickbox_default/s12-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "s12-curve__194-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/s12-curve__194-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/194-home_default/s12-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/194-thickbox_default/s12-curve.jpg",
+        "large_default": "https://www.saevid.com/194-large_default/s12-curve.jpg",
+        "medium_default": "https://www.saevid.com/194-medium_default/s12-curve.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/48-193-s12-curve.html"
+      ],
+      "status": "ok",
+      "bytes": 87619,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/196-thickbox_default/s12-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "s12-curve__196-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/s12-curve__196-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/196-home_default/s12-curve.jpg",
+        "large_default": "https://www.saevid.com/196-large_default/s12-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/196-thickbox_default/s12-curve.jpg",
+        "medium_default": "https://www.saevid.com/196-medium_default/s12-curve.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/48-193-s12-curve.html"
+      ],
+      "status": "ok",
+      "bytes": 95236,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/282-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__282-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__282-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/282-home_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/282-thickbox_default/saddle-alien.jpg",
+        "large_default": "https://www.saevid.com/282-large_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/282-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/55-208-saddle-alien.html"
+      ],
+      "status": "ok",
+      "bytes": 72170,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/283-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__283-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__283-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/283-home_default/saddle-alien.jpg",
+        "large_default": "https://www.saevid.com/283-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/283-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/283-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/all/55-208-saddle-alien.html"
+      ],
+      "status": "ok",
+      "bytes": 65185,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/294-thickbox_default/sillin-scr.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-scr__294-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__294-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/294-home_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/294-thickbox_default/sillin-scr.jpg",
+        "large_default": "https://www.saevid.com/294-large_default/sillin-scr.jpg",
+        "medium_default": "https://www.saevid.com/294-medium_default/sillin-scr.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/road/56-223-sillin-scr.html"
+      ],
+      "status": "ok",
+      "bytes": 74162,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/297-thickbox_default/sillin-scr.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-scr__297-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__297-thickbox_default.jpg",
+      "variants": {
+        "home_default": "https://www.saevid.com/297-home_default/sillin-scr.jpg",
+        "large_default": "https://www.saevid.com/297-large_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/297-thickbox_default/sillin-scr.jpg",
+        "medium_default": "https://www.saevid.com/297-medium_default/sillin-scr.jpg"
+      },
+      "foundOn": [
+        "https://www.saevid.com/en/19-all",
+        "https://www.saevid.com/en/",
+        "https://www.saevid.com/en/road/56-223-sillin-scr.html"
+      ],
+      "status": "ok",
+      "bytes": 83778,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/90-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__90-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__90-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/90-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/90-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/90-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/37-181-saddle-alien.html"],
+      "status": "ok",
+      "bytes": 79580,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/91-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__91-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__91-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/91-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/91-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/91-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/37-181-saddle-alien.html"],
+      "status": "ok",
+      "bytes": 62180,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/129-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__129-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__129-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/129-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/129-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/129-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/37-181-saddle-alien.html"],
+      "status": "ok",
+      "bytes": 72688,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/130-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__130-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__130-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/130-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/130-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/130-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/37-181-saddle-alien.html"],
+      "status": "ok",
+      "bytes": 90531,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/131-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__131-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__131-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/131-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/131-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/131-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/37-181-saddle-alien.html"],
+      "status": "ok",
+      "bytes": 75757,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/253-thickbox_default/sillin-s2-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-s2-curve__253-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-s2-curve__253-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/253-large_default/sillin-s2-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/253-thickbox_default/sillin-s2-curve.jpg",
+        "medium_default": "https://www.saevid.com/253-medium_default/sillin-s2-curve.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/32-166-sillin-s2-curve.html"],
+      "status": "ok",
+      "bytes": 65807,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/255-thickbox_default/sillin-s2-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-s2-curve__255-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-s2-curve__255-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/255-large_default/sillin-s2-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/255-thickbox_default/sillin-s2-curve.jpg",
+        "medium_default": "https://www.saevid.com/255-medium_default/sillin-s2-curve.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/32-166-sillin-s2-curve.html"],
+      "status": "ok",
+      "bytes": 70835,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/258-thickbox_default/sillin-s2-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-s2-curve__258-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-s2-curve__258-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/258-large_default/sillin-s2-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/258-thickbox_default/sillin-s2-curve.jpg",
+        "medium_default": "https://www.saevid.com/258-medium_default/sillin-s2-curve.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/32-166-sillin-s2-curve.html"],
+      "status": "ok",
+      "bytes": 38076,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/261-thickbox_default/sillin-s2-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-s2-curve__261-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-s2-curve__261-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/261-large_default/sillin-s2-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/261-thickbox_default/sillin-s2-curve.jpg",
+        "medium_default": "https://www.saevid.com/261-medium_default/sillin-s2-curve.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/32-166-sillin-s2-curve.html"],
+      "status": "ok",
+      "bytes": 61475,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/264-thickbox_default/sillin-s2-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-s2-curve__264-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-s2-curve__264-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/264-large_default/sillin-s2-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/264-thickbox_default/sillin-s2-curve.jpg",
+        "medium_default": "https://www.saevid.com/264-medium_default/sillin-s2-curve.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/32-166-sillin-s2-curve.html"],
+      "status": "ok",
       "bytes": 87247,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/265-thickbox_default/s12-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "s12-curve__265-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/s12-curve__265-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/265-large_default/s12-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/265-thickbox_default/s12-curve.jpg",
+        "medium_default": "https://www.saevid.com/265-medium_default/s12-curve.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/22-168-s12-curve.html"],
+      "status": "ok",
+      "bytes": 91659,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/103-thickbox_default/s12-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "s12-curve__103-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/s12-curve__103-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/103-large_default/s12-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/103-thickbox_default/s12-curve.jpg",
+        "medium_default": "https://www.saevid.com/103-medium_default/s12-curve.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/22-168-s12-curve.html"],
+      "status": "ok",
+      "bytes": 78700,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/268-thickbox_default/s12-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "s12-curve__268-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/s12-curve__268-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/268-large_default/s12-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/268-thickbox_default/s12-curve.jpg",
+        "medium_default": "https://www.saevid.com/268-medium_default/s12-curve.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/22-168-s12-curve.html"],
+      "status": "ok",
+      "bytes": 72658,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/247-thickbox_default/s12-curve.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "s12-curve__247-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/s12-curve__247-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/247-large_default/s12-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/247-thickbox_default/s12-curve.jpg",
+        "medium_default": "https://www.saevid.com/247-medium_default/s12-curve.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/22-168-s12-curve.html"],
+      "status": "ok",
+      "bytes": 85897,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/169-thickbox_default/sillin-scr.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-scr__169-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__169-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/169-large_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/169-thickbox_default/sillin-scr.jpg",
+        "medium_default": "https://www.saevid.com/169-medium_default/sillin-scr.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/47-190-sillin-scr.html"],
+      "status": "ok",
+      "bytes": 73723,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/168-thickbox_default/sillin-scr.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-scr__168-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__168-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/168-large_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/168-thickbox_default/sillin-scr.jpg",
+        "medium_default": "https://www.saevid.com/168-medium_default/sillin-scr.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/47-190-sillin-scr.html"],
+      "status": "ok",
+      "bytes": 76112,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/161-thickbox_default/sillin-scr.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-scr__161-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__161-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/161-large_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/161-thickbox_default/sillin-scr.jpg",
+        "medium_default": "https://www.saevid.com/161-medium_default/sillin-scr.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/47-190-sillin-scr.html"],
+      "status": "ok",
+      "bytes": 44853,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/165-thickbox_default/sillin-scr.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-scr__165-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__165-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/165-large_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/165-thickbox_default/sillin-scr.jpg",
+        "medium_default": "https://www.saevid.com/165-medium_default/sillin-scr.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/47-190-sillin-scr.html"],
+      "status": "ok",
+      "bytes": 63573,
       "contentType": "image/jpeg",
       "error": null
     },
@@ -99,18 +645,109 @@
       "filename": "s12-curve__235-thickbox_default.jpg",
       "copiedTo": "exports/saevid-com-product-images/images/s12-curve__235-thickbox_default.jpg",
       "variants": {
-        "home_default": "https://www.saevid.com/196-home_default/s12-curve.jpg",
-        "thickbox_default": "https://www.saevid.com/235-thickbox_default/s12-curve.jpg",
         "large_default": "https://www.saevid.com/235-large_default/s12-curve.jpg",
+        "thickbox_default": "https://www.saevid.com/235-thickbox_default/s12-curve.jpg",
         "medium_default": "https://www.saevid.com/235-medium_default/s12-curve.jpg"
       },
-      "foundOn": [
-        "https://www.saevid.com/en/19-all",
-        "https://www.saevid.com/en/",
-        "https://www.saevid.com/en/all/48-193-s12-curve.html"
-      ],
+      "foundOn": ["https://www.saevid.com/en/all/48-193-s12-curve.html"],
       "status": "ok",
       "bytes": 103116,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/284-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__284-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__284-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/284-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/284-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/284-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/55-208-saddle-alien.html"],
+      "status": "ok",
+      "bytes": 74197,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/285-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__285-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__285-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/285-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/285-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/285-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/55-208-saddle-alien.html"],
+      "status": "ok",
+      "bytes": 71666,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/286-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__286-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__286-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/286-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/286-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/286-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/55-208-saddle-alien.html"],
+      "status": "ok",
+      "bytes": 116436,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/287-thickbox_default/saddle-alien.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "saddle-alien__287-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/saddle-alien__287-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/287-large_default/saddle-alien.jpg",
+        "thickbox_default": "https://www.saevid.com/287-thickbox_default/saddle-alien.jpg",
+        "medium_default": "https://www.saevid.com/287-medium_default/saddle-alien.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/all/55-208-saddle-alien.html"],
+      "status": "ok",
+      "bytes": 134771,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/295-thickbox_default/sillin-scr.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-scr__295-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__295-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/295-large_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/295-thickbox_default/sillin-scr.jpg",
+        "medium_default": "https://www.saevid.com/295-medium_default/sillin-scr.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/road/56-223-sillin-scr.html"],
+      "status": "ok",
+      "bytes": 103628,
+      "contentType": "image/jpeg",
+      "error": null
+    },
+    {
+      "selectedUrl": "https://www.saevid.com/298-thickbox_default/sillin-scr.jpg",
+      "selectedSize": "thickbox_default",
+      "filename": "sillin-scr__298-thickbox_default.jpg",
+      "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__298-thickbox_default.jpg",
+      "variants": {
+        "large_default": "https://www.saevid.com/298-large_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/298-thickbox_default/sillin-scr.jpg",
+        "medium_default": "https://www.saevid.com/298-medium_default/sillin-scr.jpg"
+      },
+      "foundOn": ["https://www.saevid.com/en/road/56-223-sillin-scr.html"],
+      "status": "ok",
+      "bytes": 55573,
       "contentType": "image/jpeg",
       "error": null
     },
@@ -120,16 +757,11 @@
       "filename": "sillin-scr__296-thickbox_default.jpg",
       "copiedTo": "exports/saevid-com-product-images/images/sillin-scr__296-thickbox_default.jpg",
       "variants": {
-        "home_default": "https://www.saevid.com/297-home_default/sillin-scr.jpg",
-        "thickbox_default": "https://www.saevid.com/296-thickbox_default/sillin-scr.jpg",
         "large_default": "https://www.saevid.com/296-large_default/sillin-scr.jpg",
+        "thickbox_default": "https://www.saevid.com/296-thickbox_default/sillin-scr.jpg",
         "medium_default": "https://www.saevid.com/296-medium_default/sillin-scr.jpg"
       },
-      "foundOn": [
-        "https://www.saevid.com/en/19-all",
-        "https://www.saevid.com/en/",
-        "https://www.saevid.com/en/road/56-223-sillin-scr.html"
-      ],
+      "foundOn": ["https://www.saevid.com/en/road/56-223-sillin-scr.html"],
       "status": "ok",
       "bytes": 98224,
       "contentType": "image/jpeg",

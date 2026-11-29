@@ -44,6 +44,8 @@ export interface SaddleModel {
   siblingLabelEs?: string;
   siblingLabelEn?: string;
   image: string;
+  gallery?: string[];
+  dimensionsImage?: string;
   variants: SaddleVariant[];
 }
 
@@ -110,6 +112,12 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingLabelEs: "Alien Corto (Short-Fit)",
     siblingLabelEn: "Alien Short",
     image: "/images/sillin-carbono-saevid-alien.jpg",
+    gallery: [
+      "/images/sillin-carbono-saevid-alien-perfil.jpg",
+      "/images/sillin-carbono-saevid-alien-detalle.jpg",
+      "/images/sillin-carbono-saevid-alien-vista-superior.jpg",
+    ],
+    dimensionsImage: "/images/dimensiones-sillin-saevid-alien.gif",
     variants: STANDARD_VARIANTS("ALIEN"),
   },
   {
@@ -143,6 +151,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingLabelEs: "Alien Estándar (270 mm)",
     siblingLabelEn: "Alien Standard (270 mm)",
     image: "/images/sillin-carbono-saevid-alien-corto.png",
+    dimensionsImage: "/images/dimensiones-sillin-saevid-alien-corto.gif",
     variants: STANDARD_VARIANTS("ALIENC"),
   },
   {
@@ -176,6 +185,11 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingLabelEs: "S1.2 Ancho (143 mm)",
     siblingLabelEn: "S1.2 Wide (143 mm)",
     image: "/images/sillin-carbono-saevid-s1-2.png",
+    gallery: [
+      "/images/sillin-carbono-saevid-s1-2-blanco.png",
+      "/images/sillin-carbono-saevid-s1-2-rojo.png",
+    ],
+    dimensionsImage: "/images/dimensiones-sillin-saevid-s1-2.gif",
     variants: STANDARD_VARIANTS("S12"),
   },
   {
@@ -209,6 +223,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingLabelEs: "S1.2 Estándar (127 mm)",
     siblingLabelEn: "S1.2 Standard (127 mm)",
     image: "/images/sillin-carbono-saevid-s1-2-ancho.jpg",
+    dimensionsImage: "/images/dimensiones-sillin-saevid-s1-2.gif",
     variants: STANDARD_VARIANTS("S12W"),
   },
   {
@@ -242,6 +257,8 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingLabelEs: "S1.2 (127 mm)",
     siblingLabelEn: "S1.2 (127 mm)",
     image: "/images/sillin-carbono-saevid-s2.png",
+    gallery: ["/images/sillin-carbono-saevid-s2-azul.png"],
+    dimensionsImage: "/images/dimensiones-sillin-saevid-s1-2.gif",
     variants: STANDARD_VARIANTS("S2"),
   },
   {
@@ -275,6 +292,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingLabelEs: "SCR (60 g · 127 mm)",
     siblingLabelEn: "SCR (60 g · 127 mm)",
     image: "/images/sillin-carbono-saevid-delta.png",
+    gallery: ["/images/sillin-carbono-saevid-delta-detalle.png"],
     variants: STANDARD_VARIANTS("DELTA"),
   },
   {
@@ -307,6 +325,11 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingLabelEs: "Delta (60 g · 140 mm)",
     siblingLabelEn: "Delta (60 g · 140 mm)",
     image: "/images/sillin-carbono-saevid-scr.jpg",
+    gallery: [
+      "/images/sillin-carbono-saevid-scr-perfil.jpg",
+      "/images/sillin-carbono-saevid-scr-detalle.jpg",
+    ],
+    dimensionsImage: "/images/dimensiones-sillin-saevid-scr.gif",
     variants: STANDARD_VARIANTS("SCR"),
   },
 ];

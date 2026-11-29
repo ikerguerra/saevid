@@ -118,7 +118,8 @@ function isProductImage(url) {
 }
 
 function pickBestVariant(urls) {
-  // For PrestaShop numbered product images, prefer thickbox_default, then large_default, then home_default
+  // For PrestaShop numbered product images, prefer largest size per image ID.
+  // Important: different IDs may share filename (color/finish variants), so group by ID.
   const groups = new Map();
   const others = [];
   for (const u of urls) {
@@ -126,9 +127,10 @@ function pickBestVariant(urls) {
       /^(https:\/\/www\.saevid\.com\/)(\d+)-(home_default|large_default|thickbox_default|medium_default|cart_default|small_default)\/(.+)$/,
     );
     if (m) {
-      const key = m[4]; // filename
-      if (!groups.has(key)) groups.set(key, {});
-      groups.get(key)[m[3]] = u;
+      const key = `${m[2]}::${m[4]}`; // imageId + filename
+      if (!groups.has(key))
+        groups.set(key, { id: m[2], name: m[4], variants: {} });
+      groups.get(key).variants[m[3]] = u;
     } else {
       others.push(u);
     }
@@ -142,11 +144,17 @@ function pickBestVariant(urls) {
     "cart_default",
     "small_default",
   ];
-  for (const [name, variants] of groups.entries()) {
+  for (const g of groups.values()) {
     let chosen = null;
     for (const p of preference) {
-      if (variants[p]) {
-        chosen = { chosen: variants[p], size: p, name, variants };
+      if (g.variants[p]) {
+        chosen = {
+          chosen: g.variants[p],
+          size: p,
+          name: g.name,
+          id: g.id,
+          variants: g.variants,
+        };
         break;
       }
     }
