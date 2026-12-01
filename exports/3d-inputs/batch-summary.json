@@ -1,0 +1,370 @@
+{
+  "canvasSize": 1024,
+  "bgMode": "transparent",
+  "models": {
+    "delta": {
+      "status": "full-3d",
+      "finish": "matte",
+      "dimensionsMm": {
+        "width": 140,
+        "length": 240
+      },
+      "camera": null,
+      "views": [
+        {
+          "id": "01-3q-rear-right",
+          "file": "01-3q-rear-right.png",
+          "source": "DELTA3.png",
+          "angle": "3/4 trasero-derecho elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 668
+          }
+        },
+        {
+          "id": "02-3q-front-right",
+          "file": "02-3q-front-right.png",
+          "source": "DELTA2.png",
+          "angle": "3/4 frontal-derecho elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 610
+          }
+        },
+        {
+          "id": "03-3q-front-left",
+          "file": "03-3q-front-left.png",
+          "source": "sillin-scr__169-thickbox_default.jpg",
+          "angle": "3/4 frontal-izquierdo elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 667
+          }
+        },
+        {
+          "id": "04-profile-left",
+          "file": "04-profile-left.png",
+          "source": "sillin-scr__161-thickbox_default.jpg",
+          "angle": "Perfil lateral izquierdo",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 182
+          }
+        },
+        {
+          "id": "05-top",
+          "file": "05-top.png",
+          "source": "sillin-scr__168-thickbox_default.jpg",
+          "angle": "Vista superior cenital",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 654
+          }
+        },
+        {
+          "id": "06-bottom-rails",
+          "file": "06-bottom-rails.png",
+          "source": "sillin-scr__165-thickbox_default.jpg",
+          "angle": "Vista inferior cenital (raíles y etiqueta)",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 673
+          }
+        }
+      ]
+    },
+    "s1-2": {
+      "status": "full-3d",
+      "finish": "gloss",
+      "dimensionsMm": {
+        "width": 127,
+        "length": 267
+      },
+      "camera": null,
+      "views": [
+        {
+          "id": "01-3q-rear-left",
+          "file": "01-3q-rear-left.png",
+          "source": "s1.2_brillo_6246039037c4a.png",
+          "angle": "3/4 trasero-izquierdo elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 496
+          }
+        },
+        {
+          "id": "02-3q-front-left",
+          "file": "02-3q-front-left.png",
+          "source": "s12-curve__123-thickbox_default.jpg",
+          "angle": "3/4 frontal-izquierdo elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 427
+          }
+        },
+        {
+          "id": "03-profile-left",
+          "file": "03-profile-left.png",
+          "source": "s12-curve__103-thickbox_default.jpg",
+          "angle": "Perfil lateral izquierdo",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 253
+          }
+        },
+        {
+          "id": "04-top",
+          "file": "04-top.png",
+          "source": "s12-curve__265-thickbox_default.jpg",
+          "angle": "Vista superior cenital",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 431
+          }
+        },
+        {
+          "id": "05-bottom-rails",
+          "file": "05-bottom-rails.png",
+          "source": "s12-curve__268-thickbox_default.jpg",
+          "angle": "Vista inferior cenital (raíles y etiqueta)",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 432
+          }
+        }
+      ]
+    },
+    "s2": {
+      "status": "full-3d",
+      "finish": "matte",
+      "dimensionsMm": {
+        "width": 127,
+        "length": 267
+      },
+      "camera": null,
+      "views": [
+        {
+          "id": "01-3q-rear-left",
+          "file": "01-3q-rear-left.png",
+          "source": "s2_mate1_62460a15caade.png",
+          "angle": "3/4 trasero-izquierdo elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 456
+          }
+        },
+        {
+          "id": "02-3q-rear-right",
+          "file": "02-3q-rear-right.png",
+          "source": "sillin-s2-curve__253-thickbox_default.jpg",
+          "angle": "3/4 trasero-derecho elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 659
+          }
+        },
+        {
+          "id": "03-profile-left",
+          "file": "03-profile-left.png",
+          "source": "sillin-s2-curve__258-thickbox_default.jpg",
+          "angle": "Perfil lateral izquierdo",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 180
+          }
+        },
+        {
+          "id": "04-top",
+          "file": "04-top.png",
+          "source": "sillin-s2-curve__255-thickbox_default.jpg",
+          "angle": "Vista superior cenital",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 405
+          }
+        },
+        {
+          "id": "05-bottom-rails",
+          "file": "05-bottom-rails.png",
+          "source": "sillin-s2-curve__261-thickbox_default.jpg",
+          "angle": "Vista inferior cenital (raíles y etiqueta)",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 414
+          }
+        }
+      ]
+    },
+    "alien-corto": {
+      "status": "full-3d",
+      "finish": "matte",
+      "dimensionsMm": {
+        "width": 143,
+        "length": 245
+      },
+      "camera": null,
+      "views": [
+        {
+          "id": "01-3q-front-left",
+          "file": "01-3q-front-left.png",
+          "source": "alien_short_6218c9049b100.png",
+          "angle": "3/4 frontal-izquierdo elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 540
+          }
+        },
+        {
+          "id": "02-3q-low-left",
+          "file": "02-3q-low-left.png",
+          "source": "saddle-alien__282-thickbox_default.jpg",
+          "angle": "3/4 lateral-izquierdo bajo",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 449
+          }
+        },
+        {
+          "id": "03-profile-left",
+          "file": "03-profile-left.png",
+          "source": "saddle-alien__284-thickbox_default.jpg",
+          "angle": "Perfil lateral izquierdo",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 392
+          }
+        },
+        {
+          "id": "04-3q-rear-left",
+          "file": "04-3q-rear-left.png",
+          "source": "saddle-alien__285-thickbox_default.jpg",
+          "angle": "3/4 trasero-izquierdo elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 580
+          }
+        },
+        {
+          "id": "05-bottom-rails",
+          "file": "05-bottom-rails.png",
+          "source": "saddle-alien__286-thickbox_default.jpg",
+          "angle": "Vista inferior cenital (raíles y etiqueta)",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 522
+          }
+        }
+      ]
+    },
+    "alien": {
+      "status": "restricted-3d",
+      "finish": "matte",
+      "dimensionsMm": {
+        "width": 143,
+        "length": 270
+      },
+      "camera": {
+        "cameraOrbit": "35deg 65deg auto",
+        "minCameraOrbit": "auto 12deg auto",
+        "maxCameraOrbit": "auto 85deg auto"
+      },
+      "views": [
+        {
+          "id": "01-3q-front-left",
+          "file": "01-3q-front-left.png",
+          "source": "saddle-alien__89-thickbox_default.jpg",
+          "angle": "3/4 frontal-izquierdo elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 621
+          }
+        },
+        {
+          "id": "02-3q-rear-right",
+          "file": "02-3q-rear-right.png",
+          "source": "saddle-alien__91-thickbox_default.jpg",
+          "angle": "3/4 trasero-derecho elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 559
+          }
+        },
+        {
+          "id": "03-profile-right",
+          "file": "03-profile-right.png",
+          "source": "saddle-alien__88-thickbox_default.jpg",
+          "angle": "Perfil lateral derecho bajo",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 273
+          }
+        },
+        {
+          "id": "04-top",
+          "file": "04-top.png",
+          "source": "saddle-alien__90-thickbox_default.jpg",
+          "angle": "Vista superior cenital",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 454
+          }
+        }
+      ]
+    },
+    "scr": {
+      "status": "restricted-3d",
+      "finish": "matte",
+      "dimensionsMm": {
+        "width": 127,
+        "length": 240
+      },
+      "camera": {
+        "cameraOrbit": "35deg 65deg auto",
+        "minCameraOrbit": "auto 12deg auto",
+        "maxCameraOrbit": "auto 85deg auto"
+      },
+      "views": [
+        {
+          "id": "01-3q-rear-left",
+          "file": "01-3q-rear-left.png",
+          "source": "sillin-scr__294-thickbox_default.jpg",
+          "angle": "3/4 trasero-izquierdo elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 460
+          }
+        },
+        {
+          "id": "02-3q-front-left",
+          "file": "02-3q-front-left.png",
+          "source": "sillin-scr__297-thickbox_default.jpg",
+          "angle": "3/4 frontal-izquierdo elevado",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 355
+          }
+        },
+        {
+          "id": "03-profile-left",
+          "file": "03-profile-left.png",
+          "source": "sillin-scr__298-thickbox_default.jpg",
+          "angle": "Perfil lateral izquierdo",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 174
+          }
+        },
+        {
+          "id": "04-top",
+          "file": "04-top.png",
+          "source": "sillin-scr__295-thickbox_default.jpg",
+          "angle": "Vista superior cenital",
+          "subjectSizePx": {
+            "width": 860,
+            "height": 446
+          }
+        }
+      ]
+    }
+  }
+}

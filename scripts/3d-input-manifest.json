@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "canvasSize": 1024,
+  "targetFillRatio": 0.84,
+  "sourceDir": "exports/saevid-com-product-images/images",
+  "outputDir": "exports/3d-inputs",
+  "models": {
+    "delta": {
+      "status": "full-3d",
+      "finish": "matte",
+      "dimensionsMm": { "width": 140, "length": 240 },
+      "camera": null,
+      "views": [
+        {
+          "id": "01-3q-rear-right",
+          "source": "DELTA3.png",
+          "angle": "3/4 trasero-derecho elevado",
+          "mode": "rgba-shadow-strip",
+          "alphaMin": 205,
+          "rotateDeg": 0
+        },
+        {
+          "id": "02-3q-front-right",
+          "source": "DELTA2.png",
+          "angle": "3/4 frontal-derecho elevado",
+          "mode": "rgba-shadow-strip",
+          "alphaMin": 205,
+          "rotateDeg": 0
+        },
+        {
+          "id": "03-3q-front-left",
+          "source": "sillin-scr__169-thickbox_default.jpg",
+          "angle": "3/4 frontal-izquierdo elevado",
+          "mode": "studio-floodfill",
+          "rotateDeg": 0
+        },
+        {
+          "id": "04-profile-left",
+          "source": "sillin-scr__161-thickbox_default.jpg",
+          "angle": "Perfil lateral izquierdo",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[535, 742]],
+          "rotateDeg": 0
+        },
+        {
+          "id": "05-top",
+          "source": "sillin-scr__168-thickbox_default.jpg",
+          "angle": "Vista superior cenital",
+          "mode": "studio-floodfill",
+          "rotateDeg": 90
+        },
+        {
+          "id": "06-bottom-rails",
+          "source": "sillin-scr__165-thickbox_default.jpg",
+          "angle": "Vista inferior cenital (raíles y etiqueta)",
+          "mode": "studio-floodfill",
+          "rotateDeg": 90
+        }
+      ]
+    },
+    "s1-2": {
+      "status": "full-3d",
+      "finish": "gloss",
+      "dimensionsMm": { "width": 127, "length": 267 },
+      "camera": null,
+      "views": [
+        {
+          "id": "01-3q-rear-left",
+          "source": "s1.2_brillo_6246039037c4a.png",
+          "angle": "3/4 trasero-izquierdo elevado",
+          "mode": "rgba-shadow-strip",
+          "alphaMin": 205,
+          "rotateDeg": 0
+        },
+        {
+          "id": "02-3q-front-left",
+          "source": "s12-curve__123-thickbox_default.jpg",
+          "angle": "3/4 frontal-izquierdo elevado",
+          "mode": "studio-floodfill",
+          "shadowMinLum": 108,
+          "rotateDeg": 0
+        },
+        {
+          "id": "03-profile-left",
+          "source": "s12-curve__103-thickbox_default.jpg",
+          "angle": "Perfil lateral izquierdo",
+          "mode": "studio-floodfill",
+          "shadowMinLum": 145,
+          "rotateDeg": 0
+        },
+        {
+          "id": "04-top",
+          "source": "s12-curve__265-thickbox_default.jpg",
+          "angle": "Vista superior cenital",
+          "mode": "studio-floodfill",
+          "rotateDeg": 0
+        },
+        {
+          "id": "05-bottom-rails",
+          "source": "s12-curve__268-thickbox_default.jpg",
+          "angle": "Vista inferior cenital (raíles y etiqueta)",
+          "mode": "studio-floodfill",
+          "rotateDeg": 0
+        }
+      ]
+    },
+    "s2": {
+      "status": "full-3d",
+      "finish": "matte",
+      "dimensionsMm": { "width": 127, "length": 267 },
+      "camera": null,
+      "views": [
+        {
+          "id": "01-3q-rear-left",
+          "source": "s2_mate1_62460a15caade.png",
+          "angle": "3/4 trasero-izquierdo elevado",
+          "mode": "rgba-shadow-strip",
+          "alphaMin": 205,
+          "rotateDeg": 0
+        },
+        {
+          "id": "02-3q-rear-right",
+          "source": "sillin-s2-curve__253-thickbox_default.jpg",
+          "angle": "3/4 trasero-derecho elevado",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[426, 548]],
+          "rotateDeg": 0
+        },
+        {
+          "id": "03-profile-left",
+          "source": "sillin-s2-curve__258-thickbox_default.jpg",
+          "angle": "Perfil lateral izquierdo",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[502, 783]],
+          "shadowMinLum": 115,
+          "rotateDeg": 0
+        },
+        {
+          "id": "04-top",
+          "source": "sillin-s2-curve__255-thickbox_default.jpg",
+          "angle": "Vista superior cenital",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[480, 704]],
+          "holeThreshold": 125,
+          "rotateDeg": 180
+        },
+        {
+          "id": "05-bottom-rails",
+          "source": "sillin-s2-curve__261-thickbox_default.jpg",
+          "angle": "Vista inferior cenital (raíles y etiqueta)",
+          "mode": "studio-floodfill",
+          "rotateDeg": 180
+        }
+      ]
+    },
+    "alien-corto": {
+      "status": "full-3d",
+      "finish": "matte",
+      "dimensionsMm": { "width": 143, "length": 245 },
+      "camera": null,
+      "views": [
+        {
+          "id": "01-3q-front-left",
+          "source": "alien_short_6218c9049b100.png",
+          "angle": "3/4 frontal-izquierdo elevado",
+          "mode": "rgba-shadow-strip",
+          "alphaMin": 180,
+          "rotateDeg": 0
+        },
+        {
+          "id": "02-3q-low-left",
+          "source": "saddle-alien__282-thickbox_default.jpg",
+          "angle": "3/4 lateral-izquierdo bajo",
+          "mode": "studio-floodfill",
+          "rotateDeg": 0
+        },
+        {
+          "id": "03-profile-left",
+          "source": "saddle-alien__284-thickbox_default.jpg",
+          "angle": "Perfil lateral izquierdo",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[657, 633]],
+          "rotateDeg": 0
+        },
+        {
+          "id": "04-3q-rear-left",
+          "source": "saddle-alien__285-thickbox_default.jpg",
+          "angle": "3/4 trasero-izquierdo elevado",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[523, 565]],
+          "rotateDeg": 0
+        },
+        {
+          "id": "05-bottom-rails",
+          "source": "saddle-alien__286-thickbox_default.jpg",
+          "angle": "Vista inferior cenital (raíles y etiqueta)",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[450, 711]],
+          "holeThreshold": 140,
+          "rotateDeg": 180
+        }
+      ],
+      "referenceOnly": [
+        {
+          "id": "ref-decal-rear",
+          "source": "saddle-alien__287-thickbox_default.jpg",
+          "note": "Macro solo para validar tipografía y logo alien Short; excluir del lote multi-view geométrico"
+        }
+      ]
+    },
+    "alien": {
+      "status": "restricted-3d",
+      "finish": "matte",
+      "dimensionsMm": { "width": 143, "length": 270 },
+      "camera": {
+        "cameraOrbit": "35deg 65deg auto",
+        "minCameraOrbit": "auto 12deg auto",
+        "maxCameraOrbit": "auto 85deg auto"
+      },
+      "views": [
+        {
+          "id": "01-3q-front-left",
+          "source": "saddle-alien__89-thickbox_default.jpg",
+          "angle": "3/4 frontal-izquierdo elevado",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[549, 642]],
+          "rotateDeg": 0
+        },
+        {
+          "id": "02-3q-rear-right",
+          "source": "saddle-alien__91-thickbox_default.jpg",
+          "angle": "3/4 trasero-derecho elevado",
+          "mode": "studio-floodfill",
+          "shadowMinLum": 135,
+          "rotateDeg": 0
+        },
+        {
+          "id": "03-profile-right",
+          "source": "saddle-alien__88-thickbox_default.jpg",
+          "angle": "Perfil lateral derecho bajo",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[680, 805]],
+          "holeThreshold": 98,
+          "shadowMinLum": 115,
+          "rotateDeg": 0
+        },
+        {
+          "id": "04-top",
+          "source": "saddle-alien__90-thickbox_default.jpg",
+          "angle": "Vista superior cenital",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[639, 709], [920, 710]],
+          "holeThreshold": 68,
+          "shadowMinLum": 145,
+          "rotateDeg": 0
+        }
+      ]
+    },
+    "scr": {
+      "status": "restricted-3d",
+      "finish": "matte",
+      "dimensionsMm": { "width": 127, "length": 240 },
+      "camera": {
+        "cameraOrbit": "35deg 65deg auto",
+        "minCameraOrbit": "auto 12deg auto",
+        "maxCameraOrbit": "auto 85deg auto"
+      },
+      "views": [
+        {
+          "id": "01-3q-rear-left",
+          "source": "sillin-scr__294-thickbox_default.jpg",
+          "angle": "3/4 trasero-izquierdo elevado",
+          "mode": "studio-floodfill",
+          "rotateDeg": 0
+        },
+        {
+          "id": "02-3q-front-left",
+          "source": "sillin-scr__297-thickbox_default.jpg",
+          "angle": "3/4 frontal-izquierdo elevado",
+          "mode": "studio-floodfill",
+          "rotateDeg": 0
+        },
+        {
+          "id": "03-profile-left",
+          "source": "sillin-scr__298-thickbox_default.jpg",
+          "angle": "Perfil lateral izquierdo",
+          "mode": "studio-floodfill",
+          "holeSeeds": [[444, 766]],
+          "rotateDeg": 0
+        },
+        {
+          "id": "04-top",
+          "source": "sillin-scr__295-thickbox_default.jpg",
+          "angle": "Vista superior cenital",
+          "mode": "studio-floodfill",
+          "rotateDeg": 0
+        }
+      ]
+    }
+  }
+}

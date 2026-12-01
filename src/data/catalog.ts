@@ -14,6 +14,18 @@ export interface SaddleVariant {
   surchargeCents: number;
 }
 
+export interface SaddleModel3D {
+  enabled: boolean;
+  mode: "full-3d" | "restricted-3d";
+  src: string;
+  poster: string;
+  cameraOrbit?: string;
+  minCameraOrbit?: string;
+  maxCameraOrbit?: string;
+  fieldOfView?: string;
+  verified: boolean;
+}
+
 export interface SaddleModel {
   slug: string;
   name: string;
@@ -46,6 +58,7 @@ export interface SaddleModel {
   image: string;
   gallery?: string[];
   dimensionsImage?: string;
+  model3d?: SaddleModel3D;
   variants: SaddleVariant[];
 }
 
@@ -118,6 +131,17 @@ export const SADDLE_CATALOG: SaddleModel[] = [
       "/images/sillin-carbono-saevid-alien.png",
     ],
     dimensionsImage: "/images/dimensiones-sillin-saevid-alien.gif",
+    model3d: {
+      enabled: false,
+      mode: "restricted-3d",
+      src: "/models/sillin-carbono-saevid-alien.glb",
+      poster: "/images/sillin-carbono-saevid-alien-detalle.png",
+      cameraOrbit: "35deg 65deg auto",
+      minCameraOrbit: "auto 12deg auto",
+      maxCameraOrbit: "auto 85deg auto",
+      fieldOfView: "30deg",
+      verified: false,
+    },
     variants: STANDARD_VARIANTS("ALIEN"),
   },
   {
@@ -152,6 +176,15 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingLabelEn: "Alien Standard (270 mm)",
     image: "/images/sillin-carbono-saevid-alien-corto.png",
     dimensionsImage: "/images/dimensiones-sillin-saevid-alien-corto.gif",
+    model3d: {
+      enabled: false,
+      mode: "full-3d",
+      src: "/models/sillin-carbono-saevid-alien-corto.glb",
+      poster: "/images/sillin-carbono-saevid-alien-corto.png",
+      cameraOrbit: "35deg 65deg auto",
+      fieldOfView: "30deg",
+      verified: false,
+    },
     variants: STANDARD_VARIANTS("ALIENC"),
   },
   {
@@ -190,6 +223,15 @@ export const SADDLE_CATALOG: SaddleModel[] = [
       "/images/sillin-carbono-saevid-s1-2-rojo.png",
     ],
     dimensionsImage: "/images/dimensiones-sillin-saevid-s1-2.gif",
+    model3d: {
+      enabled: false,
+      mode: "full-3d",
+      src: "/models/sillin-carbono-saevid-s1-2.glb",
+      poster: "/images/sillin-carbono-saevid-s1-2.png",
+      cameraOrbit: "35deg 65deg auto",
+      fieldOfView: "30deg",
+      verified: false,
+    },
     variants: STANDARD_VARIANTS("S12"),
   },
   {
@@ -225,6 +267,7 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     image: "/images/sillin-carbono-saevid-s1-2-ancho-perfil.png",
     gallery: ["/images/sillin-carbono-saevid-s1-2-ancho.png"],
     dimensionsImage: "/images/dimensiones-sillin-saevid-s1-2.gif",
+    // gallery-only: cobertura fotográfica insuficiente para reconstrucción 3D fiel
     variants: STANDARD_VARIANTS("S12W"),
   },
   {
@@ -260,6 +303,15 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     image: "/images/sillin-carbono-saevid-s2.png",
     gallery: ["/images/sillin-carbono-saevid-s2-azul.png"],
     dimensionsImage: "/images/dimensiones-sillin-saevid-s1-2.gif",
+    model3d: {
+      enabled: false,
+      mode: "full-3d",
+      src: "/models/sillin-carbono-saevid-s2.glb",
+      poster: "/images/sillin-carbono-saevid-s2.png",
+      cameraOrbit: "35deg 65deg auto",
+      fieldOfView: "30deg",
+      verified: false,
+    },
     variants: STANDARD_VARIANTS("S2"),
   },
   {
@@ -294,6 +346,15 @@ export const SADDLE_CATALOG: SaddleModel[] = [
     siblingLabelEn: "SCR (60 g · 127 mm)",
     image: "/images/sillin-carbono-saevid-delta.png",
     gallery: ["/images/sillin-carbono-saevid-delta-detalle.png"],
+    model3d: {
+      enabled: false,
+      mode: "full-3d",
+      src: "/models/sillin-carbono-saevid-delta.glb",
+      poster: "/images/sillin-carbono-saevid-delta.png",
+      cameraOrbit: "35deg 65deg auto",
+      fieldOfView: "30deg",
+      verified: false,
+    },
     variants: STANDARD_VARIANTS("DELTA"),
   },
   {
@@ -331,6 +392,17 @@ export const SADDLE_CATALOG: SaddleModel[] = [
       "/images/sillin-carbono-saevid-scr-detalle.png",
     ],
     dimensionsImage: "/images/dimensiones-sillin-saevid-scr.gif",
+    model3d: {
+      enabled: false,
+      mode: "restricted-3d",
+      src: "/models/sillin-carbono-saevid-scr.glb",
+      poster: "/images/sillin-carbono-saevid-scr-perfil.png",
+      cameraOrbit: "35deg 65deg auto",
+      minCameraOrbit: "auto 12deg auto",
+      maxCameraOrbit: "auto 85deg auto",
+      fieldOfView: "30deg",
+      verified: false,
+    },
     variants: STANDARD_VARIANTS("SCR"),
   },
 ];
@@ -380,4 +452,10 @@ export function formatEuro(cents: number, locale: Locale = "es"): string {
 
 export function getSaddleBySlug(slug: string): SaddleModel | undefined {
   return SADDLE_CATALOG.find((item) => item.slug === slug);
+}
+
+export function isSaddle3DReady(saddle: SaddleModel): boolean {
+  return Boolean(
+    saddle.model3d?.enabled && saddle.model3d?.verified && saddle.model3d?.src,
+  );
 }

@@ -1,0 +1,233 @@
+---
+// @spec docs/15-guia-de-estilos/Estilo Componentes.md
+import type { Locale, SaddleModel } from "../data/catalog";
+
+export interface Props {
+  saddle: SaddleModel;
+  locale: Locale;
+}
+
+const { saddle, locale } = Astro.props;
+const model3d = saddle.model3d;
+if (!model3d || !model3d.enabled || !model3d.verified) {
+  throw new Error(
+    `SaddleViewer3D no debe renderizarse sin model3d.enabled && model3d.verified (${saddle.slug}).`,
+  );
+}
+
+const isEs = locale === "es";
+const isRestricted = model3d.mode === "restricted-3d";
+
+const viewerPayload = {
+  src: model3d.src,
+  poster: model3d.poster,
+  alt: isEs
+    ? `${saddle.name} — vista interactiva 3D real`
+    : `${saddle.name} — real interactive 3D view`,
+  mode: model3d.mode,
+  cameraOrbit: model3d.cameraOrbit ?? "35deg 65deg auto",
+  minCameraOrbit: model3d.minCameraOrbit ?? "",
+  maxCameraOrbit: model3d.maxCameraOrbit ?? "",
+  fieldOfView: model3d.fieldOfView ?? "30deg",
+  errWebgl: isEs
+    ? "Tu navegador no tiene WebGL activo; mostrando galería fotográfica."
+    : "WebGL is unavailable in your browser; showing photo gallery.",
+  errLoad: isEs
+    ? "No se pudo cargar el modelo 3D en este momento; mostrando galería fotográfica."
+    : "Could not load the 3D model right now; showing photo gallery.",
+};
+---
+
+<!-- Mismo contenedor aspect-[4/3] que la galería estándar para garantizar CLS = 0 -->
+<div
+  class="relative mx-auto flex aspect-[4/3] w-full max-w-[480px] items-center justify-center overflow-hidden rounded-[var(--radius-sm)] p-4"
+  style="background-color: var(--surface-bg);"
+>
+  <slot />
+
+  <div
+    id="pdp-3d-stage"
+    hidden
+    aria-hidden="true"
+    class="absolute inset-0 z-[3] flex items-center justify-center"
+    style="background-color: var(--surface-bg);"
+  >
+    <div
+      id="pdp-3d-mount"
+      class="h-full w-full"
+      aria-label={viewerPayload.alt}
+    />
+
+    <div
+      id="pdp-3d-loading"
+      class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs"
+      style="background-color: rgba(8, 8, 8, 0.72); color: var(--text-secondary); font-family: var(--font-mono);"
+    >
+      <span>{isEs ? "Cargando modelo 3D…" : "Loading 3D model…"}</span>
+    </div>
+
+    <p
+      id="pdp-3d-hint"
+      hidden
+      class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[var(--radius-sm)] border px-3 py-1.5 text-[11px] transition-opacity duration-200"
+      style="background-color: rgba(14, 14, 14, 0.88); border-color: var(--border-default); color: var(--text-secondary); font-family: var(--font-mono);"
+    >
+      {isEs ? "Arrastra para girar · Pellizca para zoom" : "Drag to rotate · Pinch to zoom"}
+    </p>
+  </div>
+</div>
+
+<!-- Barra discreta de control 3D / Galería (nunca encima de la fotografía) -->
+<div
+  id="pdp-3d-controls"
+  class="mx-auto mt-3 flex max-w-[480px] flex-wrap items-center justify-between gap-2"
+  data-viewer={JSON.stringify(viewerPayload)}
+>
+  <div class="flex flex-wrap items-center gap-2">
+    <button
+      type="button"
+      id="pdp-3d-open"
+      class="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-sm)] border px-3.5 text-xs font-semibold transition-colors hover:border-[#f5f5f5]"
+      style="background-color: var(--surface-elevated); border-color: var(--border-strong); color: var(--text-primary);"
+      aria-expanded="false"
+      aria-controls="pdp-3d-stage"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" />
+        <path d="M3 7l9 5 9-5M12 22V12" />
+      </svg>
+      <span>{isEs ? "Ver en 3D" : "View in 3D"}</span>
+    </button>
+
+    <button
+      type="button"
+      id="pdp-3d-close"
+      hidden
+      class="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-sm)] border px-3.5 text-xs font-semibold transition-colors hover:border-[#f5f5f5]"
+      style="background-color: var(--surface-elevated); border-color: var(--text-primary); color: var(--text-primary);"
+    >
+      <span>{isEs ? "Volver a las fotos" : "Back to photos"}</span>
+    </button>
+  </div>
+
+  <span
+    class="text-[11px]"
+    style="font-family: var(--font-mono); color: var(--text-muted);"
+  >
+    {
+      isRestricted
+        ? isEs
+          ? "Órbita superior y lateral real"
+          : "Real top & side orbit"
+        : isEs
+          ? "Vista 360° real"
+          : "Real 360° view"
+    }
+  </span>
+</div>
+
+<p
+  id="pdp-3d-status"
+  class="mx-auto mt-2 max-w-[480px] text-left text-xs"
+  style="color: var(--text-secondary);"
+  role="status"
+  aria-live="polite"
+/>
+
+<script>
+  (() => {
+    const controls = document.getElementById("pdp-3d-controls");
+    const openBtn = document.getElementById("pdp-3d-open");
+    const closeBtn = document.getElementById("pdp-3d-close");
+    const stage = document.getElementById("pdp-3d-stage");
+    const mount = document.getElementById("pdp-3d-mount");
+    const loadingEl = document.getElementById("pdp-3d-loading");
+    const hintEl = document.getElementById("pdp-3d-hint");
+    const statusEl = document.getElementById("pdp-3d-status");
+    const mainImg = document.getElementById("pdp-main-img");
+
+    if (!controls || !openBtn || !closeBtn || !stage || !mount) return;
+    const raw = controls.getAttribute("data-viewer");
+    if (!raw) return;
+    const cfg = JSON.parse(raw);
+
+    let mounted = false;
+    let loadingInFlight = false;
+
+    function showGallery(msg = "") {
+      stage?.setAttribute("hidden", "");
+      stage?.setAttribute("aria-hidden", "true");
+      mainImg?.classList.remove("invisible");
+      openBtn?.removeAttribute("hidden");
+      openBtn?.setAttribute("aria-expanded", "false");
+      closeBtn?.setAttribute("hidden", "");
+      if (statusEl) statusEl.textContent = msg;
+    }
+
+    async function show3D() {
+      if (loadingInFlight || !mount) return;
+      if (statusEl) statusEl.textContent = "";
+      stage?.removeAttribute("hidden");
+      stage?.setAttribute("aria-hidden", "false");
+      mainImg?.classList.add("invisible");
+      openBtn?.setAttribute("hidden", "");
+      openBtn?.setAttribute("aria-expanded", "true");
+      closeBtn?.removeAttribute("hidden");
+
+      if (mounted) return;
+      loadingInFlight = true;
+      loadingEl?.removeAttribute("hidden");
+
+      try {
+        const { mountSaddleViewer3D } = await import("../scripts/saddle-viewer-3d");
+        const viewer = await mountSaddleViewer3D({
+          mountEl: mount,
+          src: cfg.src,
+          poster: cfg.poster,
+          alt: cfg.alt,
+          mode: cfg.mode,
+          cameraOrbit: cfg.cameraOrbit,
+          minCameraOrbit: cfg.minCameraOrbit || undefined,
+          maxCameraOrbit: cfg.maxCameraOrbit || undefined,
+          fieldOfView: cfg.fieldOfView,
+          onLoaded: () => {
+            loadingEl?.setAttribute("hidden", "");
+            hintEl?.removeAttribute("hidden");
+          },
+          onInteracted: () => {
+            if (hintEl) {
+              hintEl.style.opacity = "0";
+              window.setTimeout(() => hintEl.setAttribute("hidden", ""), 200);
+            }
+          },
+          onError: (reason) => {
+            loadingEl?.setAttribute("hidden", "");
+            mounted = false;
+            showGallery(reason === "webgl-unsupported" ? cfg.errWebgl : cfg.errLoad);
+          },
+        });
+        if (viewer) {
+          mounted = true;
+        }
+      } catch {
+        loadingEl?.setAttribute("hidden", "");
+        showGallery(cfg.errLoad);
+      } finally {
+        loadingInFlight = false;
+      }
+    }
+
+    openBtn.addEventListener("click", () => {
+      void show3D();
+    });
+    closeBtn.addEventListener("click", () => {
+      showGallery();
+      openBtn.focus();
+    });
+    window.addEventListener("saevid:show-gallery", () => {
+      if (stage && !stage.hasAttribute("hidden")) {
+        showGallery();
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "policy": "Zero-Invention: ningún modelo pasa a production (enabled && verified) sin superar los 4 checks visuales y el gate técnico (< 2 MB ideal, <= 3 MB máx.).",
+  "criteria": [
+    "silhouette_match: Silueta lateral y superior coinciden con las fotos reales (sin abombar ni aplanar la carcasa).",
+    "rails_integrity: Los raíles mantienen grosor uniforme, sin roturas, fusiones ni artefactos flotantes.",
+    "cutout_and_edges: El canal prostático / recorte (si existe) y los bordes están limpios y fieles.",
+    "surface_and_logos: Acabado superficial (rugosidad/reflejo del carbono o tapizado) y gráficos/logos no aparecen deformados ni borrosos."
+  ],
+  "models": {
+    "delta": {
+      "targetMode": "full-3d",
+      "status": "pending-generation",
+      "checks": {
+        "silhouette_match": false,
+        "rails_integrity": false,
+        "cutout_and_edges": false,
+        "surface_and_logos": false
+      },
+      "optimizedBytes": null,
+      "notes": "Lote de 6 vistas limpias listo en exports/3d-inputs/delta/"
+    },
+    "s1-2": {
+      "targetMode": "full-3d",
+      "status": "pending-generation",
+      "checks": {
+        "silhouette_match": false,
+        "rails_integrity": false,
+        "cutout_and_edges": false,
+        "surface_and_logos": false
+      },
+      "optimizedBytes": null,
+      "notes": "Lote de 5 vistas brillo listo en exports/3d-inputs/s1-2/"
+    },
+    "s2": {
+      "targetMode": "full-3d",
+      "status": "pending-generation",
+      "checks": {
+        "silhouette_match": false,
+        "rails_integrity": false,
+        "cutout_and_edges": false,
+        "surface_and_logos": false
+      },
+      "optimizedBytes": null,
+      "notes": "Lote de 5 vistas mate (canal abierto real) listo en exports/3d-inputs/s2/"
+    },
+    "alien-corto": {
+      "targetMode": "full-3d",
+      "status": "pending-generation",
+      "checks": {
+        "silhouette_match": false,
+        "rails_integrity": false,
+        "cutout_and_edges": false,
+        "surface_and_logos": false
+      },
+      "optimizedBytes": null,
+      "notes": "Lote de 5 vistas + ref. logo 287 listo en exports/3d-inputs/alien-corto/"
+    },
+    "alien": {
+      "targetMode": "restricted-3d",
+      "status": "pending-generation",
+      "checks": {
+        "silhouette_match": false,
+        "rails_integrity": false,
+        "cutout_and_edges": false,
+        "surface_and_logos": false
+      },
+      "optimizedBytes": null,
+      "notes": "Lote de 4 vistas superiores/laterales listo en exports/3d-inputs/alien/ (órbita inferior bloqueada)"
+    },
+    "scr": {
+      "targetMode": "restricted-3d",
+      "status": "pending-generation",
+      "checks": {
+        "silhouette_match": false,
+        "rails_integrity": false,
+        "cutout_and_edges": false,
+        "surface_and_logos": false
+      },
+      "optimizedBytes": null,
+      "notes": "Lote de 4 vistas superiores/laterales listo en exports/3d-inputs/scr/ (órbita inferior bloqueada)"
+    },
+    "s1-2-ancho": {
+      "targetMode": "gallery-only",
+      "status": "rejected",
+      "checks": {
+        "silhouette_match": false,
+        "rails_integrity": false,
+        "cutout_and_edges": false,
+        "surface_and_logos": false
+      },
+      "optimizedBytes": null,
+      "notes": "Descartado en Fase 1: solo 2 vistas oblicuas limpias con badges 143 mm y sin perfil, superior ni base/raíles."
+    }
+  }
+}

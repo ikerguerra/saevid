@@ -19,6 +19,7 @@
       "!!.agents",
       "!!.agent",
       "!!docs",
+      "!!public/vendor",
       "!!package-lock.json"
     ]
   },

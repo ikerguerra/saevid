@@ -5,11 +5,13 @@ import {
   COMMON_SADDLE_FAQS,
   formatEuro,
   getSaddleBySlug,
+  isSaddle3DReady,
   type Locale,
   SADDLE_CATALOG,
   type SaddleModel,
 } from "../data/catalog";
 import { getCatalogBasePath, getCustomStudioUrl, getSaddleUrl } from "../i18n/ui";
+import SaddleViewer3D from "./SaddleViewer3D.astro";
 
 export interface Props {
   saddle: SaddleModel;
@@ -18,6 +20,7 @@ export interface Props {
 
 const { saddle, locale } = Astro.props;
 const isEs = locale === "es";
+const has3D = isSaddle3DReady(saddle);
 const sibling = saddle.siblingSlug ? getSaddleBySlug(saddle.siblingSlug) : undefined;
 const customUrl = getCustomStudioUrl(locale, { modelo: saddle.slug, acabado: "matte" });
 const galleryImages = [
@@ -52,20 +55,37 @@ const galleryImages = [
     </nav>
 
     <div class="grid items-start gap-10 lg:grid-cols-2">
-      <!-- Galería con botones accesibles -->
+      <!-- Galería con botones accesibles y visor 3D condicional bajo demanda -->
       <div class="text-center">
-        <div class="mx-auto flex aspect-[4/3] w-full max-w-[480px] items-center justify-center overflow-hidden rounded-[var(--radius-sm)] p-4" style="background-color: var(--surface-bg);">
-          <img
-            id="pdp-main-img"
-            src={saddle.image}
-            alt={`${saddle.name} — ${isEs ? saddle.subtitleEs : saddle.subtitleEn}`}
-            width="1200"
-            height="900"
-            loading="eager"
-            decoding="async"
-            class="h-full w-full object-contain"
-          />
-        </div>
+        {
+          has3D ? (
+            <SaddleViewer3D saddle={saddle} locale={locale}>
+              <img
+                id="pdp-main-img"
+                src={saddle.image}
+                alt={`${saddle.name} — ${isEs ? saddle.subtitleEs : saddle.subtitleEn}`}
+                width="1200"
+                height="900"
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-contain"
+              />
+            </SaddleViewer3D>
+          ) : (
+            <div class="mx-auto flex aspect-[4/3] w-full max-w-[480px] items-center justify-center overflow-hidden rounded-[var(--radius-sm)] p-4" style="background-color: var(--surface-bg);">
+              <img
+                id="pdp-main-img"
+                src={saddle.image}
+                alt={`${saddle.name} — ${isEs ? saddle.subtitleEs : saddle.subtitleEn}`}
+                width="1200"
+                height="900"
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-contain"
+              />
+            </div>
+          )
+        }
         <div class="mt-4 grid grid-cols-4 gap-3" role="group" aria-label={isEs ? "Vistas del producto" : "Product views"}>
           {
             galleryImages.map((item, idx) => (
@@ -406,6 +426,7 @@ const galleryImages = [
     const thumbs = [...document.querySelectorAll(".pdp-thumb")];
     for (const thumb of thumbs) {
       thumb.addEventListener("click", () => {
+        window.dispatchEvent(new CustomEvent("saevid:show-gallery"));
         const nextSrc = thumb.getAttribute("data-src");
         if (mainImg && nextSrc) mainImg.setAttribute("src", nextSrc);
         for (const t of thumbs) {
