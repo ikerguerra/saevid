@@ -73,6 +73,9 @@ def parse_args() -> argparse.Namespace:
 
 
 def load_trellis_pipeline(primary_repo: str):
+    import traceback
+    from huggingface_hub import snapshot_download  # type: ignore
+    from trellis import models as trellis_models  # type: ignore
     from trellis.pipelines import TrellisImageTo3DPipeline  # type: ignore
 
     candidates = [primary_repo]
@@ -80,16 +83,42 @@ def load_trellis_pipeline(primary_repo: str):
         if fallback not in candidates:
             candidates.append(fallback)
 
-    last_err: Exception | None = None
-    for repo_id in candidates:
+    orig_from_pretrained = trellis_models.from_pretrained
+    real_errors: dict[str, Exception] = {}
+
+    def _safe_model_from_pretrained(path: str, **kwargs):
+        if path in real_errors:
+            raise real_errors[path]
         try:
-            print(f"[trellis] Cargando checkpoint '{repo_id}'...")
-            pipe = TrellisImageTo3DPipeline.from_pretrained(repo_id)
-            pipe.cuda()
-            return pipe
-        except Exception as err:  # noqa: BLE001
-            print(f"[trellis] Aviso cargando '{repo_id}': {err}")
-            last_err = err
+            return orig_from_pretrained(path, **kwargs)
+        except Exception as exc:  # noqa: BLE001
+            rel_key = f"ckpts/{path.split('ckpts/', 1)[1]}" if "ckpts/" in path else path
+            real_errors[rel_key] = exc
+            print(f"[trellis] Error real cargando '{path}': {exc}", flush=True)
+            traceback.print_exc()
+            raise
+
+    last_err: Exception | None = None
+    trellis_models.from_pretrained = _safe_model_from_pretrained
+    try:
+        for repo_id in candidates:
+            real_errors.clear()
+            try:
+                print(f"[trellis] Descargando/verificando snapshot de '{repo_id}'...", flush=True)
+                try:
+                    source_path = snapshot_download(repo_id)
+                except Exception as snap_err:  # noqa: BLE001
+                    print(f"[trellis] Aviso en snapshot_download('{repo_id}'): {snap_err}", flush=True)
+                    source_path = repo_id
+                print(f"[trellis] Cargando checkpoint '{repo_id}'...", flush=True)
+                pipe = TrellisImageTo3DPipeline.from_pretrained(source_path)
+                pipe.cuda()
+                return pipe
+            except Exception as err:  # noqa: BLE001
+                print(f"[trellis] Aviso cargando '{repo_id}': {err}", flush=True)
+                last_err = err
+    finally:
+        trellis_models.from_pretrained = orig_from_pretrained
     raise RuntimeError(f"No se pudo cargar ningún checkpoint de TRELLIS: {last_err}")
 
 
@@ -97,6 +126,16 @@ def main() -> None:
     import torch  # type: ignore
     from PIL import Image
     from trellis.utils import postprocessing_utils  # type: ignore
+
+    if not torch.cuda.is_available():
+        raise RuntimeError(
+            "No se detectó GPU NVIDIA / driver CUDA en PyTorch (torch.cuda.is_available() == False). "
+            "En Google Colab ve a 'Entorno de ejecución → Cambiar tipo de entorno de ejecución', "
+            "selecciona GPU L4 (24 GB) o A100 (40 GB) y vuelve a ejecutar."
+        )
+    gpu_name = torch.cuda.get_device_name(0)
+    vram_gb = torch.cuda.get_device_properties(0).total_memory / (1024 ** 3)
+    print(f"[trellis] GPU activa: {gpu_name} ({vram_gb:.1f} GB VRAM, CUDA {torch.version.cuda})")
 
     args = parse_args()
     manifest_path = Path(args.manifest).resolve()
