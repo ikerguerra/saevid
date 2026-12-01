@@ -147,13 +147,13 @@ const catalogPayload = SADDLE_CATALOG.map((s) => ({
             data-cutout={saddle.prostaticCutout ? "yes" : "no"}
             data-width={String(saddle.widthMm)}
           >
-            <div class="mb-3 flex h-[130px] w-full items-center justify-center">
+            <div class="mx-auto mb-3 flex aspect-[4/3] w-full max-w-[208px] items-center justify-center overflow-hidden">
               <img
                 src={saddle.image}
                 alt={saddle.name}
-                width="220"
-                height="118"
-                class="max-h-[118px] w-auto object-contain"
+                width="1200"
+                height="900"
+                class="h-full w-full object-contain"
               />
             </div>
             <div class="mb-3 flex gap-1.5" aria-hidden="true">

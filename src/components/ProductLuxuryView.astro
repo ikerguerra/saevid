@@ -54,16 +54,16 @@ const galleryImages = [
     <div class="grid items-start gap-10 lg:grid-cols-2">
       <!-- Galería con botones accesibles -->
       <div class="text-center">
-        <div class="flex min-h-[260px] items-center justify-center rounded-[var(--radius-sm)] p-4" style="background-color: var(--surface-bg);">
+        <div class="mx-auto flex aspect-[4/3] w-full max-w-[480px] items-center justify-center overflow-hidden rounded-[var(--radius-sm)] p-4" style="background-color: var(--surface-bg);">
           <img
             id="pdp-main-img"
             src={saddle.image}
             alt={`${saddle.name} — ${isEs ? saddle.subtitleEs : saddle.subtitleEn}`}
-            width="640"
-            height="342"
+            width="1200"
+            height="900"
             loading="eager"
             decoding="async"
-            class="max-h-[280px] w-auto object-contain"
+            class="h-full w-full object-contain"
           />
         </div>
         <div class="mt-4 grid grid-cols-4 gap-3" role="group" aria-label={isEs ? "Vistas del producto" : "Product views"}>
@@ -71,13 +71,13 @@ const galleryImages = [
             galleryImages.map((item, idx) => (
               <button
                 type="button"
-                class="pdp-thumb flex h-[62px] items-center justify-center rounded-[var(--radius-sm)] border p-1"
+                class="pdp-thumb flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border p-1.5"
                 style={`background-color: var(--surface-elevated); border-color: ${idx === 0 ? "var(--text-primary)" : "var(--border-default)"};`}
                 aria-pressed={idx === 0 ? "true" : "false"}
                 aria-label={item.label}
                 data-src={item.src}
               >
-                <img src={item.src} alt="" width="80" height="44" class="h-full w-full object-contain" />
+                <img src={item.src} alt="" width="160" height="120" class="h-full w-full object-contain" />
               </button>
             ))
           }
@@ -248,9 +248,9 @@ const galleryImages = [
         <img
           src={saddle.gallery?.[0] ?? saddle.image}
           alt={isEs ? `Perfil de carbono del ${saddle.name}` : `${saddle.name} carbon profile`}
-          width="520"
-          height="278"
-          class="mx-auto max-h-[280px] w-auto object-contain"
+          width="1200"
+          height="900"
+          class="mx-auto aspect-[4/3] w-full max-w-[420px] object-contain"
         />
       </div>
     </div>

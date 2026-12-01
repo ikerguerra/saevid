@@ -166,7 +166,7 @@ const catalogHref = getCatalogBasePath(locale);
 
         li.innerHTML = `
           <div class="flex items-center gap-4">
-            <img src="${model.image}" alt="${model.name}" width="72" height="40" class="h-10 w-18 object-contain" />
+            <img src="${model.image}" alt="${model.name}" width="80" height="60" class="aspect-[4/3] h-14 w-[75px] shrink-0 object-contain" />
             <div>
               <p class="text-sm font-bold" style="color: var(--text-primary);">${model.name}</p>
               <p class="text-xs" style="color: var(--text-secondary);">${finishText} · ${api.formatEur(model.priceCents)}</p>
