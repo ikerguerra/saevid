@@ -24,18 +24,18 @@ const switchHref = translatePath(Astro.url.pathname, targetLocale);
 ---
 
 <header
-  class="w-full border-b"
-  style="background-color: var(--surface-bg); border-color: var(--border-subtle);"
+  class="sticky top-0 z-40 w-full border-b backdrop-blur-md"
+  style="background-color: var(--surface-glass); border-color: var(--border-subtle);"
 >
-  <div class="mx-auto max-w-[1240px] px-4 py-3 sm:px-6">
-    <div class="flex flex-wrap items-center justify-between gap-4">
+  <div class="mx-auto max-w-[1240px] px-3 py-2.5 sm:px-6 sm:py-3">
+    <div class="flex items-center justify-between gap-2 sm:gap-4">
       <a
         href={prefix}
-        class="inline-flex min-h-[44px] items-center gap-2.5 text-lg font-bold tracking-[0.06em] no-underline"
+        class="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-base font-bold tracking-[0.06em] no-underline sm:gap-2.5 sm:text-lg"
         style="font-family: var(--font-display); color: var(--text-primary);"
       >
         <span
-          class="inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold tracking-normal"
+          class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold tracking-normal"
           style="background-color: var(--text-primary); color: var(--surface-bg);"
           aria-hidden="true"
         >
@@ -46,43 +46,43 @@ const switchHref = translatePath(Astro.url.pathname, targetLocale);
 
       <nav
         aria-label={t.navAria}
-        class="flex flex-wrap items-center gap-1 sm:gap-4"
+        class="hidden items-center gap-4 lg:flex"
       >
         <a
           href={catalogPath}
-          class="inline-flex min-h-[44px] items-center px-2.5 text-xs font-medium no-underline transition-colors hover:text-[#f5f5f5]"
+          class="inline-flex min-h-[44px] items-center whitespace-nowrap px-2.5 text-xs font-medium no-underline transition-colors hover:text-[#f5f5f5]"
           style="color: var(--text-secondary);"
         >
           {t.nav.saddles}
         </a>
         <a
           href={`${catalogPath}#saddle-finder`}
-          class="inline-flex min-h-[44px] items-center px-2.5 text-xs font-medium no-underline transition-colors hover:text-[#f5f5f5]"
+          class="inline-flex min-h-[44px] items-center whitespace-nowrap px-2.5 text-xs font-medium no-underline transition-colors hover:text-[#f5f5f5]"
           style="color: var(--text-secondary);"
         >
           {t.nav.comparator}
         </a>
         <a
           href={`${catalogPath}#comparador-siluetas`}
-          class="inline-flex min-h-[44px] items-center px-2.5 text-xs font-medium no-underline transition-colors hover:text-[#f5f5f5]"
+          class="inline-flex min-h-[44px] items-center whitespace-nowrap px-2.5 text-xs font-medium no-underline transition-colors hover:text-[#f5f5f5]"
           style="color: var(--text-secondary);"
         >
           {t.nav.roadMtb}
         </a>
         <a
           href={customPath}
-          class="inline-flex min-h-[44px] items-center px-2.5 text-xs font-medium no-underline transition-colors hover:text-[#f5f5f5]"
+          class="inline-flex min-h-[44px] items-center whitespace-nowrap px-2.5 text-xs font-medium no-underline transition-colors hover:text-[#f5f5f5]"
           style="color: var(--text-secondary);"
         >
           {t.nav.custom}
         </a>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
         <a
           href={switchHref}
           title={t.header.switchLangLabel}
-          class="inline-flex min-h-[44px] items-center rounded border px-3 text-xs font-medium no-underline"
+          class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-[var(--radius-sm)] border px-2 text-[11px] font-medium no-underline sm:px-3 sm:text-xs"
           style="font-family: var(--font-mono); border-color: var(--border-default); color: var(--text-secondary);"
         >
           <span>{locale.toUpperCase()} → {targetLocale.toUpperCase()}</span>
@@ -92,11 +92,11 @@ const switchHref = translatePath(Astro.url.pathname, targetLocale);
         <button
           type="button"
           id="header-cart-btn"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-sm)] border px-3 text-xs font-semibold"
+          class="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-sm)] border px-2 text-[11px] font-semibold sm:gap-2 sm:px-3 sm:text-xs"
           style="background-color: var(--surface-elevated); border-color: var(--border-default); color: var(--text-primary); font-family: var(--font-mono);"
         >
           <span class="sr-only">{t.header.cartLabel}: </span>
-          <span id="header-cart-total">{locale === "es" ? "0,00 €" : "€0.00"}</span>
+          <span id="header-cart-total" class="hidden min-[360px]:inline">{locale === "es" ? "0,00 €" : "€0.00"}</span>
           <span
             id="header-cart-count"
             class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 text-[11px] font-bold"
@@ -105,7 +105,132 @@ const switchHref = translatePath(Astro.url.pathname, targetLocale);
             0
           </span>
         </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label={locale === "es" ? "Abrir menú de navegación" : "Open navigation menu"}
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-sm)] border transition-colors hover:border-[#4a4a4a] lg:hidden"
+          style="background-color: var(--surface-elevated); border-color: var(--border-default); color: var(--text-primary);"
+        >
+          <svg
+            id="mobile-menu-icon-open"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg
+            id="mobile-menu-icon-close"
+            class="hidden"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="6" y1="18" x2="18" y2="6" />
+          </svg>
+        </button>
       </div>
     </div>
   </div>
+
+  <div
+    id="mobile-nav-panel"
+    hidden
+    class="border-t lg:hidden"
+    style="background-color: var(--surface-elevated); border-color: var(--border-subtle);"
+  >
+    <nav
+      aria-label={locale === "es" ? "Navegación móvil" : "Mobile navigation"}
+      class="mx-auto flex max-w-[1240px] flex-col px-3 py-2 sm:px-6"
+    >
+      <a
+        href={catalogPath}
+        class="mobile-nav-link flex min-h-[44px] w-full items-center justify-between border-b px-2 text-sm font-medium no-underline transition-colors hover:text-[#f5f5f5]"
+        style="border-color: var(--border-subtle); color: var(--text-primary);"
+      >
+        <span>{t.nav.saddles}</span>
+        <span aria-hidden="true" style="color: var(--text-muted);">›</span>
+      </a>
+      <a
+        href={`${catalogPath}#saddle-finder`}
+        class="mobile-nav-link flex min-h-[44px] w-full items-center justify-between border-b px-2 text-sm font-medium no-underline transition-colors hover:text-[#f5f5f5]"
+        style="border-color: var(--border-subtle); color: var(--text-primary);"
+      >
+        <span>{t.nav.comparator}</span>
+        <span aria-hidden="true" style="color: var(--text-muted);">›</span>
+      </a>
+      <a
+        href={`${catalogPath}#comparador-siluetas`}
+        class="mobile-nav-link flex min-h-[44px] w-full items-center justify-between border-b px-2 text-sm font-medium no-underline transition-colors hover:text-[#f5f5f5]"
+        style="border-color: var(--border-subtle); color: var(--text-primary);"
+      >
+        <span>{t.nav.roadMtb}</span>
+        <span aria-hidden="true" style="color: var(--text-muted);">›</span>
+      </a>
+      <a
+        href={customPath}
+        class="mobile-nav-link flex min-h-[44px] w-full items-center justify-between px-2 text-sm font-medium no-underline transition-colors hover:text-[#f5f5f5]"
+        style="color: var(--text-primary);"
+      >
+        <span>{t.nav.custom}</span>
+        <span aria-hidden="true" style="color: var(--text-muted);">›</span>
+      </a>
+    </nav>
+  </div>
 </header>
+
+<script is:inline define:vars={{ openLabel: locale === "es" ? "Abrir menú de navegación" : "Open navigation menu", closeLabel: locale === "es" ? "Cerrar menú de navegación" : "Close navigation menu" }}>
+  (() => {
+    const btn = document.getElementById("mobile-menu-btn");
+    const panel = document.getElementById("mobile-nav-panel");
+    const iconOpen = document.getElementById("mobile-menu-icon-open");
+    const iconClose = document.getElementById("mobile-menu-icon-close");
+    if (!btn || !panel) return;
+
+    function setOpen(nextOpen) {
+      panel.hidden = !nextOpen;
+      btn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+      btn.setAttribute("aria-label", nextOpen ? closeLabel : openLabel);
+      iconOpen?.classList.toggle("hidden", nextOpen);
+      iconClose?.classList.toggle("hidden", !nextOpen);
+    }
+
+    btn.addEventListener("click", () => {
+      setOpen(panel.hidden);
+    });
+
+    for (const link of panel.querySelectorAll(".mobile-nav-link")) {
+      link.addEventListener("click", () => setOpen(false));
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024 && !panel.hidden) {
+        setOpen(false);
+      }
+    });
+  })();
+</script>
