@@ -3,6 +3,7 @@
 // @spec docs/09-modelo-de-datos/entidades/SolicitudCustom.md
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import type { CouponRecord } from "./pricing";
 
@@ -79,7 +80,11 @@ interface StoreState {
   orders: OrderRecord[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), ".data");
+const DATA_DIR = process.env.SAEVID_DATA_DIR
+  ? path.resolve(process.env.SAEVID_DATA_DIR)
+  : process.env.VERCEL
+    ? path.join(os.tmpdir(), "saevid-data")
+    : path.resolve(process.cwd(), ".data");
 const STORE_PATH = path.join(DATA_DIR, "saevid-store.json");
 const UPLOADS_DIR = path.join(DATA_DIR, "custom-uploads");
 
