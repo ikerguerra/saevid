@@ -111,6 +111,31 @@ Opciones útiles:
 | `scripts/render-3d-review.mjs` | Hoja comparativa local Playwright (`fotos reales vs 6 renders GLB`) | 0 € |
 | `scripts/activate-3d-model.mjs` | Gate que impide activar `model3d` sin checklist + validación técnica | 0 € |
 | `scripts/sync-3d-decoders.mjs` | Copia decodificadores Draco y Meshopt propios en `public/vendor/` (CSP `self`) | 0 € |
+| `scripts/build-delta-prototype.mjs` | Reconstructor paramétrico + proyección fotográfica de prueba (`Saevid Delta`) | 0 € |
 | `src/components/SaddleViewer3D.astro` | UI del visor (`CLS = 0`, carga bajo demanda, degradación elegante) | 0 € |
 | `src/scripts/saddle-viewer-3d.ts` | Importación diferida de `@google/model-viewer` y control WebGL/accesibilidad | 0 € |
 | `exports/3d-validation/checklist.json` | Registro vivo de aceptación visual y pesos por modelo | 0 € |
+| `exports/3d-validation/reviews/*.png` | Hojas comparativas de auditoría visual generadas | 0 € |
+
+---
+
+## Auditoría inicial de catálogo (diciembre 2026)
+
+1. En la evaluación inicial estricta sobre los 6 crudos neuronales de `microsoft/TRELLIS` Multi-View, ningún `.glb` superó los 4 checks visuales por roturas de raíles finos (`7 mm`), deformación de tipografías (`|DECT` en lugar de `DELTA`) o geometría inferior inventada.
+2. Posteriormente, bajo autorización expresa para disponer de **un primer modelo 3D real de prueba**, se generó `delta-prototype.glb` con [`scripts/build-delta-prototype.mjs`](../scripts/build-delta-prototype.mjs) combinando curvas ortogonales reales (`240 × 140 mm`, raíles `7 × 8,5 mm`) y proyección fotográfica directa (`05-top.png`, `06-bottom-rails.png` y logo `saevid` de `01-3q-rear-right.png`), optimizado en [`public/models/sillin-carbono-saevid-delta.glb`](../public/models/sillin-carbono-saevid-delta.glb) (**`0,18 MB`**, `Meshopt` + `WebP <= 2048 px`):
+
+| Sillín | Modo objetivo | Peso crudo → optimizado | Estado final web | Detalle del Gate visual |
+|---|---|---|---|---|
+| **Saevid Delta** | `full-3d` | `0,95 MB` → `0,18 MB` | **`full-3d` activo (Prototipo)** | Aprobado con silueta `141×51×240 mm`, raíles `7×8,5 mm` continuos, `DELTA`, `saevid` trasero y etiqueta azul (`reviews/delta-review.png`). |
+| **Saevid S1.2** | `full-3d` | `1,21 MB` → `0,08 MB` *(crudo rechazado)* | **`gallery-only`** | Raíles rotos/truncados flotando sin anclaje delantero; gráfico `SAEViD S1.2` ilegible (`reviews/s1-2-review.png`). |
+| **Saevid S2** | `full-3d` | `1,23 MB` → `0,09 MB` *(crudo rechazado)* | **`gallery-only`** | Anchura ensanchada (`151` vs `127 mm`, `+19 %`), membrana gris fundida bajo los raíles y rotulación `Saevid` empastada (`reviews/s2-review.png`). |
+| **Saevid Alien Corto** | `full-3d` | `1,28 MB` → `0,11 MB` *(crudo rechazado)* | **`gallery-only`** | Raíles delanteros cortados al aire, placa gris inventada bajo puente trasero y emblema borroso (`reviews/alien-corto-review.png`). |
+| **Saevid Alien** | `restricted-3d` | `1,25 MB` → `0,11 MB` *(crudo rechazado)* | **`gallery-only`** | Faldón beige y bulto negro inventados visibles bajo la cola incluso con órbita limitada; bordes dentados en canal (`reviews/alien-review.png`). |
+| **Saevid SCR** | `restricted-3d` | `1,25 MB` → `0,12 MB` *(crudo rechazado)* | **`gallery-only`** | Cubeta hueca inventada envolviendo el puente trasero y siglas `SCR` desaparecidas (`reviews/scr-review.png`). |
+| **Saevid S1.2 Ancho** | `gallery-only` | `—` | **`gallery-only`** (Fase 1) | Cobertura insuficiente (solo 2 oblicuas con badge `143 mm`, sin perfil, cenital ni base). |
+
+### Qué hace falta para activar el resto en 3D real sin invención
+Para extender el 3D al resto del catálogo manteniendo fidelidad al 100 % a coste 0 €:
+1. **Fotogrametría real (30–50 fotos uniformes 360° en mesa giratoria con spray mate temporal en fibra brillo si hace falta)** usando **AliceVision Meshroom** (Open Source) o **Apple Object Capture** (macOS gratuito), incluyendo serie con sillín invertido para raíles.
+2. **Proyección de textura limpia + decimado en Blender (Open Source)** (o pipeline paramétrico equivalente por modelo), antes de pasar por `npm run 3d:optimize`, `npm run 3d:validate` y `npm run 3d:review`.
+

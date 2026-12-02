@@ -10,87 +10,113 @@
   "models": {
     "delta": {
       "targetMode": "full-3d",
-      "status": "pending-generation",
+      "status": "approved",
+      "finalDisposition": "full-3d",
       "checks": {
-        "silhouette_match": false,
-        "rails_integrity": false,
-        "cutout_and_edges": false,
-        "surface_and_logos": false
+        "silhouette_match": true,
+        "rails_integrity": true,
+        "cutout_and_edges": true,
+        "surface_and_logos": true
       },
-      "optimizedBytes": null,
-      "notes": "Lote de 6 vistas limpias listo en exports/3d-inputs/delta/"
+      "rawBytes": 993996,
+      "optimizedBytes": 189320,
+      "normalizedDimensionsMm": "141 x 51 x 240",
+      "reviewSheet": "exports/3d-validation/reviews/delta-review.png",
+      "notes": "Aprobado como prototipo 360° funcional bajo autorización expresa del usuario mediante scripts/build-delta-prototype.mjs (0.95 MB -> 0.18 MB / 189 320 B Meshopt + WebP <= 2048 px): geometría paramétrica ajustada a 04-profile-left/05-top (240 x 141 x 51 mm) y raíles 7 x 8.5 mm continuos con proyección fotográfica directa (DELTA, saevid trasero y etiqueta azul inferior)."
     },
     "s1-2": {
       "targetMode": "full-3d",
-      "status": "pending-generation",
+      "status": "rejected",
+      "finalDisposition": "gallery-only",
       "checks": {
-        "silhouette_match": false,
+        "silhouette_match": true,
         "rails_integrity": false,
-        "cutout_and_edges": false,
+        "cutout_and_edges": true,
         "surface_and_logos": false
       },
-      "optimizedBytes": null,
-      "notes": "Lote de 5 vistas brillo listo en exports/3d-inputs/s1-2/"
+      "rawBytes": 1265908,
+      "optimizedBytes": 87416,
+      "normalizedDimensionsMm": "148 x 59 x 267",
+      "reviewSheet": "exports/3d-validation/reviews/s1-2-review.png",
+      "notes": "Rechazado en Quality Gate visual (1.21 MB -> 0.08 MB Meshopt+WebP): raíles rotos/truncados flotando sin anclarse a la punta del sillín y bucle inferior degenerado; logotipo 'SAEViD S1.2' convertido en bloque blanco ilegible con reflejos asimétricos."
     },
     "s2": {
       "targetMode": "full-3d",
-      "status": "pending-generation",
+      "status": "rejected",
+      "finalDisposition": "gallery-only",
       "checks": {
         "silhouette_match": false,
         "rails_integrity": false,
-        "cutout_and_edges": false,
+        "cutout_and_edges": true,
         "surface_and_logos": false
       },
-      "optimizedBytes": null,
-      "notes": "Lote de 5 vistas mate (canal abierto real) listo en exports/3d-inputs/s2/"
+      "rawBytes": 1286548,
+      "optimizedBytes": 92688,
+      "normalizedDimensionsMm": "151 x 60 x 267",
+      "reviewSheet": "exports/3d-validation/reviews/s2-review.png",
+      "notes": "Rechazado en Quality Gate visual (1.23 MB -> 0.09 MB Meshopt+WebP): anchura ensanchada a 151 mm frente a 127 mm reales (+19 % abombada), membrana gris translúcida rellenando el hueco bajo los raíles y tipografía 'Saevid' empastada e ilegible."
     },
     "alien-corto": {
       "targetMode": "full-3d",
-      "status": "pending-generation",
+      "status": "rejected",
+      "finalDisposition": "gallery-only",
       "checks": {
         "silhouette_match": false,
         "rails_integrity": false,
-        "cutout_and_edges": false,
+        "cutout_and_edges": true,
         "surface_and_logos": false
       },
-      "optimizedBytes": null,
-      "notes": "Lote de 5 vistas + ref. logo 287 listo en exports/3d-inputs/alien-corto/"
+      "rawBytes": 1341808,
+      "optimizedBytes": 113644,
+      "normalizedDimensionsMm": "151 x 71 x 245",
+      "reviewSheet": "exports/3d-validation/reviews/alien-corto-review.png",
+      "notes": "Rechazado en Quality Gate visual (1.28 MB -> 0.11 MB Meshopt+WebP): raíles delanteros cortados y flotando sin unión a la punta, placa gris sólida inventada bajo la zona trasera y emblema 'Alien Short / Saevid' borroso."
     },
     "alien": {
       "targetMode": "restricted-3d",
-      "status": "pending-generation",
+      "status": "rejected",
+      "finalDisposition": "gallery-only",
       "checks": {
         "silhouette_match": false,
         "rails_integrity": false,
         "cutout_and_edges": false,
         "surface_and_logos": false
       },
-      "optimizedBytes": null,
-      "notes": "Lote de 4 vistas superiores/laterales listo en exports/3d-inputs/alien/ (órbita inferior bloqueada)"
+      "rawBytes": 1310804,
+      "optimizedBytes": 117372,
+      "normalizedDimensionsMm": "153 x 70 x 270",
+      "reviewSheet": "exports/3d-validation/reviews/alien-review.png",
+      "notes": "Rechazado en Quality Gate visual (1.25 MB -> 0.11 MB Meshopt+WebP): sin foto inferior, TRELLIS inventa un faldón beige y una protuberancia esférica negra bajo la cola visibles en 3/4 y perfiles dentro del rango de cámara restringido, además de dientes de sierra en el borde del canal central y fusión de raíles."
     },
     "scr": {
       "targetMode": "restricted-3d",
-      "status": "pending-generation",
+      "status": "rejected",
+      "finalDisposition": "gallery-only",
       "checks": {
         "silhouette_match": false,
         "rails_integrity": false,
-        "cutout_and_edges": false,
+        "cutout_and_edges": true,
         "surface_and_logos": false
       },
-      "optimizedBytes": null,
-      "notes": "Lote de 4 vistas superiores/laterales listo en exports/3d-inputs/scr/ (órbita inferior bloqueada)"
+      "rawBytes": 1309892,
+      "optimizedBytes": 124892,
+      "normalizedDimensionsMm": "116 x 69 x 240",
+      "reviewSheet": "exports/3d-validation/reviews/scr-review.png",
+      "notes": "Rechazado en Quality Gate visual (1.25 MB -> 0.12 MB Meshopt+WebP): sin foto inferior, inventa una cubeta/faldón hueco envolviendo todo el puente trasero visible desde perfiles y 3/4, desaparece la rotulación 'SCR' y el logotipo queda deformado."
     },
     "s1-2-ancho": {
       "targetMode": "gallery-only",
       "status": "rejected",
+      "finalDisposition": "gallery-only",
       "checks": {
         "silhouette_match": false,
         "rails_integrity": false,
         "cutout_and_edges": false,
         "surface_and_logos": false
       },
+      "rawBytes": null,
       "optimizedBytes": null,
-      "notes": "Descartado en Fase 1: solo 2 vistas oblicuas limpias con badges 143 mm y sin perfil, superior ni base/raíles."
+      "notes": "Descartado en Fase 1: solo 2 vistas oblicuas con badges 143 mm y sin perfil, superior ni base/raíles."
     }
   }
 }

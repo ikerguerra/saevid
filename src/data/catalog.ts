@@ -365,14 +365,14 @@ export const SADDLE_CATALOG: SaddleModel[] = [
       "/images/sillin-carbono-saevid-delta/sillin-carbono-saevid-delta-detalle.png",
     ],
     model3d: {
-      enabled: false,
+      enabled: true,
       mode: "full-3d",
       src: "/models/sillin-carbono-saevid-delta.glb",
       poster:
         "/images/sillin-carbono-saevid-delta/sillin-carbono-saevid-delta.png",
       cameraOrbit: "35deg 65deg auto",
       fieldOfView: "30deg",
-      verified: false,
+      verified: true,
     },
     variants: STANDARD_VARIANTS("DELTA"),
   },

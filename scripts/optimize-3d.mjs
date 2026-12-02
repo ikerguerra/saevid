@@ -56,6 +56,7 @@ function parseArgs(argv) {
     rotateY: 0,
     autoAlignZ: true,
     lengthMm: null,
+    finish: "matte",
     allowOversize: false,
   };
 
@@ -83,6 +84,8 @@ function parseArgs(argv) {
     else if (arg === "--length-mm") opts.lengthMm = Number(next());
     else if (arg.startsWith("--length-mm="))
       opts.lengthMm = Number(arg.split("=")[1]);
+    else if (arg === "--finish") opts.finish = next();
+    else if (arg.startsWith("--finish=")) opts.finish = arg.split("=")[1];
   }
   return opts;
 }
@@ -101,6 +104,18 @@ async function createIo() {
     "meshopt.decoder": MeshoptDecoder,
     "meshopt.encoder": MeshoptEncoder,
   });
+}
+
+function normalizeCarbonPbrMaterials(doc, finish = "matte") {
+  // trimesh exporta metallicFactor=1.0 y roughnessFactor=1.0 por defecto cuando falta textura MR;
+  // en glTF PBR eso apaga toda reflexión difusa en carbono oscuro. Ajustamos al dieléctrico real.
+  const isGloss = finish === "gloss";
+  for (const mat of doc.getRoot().listMaterials()) {
+    if (!mat.getMetallicRoughnessTexture()) {
+      mat.setMetallicFactor(isGloss ? 0.04 : 0.03);
+      mat.setRoughnessFactor(isGloss ? 0.18 : 0.52);
+    }
+  }
 }
 
 function applyOrientationAndScale(doc, { lengthMm, rotateY, autoAlignZ }) {
@@ -154,6 +169,7 @@ export async function optimizeGlb({
   rotateY = 0,
   autoAlignZ = true,
   lengthMm = null,
+  finish = "matte",
   allowOversize = false,
 }) {
   if (!fs.existsSync(inputPath)) {
@@ -174,6 +190,7 @@ export async function optimizeGlb({
   const rawBytes = fs.statSync(inputPath).size;
   const doc = await io.read(inputPath);
 
+  normalizeCarbonPbrMaterials(doc, finish);
   applyOrientationAndScale(doc, { lengthMm, rotateY, autoAlignZ });
 
   await doc.transform(
@@ -216,7 +233,7 @@ export async function optimizeGlb({
     : null;
 
   console.log(
-    `[optimize-3d] ${path.basename(inputPath)} (${rawMb} MB) -> ${path.relative(root, outputPath)} (${outMb} MB, -${pct}%) [${compression}, webp<=${maxTex}px]`,
+    `[optimize-3d] ${path.basename(inputPath)} (${rawMb} MB) -> ${path.relative(root, outputPath)} (${outMb} MB, -${pct}%) [${compression}, ${finish}, webp<=${maxTex}px]`,
   );
   if (span) {
     console.log(
@@ -259,6 +276,7 @@ async function main() {
         rotateY: opts.rotateY,
         autoAlignZ: opts.autoAlignZ,
         lengthMm: modelCfg.dimensionsMm?.length ?? null,
+        finish: modelCfg.finish ?? opts.finish,
         allowOversize: opts.allowOversize,
       });
       count += 1;
@@ -291,6 +309,7 @@ async function main() {
       rotateY: opts.rotateY,
       autoAlignZ: opts.autoAlignZ,
       lengthMm: opts.lengthMm ?? modelCfg.dimensionsMm?.length ?? null,
+      finish: modelCfg.finish ?? opts.finish,
       allowOversize: opts.allowOversize,
     });
     return;
@@ -305,6 +324,7 @@ async function main() {
       rotateY: opts.rotateY,
       autoAlignZ: opts.autoAlignZ,
       lengthMm: opts.lengthMm,
+      finish: opts.finish,
       allowOversize: opts.allowOversize,
     });
     return;

@@ -83,4 +83,73 @@ test.describe("Visor 3D de sillines — Política Cero Invención y Carga Diferi
     expect(secondSrc).not.toBe(firstSrc);
     expect(consoleErrors).toEqual([]);
   });
+
+  test("Al pulsar «Ver en 3D» en /es/sillines/delta carga el GLB bajo demanda con CLS = 0 y vuelve a fotos", async ({
+    page,
+  }) => {
+    const delta = SADDLE_CATALOG.find((s) => s.slug === "delta");
+    test.skip(!delta || !isSaddle3DReady(delta), "Delta 3D no activo");
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const requested3D: string[] = [];
+    const consoleErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("request", (req) => {
+      if (/\.glb(\?|$)|\/vendor\/meshopt/i.test(req.url())) {
+        requested3D.push(req.url());
+      }
+    });
+
+    await page.goto("/es/sillines/delta", { waitUntil: "networkidle" });
+    expect(requested3D).toEqual([]);
+
+    const openBtn = page.locator("#pdp-3d-open");
+    await expect(openBtn).toBeVisible();
+    const stageParent = page.locator("#pdp-3d-stage").locator("..");
+    const beforeBox = await stageParent.boundingBox();
+
+    await openBtn.click();
+    const afterBox = await stageParent.boundingBox();
+    expect(afterBox?.width).toBeCloseTo(beforeBox?.width ?? 0, 1);
+    expect(afterBox?.height).toBeCloseTo(beforeBox?.height ?? 0, 1);
+
+    const hasWebgl = await page.evaluate(() => {
+      const c = document.createElement("canvas");
+      return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+    });
+
+    if (hasWebgl) {
+      await expect(page.locator("#pdp-3d-stage")).toBeVisible();
+      await page.waitForFunction(
+        () =>
+          Boolean(
+            (document.querySelector("model-viewer") as { loaded?: boolean })
+              ?.loaded,
+          ),
+        null,
+        { timeout: 25000 },
+      );
+      expect(
+        requested3D.some((u) =>
+          u.includes("/models/sillin-carbono-saevid-delta.glb"),
+        ),
+      ).toBe(true);
+      const autoRotate = await page.evaluate(
+        () =>
+          (document.querySelector("model-viewer") as { autoRotate?: boolean })
+            ?.autoRotate,
+      );
+      expect(autoRotate).toBe(false);
+
+      await page.locator("#pdp-3d-close").click();
+      await expect(page.locator("#pdp-3d-stage")).toBeHidden();
+      await expect(openBtn).toBeVisible();
+    } else {
+      await expect(page.locator("#pdp-3d-status")).toContainText(/WebGL/i);
+    }
+
+    expect(consoleErrors).toEqual([]);
+  });
 });

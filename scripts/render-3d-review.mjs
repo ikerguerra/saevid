@@ -162,7 +162,13 @@ async function startReviewServer(glbPath) {
   return { server, baseUrl: `http://127.0.0.1:${address.port}` };
 }
 
-async function renderReviewSheet({ slug, glbPath, outPath, modelCfg }) {
+async function renderReviewSheet({
+  slug,
+  glbPath,
+  outPath,
+  modelCfg,
+  sharedBrowser = null,
+}) {
   const { server, baseUrl } = await startReviewServer(glbPath);
   const tileW = 360;
   const imgH = 320;
@@ -170,32 +176,41 @@ async function renderReviewSheet({ slug, glbPath, outPath, modelCfg }) {
   const tileH = imgH + labelH;
   const pad = 12;
 
-  const browser = await chromium.launch({
-    args: [
-      "--use-gl=angle",
-      "--use-angle=swiftshader",
-      "--enable-webgl",
-      "--ignore-gpu-blocklist",
-    ],
-  });
+  const browser =
+    sharedBrowser ??
+    (await chromium.launch({
+      args: [
+        "--use-gl=angle",
+        "--use-angle=swiftshader",
+        "--enable-webgl",
+        "--ignore-gpu-blocklist",
+      ],
+    }));
 
   const renderedTiles = [];
+  let page;
   try {
-    const page = await browser.newPage({
+    page = await browser.newPage({
       viewport: { width: tileW, height: imgH },
     });
     await page.goto(`${baseUrl}/stage.html`, { waitUntil: "networkidle" });
     await page.waitForFunction(
       () => Boolean(document.querySelector("#mv")?.loaded),
-      { timeout: 20000 },
+      null,
+      { timeout: 45000 },
     );
 
     for (const angle of ANGLES) {
-      await page.evaluate((orbit) => {
-        const mv = document.querySelector("#mv");
-        mv.cameraOrbit = orbit;
-        mv.jumpCameraToGoal?.();
-      }, angle.orbit);
+      await page.evaluate(
+        ({ orbit, isBottom }) => {
+          const mv = document.querySelector("#mv");
+          mv.shadowIntensity = isBottom ? 0 : 0.65;
+          mv.exposure = isBottom ? 2.2 : 1.25;
+          mv.cameraOrbit = orbit;
+          mv.jumpCameraToGoal?.();
+        },
+        { orbit: angle.orbit, isBottom: angle.id === "bottom" },
+      );
       await page.evaluate(
         () =>
           new Promise((resolve) =>
@@ -214,7 +229,10 @@ async function renderReviewSheet({ slug, glbPath, outPath, modelCfg }) {
       });
     }
   } finally {
-    await browser.close();
+    await page?.close();
+    if (!sharedBrowser) {
+      await browser.close();
+    }
     server.close();
   }
 
@@ -353,12 +371,30 @@ async function main() {
 
   if (opts.all) {
     let rendered = 0;
-    for (const [slug, modelCfg] of Object.entries(manifest.models)) {
-      const glbPath = resolveGlbForSlug(slug);
-      if (!glbPath) continue;
-      const outPath = path.join(defaultReviewsRoot, `${slug}-review.png`);
-      await renderReviewSheet({ slug, glbPath, outPath, modelCfg });
-      rendered += 1;
+    const sharedBrowser = await chromium.launch({
+      args: [
+        "--use-gl=angle",
+        "--use-angle=swiftshader",
+        "--enable-webgl",
+        "--ignore-gpu-blocklist",
+      ],
+    });
+    try {
+      for (const [slug, modelCfg] of Object.entries(manifest.models)) {
+        const glbPath = resolveGlbForSlug(slug);
+        if (!glbPath) continue;
+        const outPath = path.join(defaultReviewsRoot, `${slug}-review.png`);
+        await renderReviewSheet({
+          slug,
+          glbPath,
+          outPath,
+          modelCfg,
+          sharedBrowser,
+        });
+        rendered += 1;
+      }
+    } finally {
+      await sharedBrowser.close();
     }
     if (rendered === 0) {
       console.log(
